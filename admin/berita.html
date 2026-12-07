@@ -46,7 +46,14 @@
         .stat-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
         .stat-card .stat-label { color: #6c757d; font-size: 0.85rem; font-weight: 500; }
         .stat-card .stat-value { font-size: 1.8rem; font-weight: 700; margin-top: 5px; }
-        @media (max-width: 992px) { #sidebar { margin-left: -280px; } #content { margin-left: 0; } }
+        /* Responsive */
+        @media (max-width: 992px) {
+            #sidebar { margin-left: -280px; }
+            #sidebar.show { margin-left: 0; }
+            #content { margin-left: 0; }
+        }
+        .sidebar-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:999; }
+        .sidebar-overlay.show { display:block; }
     </style>
 </head>
 <body>
@@ -63,6 +70,7 @@
                 <li class="nav-item"><a class="nav-link" href="peminjaman.html"><i class="fas fa-laptop-house"></i><span>Kelola Peminjaman</span></a></li>
                 <li class="nav-item"><a class="nav-link" href="bebaslab.html"><i class="fas fa-file-signature"></i><span>Kelola Bebas Lab</span></a></li>
                 <li class="nav-item"><a class="nav-link active" href="berita.html"><i class="fas fa-newspaper"></i><span>Kelola Berita</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="asprak.html"><i class="fas fa-user-graduate"></i><span>Kelola Asprak</span></a></li>
             </ul>
         </div>
         <div class="logout-section">
@@ -75,10 +83,14 @@
             </div>
         </div>
     </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
     <div id="content">
         <div class="page-header d-flex justify-content-between align-items-center">
-            <h1>Kelola Berita & Pengumuman</h1>
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-secondary d-lg-none" type="button" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                <h1>Kelola Berita & Pengumuman</h1>
+            </div>
             <div class="d-flex align-items-center gap-3">
                 <span id="welcomeText">Selamat datang, Admin!</span>
                 <div class="user-avatar" id="userInitialsHeader">AD</div>
@@ -187,6 +199,8 @@
         <script src="js/utils.js"></script>
 
     <script>
+        function toggleSidebar(){document.getElementById('sidebar').classList.toggle('show');document.getElementById('sidebarOverlay').classList.toggle('show');}
+
         let beritaData = [];
 
         document.addEventListener("DOMContentLoaded", function() {
@@ -224,6 +238,7 @@
                                                                                         tanggal: item.tanggal || item['Tanggal'] || item.date,
                                                                                         rowId: item.rowId
                                                                                     })).filter(item => item.judulBerita || item.isiBerita);
+                                                            beritaData.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal)); // newest first
                                                             console.log('Mapped beritaData:', beritaData); // DEBUG
                                                             updateStats(beritaData);
                                                             renderCards(beritaData);
@@ -318,7 +333,7 @@
                     if ($.fn.DataTable.isDataTable('#beritaTable')) {
                         $('#beritaTable').DataTable().destroy();
                     }
-                    $('#beritaTable').DataTable({ order: [[1, 'desc']], language: { search: 'Cari:', lengthMenu: 'Tampilkan _MENU_ data', info: 'Menampilkan _START_ hingga _END_ dari _TOTAL_ data' } });
+                    $('#beritaTable').DataTable({ order: [], language: { search: 'Cari:', lengthMenu: 'Tampilkan _MENU_ data', info: 'Menampilkan _START_ hingga _END_ dari _TOTAL_ data' } }); // keep pre-sorted order (newest first)
                 }
 
         function previewBerita(index) {

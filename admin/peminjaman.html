@@ -38,7 +38,14 @@
         .btn-view { background-color: rgba(40,167,69,0.1); color: #28a745; }
         .btn-view:hover { background-color: #28a745; color: white; }
         .filter-section { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-        @media (max-width: 992px) { #sidebar { margin-left: -280px; } #content { margin-left: 0; } }
+        /* Responsive */
+        @media (max-width: 992px) {
+            #sidebar { margin-left: -280px; }
+            #sidebar.show { margin-left: 0; }
+            #content { margin-left: 0; }
+        }
+        .sidebar-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:999; }
+        .sidebar-overlay.show { display:block; }
     </style>
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://cdn.datatables.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; frame-src https://datastudio.google.com https://lookerstudio.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net https://docs.google.com; base-uri 'self'; form-action 'self';">
@@ -58,6 +65,7 @@
                 <li class="nav-item"><a class="nav-link active" href="peminjaman.html"><i class="fas fa-laptop-house"></i><span>Kelola Peminjaman</span></a></li>
                 <li class="nav-item"><a class="nav-link" href="bebaslab.html"><i class="fas fa-file-signature"></i><span>Kelola Bebas Lab</span></a></li>
                 <li class="nav-item"><a class="nav-link" href="berita.html"><i class="fas fa-newspaper"></i><span>Kelola Berita</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="asprak.html"><i class="fas fa-user-graduate"></i><span>Kelola Asprak</span></a></li>
             </ul>
         </div>
         <div class="logout-section">
@@ -70,10 +78,14 @@
             </div>
         </div>
     </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
     <div id="content">
         <div class="page-header d-flex justify-content-between align-items-center">
-            <h1>Kelola Data Peminjaman</h1>
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-secondary d-lg-none" type="button" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                <h1>Kelola Data Peminjaman</h1>
+            </div>
             <div class="d-flex align-items-center gap-3">
                 <span id="welcomeText">Selamat datang, Admin!</span>
                 <div class="user-avatar" id="userInitialsHeader">AD</div>
@@ -136,9 +148,11 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
+        function toggleSidebar(){document.getElementById('sidebar').classList.toggle('show');document.getElementById('sidebarOverlay').classList.toggle('show');}
+
         // Definisi langsung gsAPI agar tidak terjadi error gsAPI is not defined
         const gsAPI = {
-            appsScriptURL: 'https://script.google.com/macros/s/AKfycbzYFyDan7vbEVKPCuIcNMHwEEr-sQKxu8qxzvgiOmiICY3qxU_7qmch5c3-9f-2DK9a/exec'
+            appsScriptURL: 'https://script.google.com/macros/s/AKfycbx1Un1PgD0dOJyyaDVGa1lXWQK6_BsvSjDmCaAP2-35CxtOkRNXYI5nIfhjEQVpVvUs9g/exec'
         };
 
         const PeminjamanManager = (function() {
@@ -308,7 +322,7 @@
 
                 if (table) table.destroy();
                 table = $('#peminjamanTable').DataTable({
-                    order: [[0, 'desc']],
+                    order: [], // keep pre-sorted order (newest submission first)
                     language: { search: 'Cari:', lengthMenu: 'Tampilkan _MENU_ data', info: 'Menampilkan _START_ hingga _END_ dari _TOTAL_ data' }
                 });
             }

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Asisten Praktikum | Admin Lab IF</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --umb-blue:#002d5d; --umb-blue-light:#00428a; --umb-gold:#ffc107; --admin-bg:#f5f7fa; --sidebar-bg:#0b1d33; }
+        body { font-family:'Poppins',sans-serif; background:var(--admin-bg); min-height:100vh; display:flex; }
+        #sidebar { width:280px; background:var(--sidebar-bg); color:white; min-height:100vh; position:fixed; left:0; top:0; z-index:1000; }
+        #sidebar .sidebar-header { padding:25px 20px; background:rgba(0,0,0,0.2); }
+        #sidebar .logo { display:flex; align-items:center; gap:15px; }
+        #sidebar .logo-icon { width:45px; height:45px; background:rgba(255,255,255,0.1); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--umb-gold); font-size:1.5rem; }
+        #sidebar .logo-text h5 { margin:0; font-weight:700; font-size:1rem; }
+        #sidebar .logo-text small { font-size:0.7rem; opacity:0.7; }
+        #sidebar .nav-link { color:rgba(255,255,255,0.7); padding:15px 25px; border-left:4px solid transparent; transition:all 0.3s; font-weight:500; font-size:0.9rem; display:flex; align-items:center; gap:12px; }
+        #sidebar .nav-link:hover, #sidebar .nav-link.active { color:white; background:rgba(255,255,255,0.05); border-left-color:var(--umb-gold); }
+        #sidebar .logout-section { position:absolute; bottom:0; width:100%; padding:20px; background:rgba(0,0,0,0.2); }
+        #content { flex:1; margin-left:280px; padding:20px; min-height:100vh; }
+        .page-header { background:white; border-radius:15px; padding:25px; margin-bottom:25px; box-shadow:0 5px 15px rgba(0,0,0,0.05); border-left:5px solid var(--umb-blue); }
+        .page-header h1 { color:var(--umb-blue); font-weight:700; font-size:1.8rem; margin:0; }
+        .user-avatar { width:40px; height:40px; border-radius:50%; background:var(--umb-blue); color:white; display:flex; align-items:center; justify-content:center; font-weight:600; }
+        .table-container { background:white; border-radius:15px; padding:25px; box-shadow:0 5px 15px rgba(0,0,0,0.05); }
+        .btn-action { padding:6px 12px; border-radius:8px; font-size:.85rem; font-weight:600; }
+        .btn-delete { background:rgba(220,53,69,0.1); color:#dc3545; border:1px solid rgba(220,53,69,0.2); }
+        .badge-status { padding:5px 12px; border-radius:20px; font-size:.75rem; font-weight:600; }
+        .badge-menunggu { background:#fff3cd; color:#856404; }
+        .badge-diterima { background:#d4edda; color:#155724; }
+        .badge-ditolak { background:#f8d7da; color:#721c24; }
+        @media (max-width: 992px) { #sidebar { margin-left:-280px; } #sidebar.show { margin-left:0; } #content { margin-left:0; } }
+        .sidebar-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:999; }
+        .sidebar-overlay.show { display:block; }
+    </style>
+</head>
+<body>
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-university"></i></div>
+                <div class="logo-text"><h5>LABORATORIUM INFORMATIKA</h5><small>UM BANDUNG | ADMIN PANEL</small></div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="peminjaman.html"><i class="fas fa-laptop-house"></i><span>Kelola Peminjaman</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="bebaslab.html"><i class="fas fa-file-signature"></i><span>Kelola Bebas Lab</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="berita.html"><i class="fas fa-newspaper"></i><span>Kelola Berita</span></a></li>
+                <li class="nav-item"><a class="nav-link active" href="asprak.html"><i class="fas fa-user-graduate"></i><span>Kelola Asprak</span></a></li>
+            </ul>
+        </div>
+        <div class="logout-section">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="user-avatar" id="userInitials">AD</div>
+                    <div><small class="d-block fw-semibold" id="adminName">Administrator</small></div>
+                </div>
+                <button class="btn btn-sm btn-outline-light rounded-pill" onclick="logout()"><i class="fas fa-sign-out-alt me-1"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div id="content">
+        <div class="page-header d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-secondary d-lg-none" type="button" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                <h1>Kelola Pendaftaran Asprak</h1>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span id="welcomeText">Selamat datang, Admin!</span>
+                <div class="user-avatar" id="userInitialsHeader">AD</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="mb-1" style="color:var(--umb-blue);font-weight:700;">Daftar Pendaftar</h5>
+                    <small class="text-muted">Data dimuat dari Google Sheets (modul <code>asprak</code>).</small>
+                </div>
+                <button class="btn btn-sm btn-outline-primary" onclick="loadData()"><i class="fas fa-rotate me-1"></i>Muat ulang</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover" id="asprakTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tanggal</th><th>Nama</th><th>NIM</th><th>Angkatan</th><th>Matkul</th><th>WhatsApp</th><th>Status</th><th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="asprakBody"><tr><td colspan="8" class="text-muted">Memuat data...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        function toggleSidebar(){document.getElementById('sidebar').classList.toggle('show');document.getElementById('sidebarOverlay').classList.toggle('show');}
+        const session = localStorage.getItem('admin_logged_in');
+        if (session !== 'true') window.location.href = 'index.html';
+        const uname = localStorage.getItem('admin_username') || 'Admin';
+        document.getElementById('adminName').textContent = uname;
+        document.getElementById('welcomeText').textContent = 'Selamat datang, ' + uname + '!';
+        document.getElementById('userInitials').textContent = uname.substring(0,2).toUpperCase();
+        document.getElementById('userInitialsHeader').textContent = uname.substring(0,2).toUpperCase();
+        function logout(){ localStorage.removeItem('admin_logged_in'); localStorage.removeItem('admin_username'); localStorage.removeItem('login_time'); window.location.href='index.html'; }
+
+        let table;
+        function pick(obj, keys, fb='-'){ for(const k of keys){ if(obj && obj[k]!==undefined && obj[k]!=='' ) return obj[k]; } return fb; }
+        function fmt(v){ if(!v) return '-'; const d=new Date(v); return isNaN(d)?String(v):d.toLocaleDateString('id-ID'); }
+        function badge(s){ const v=String(s||'Menunggu').toLowerCase(); const cls = v.includes('terima')||v.includes('lulus') ? 'badge-diterima' : v.includes('tolak') ? 'badge-ditolak' : 'badge-menunggu'; return `<span class="badge-status ${cls}">${s||'Menunggu'}</span>`; }
+
+        async function loadData(){
+            const tbody = document.getElementById('asprakBody');
+            tbody.innerHTML = '<tr><td colspan="8" class="text-muted">Memuat data...</td></tr>';
+            try {
+                const raw = await gsAPI.loadData('asprak');
+                const rows = (raw||[]).map(r => ({
+                    rowId: r.rowId,
+                    tanggal: pick(r,['timestamp','Tanggal','tanggal','tanggalPengisian'],'-'),
+                    nama: pick(r,['namalengkap','namaLengkap','nama','Nama Lengkap'],'-'),
+                    nim: pick(r,['nim','nIM','NIM','Nomor Induk Mahasiswa'],'-'),
+                    angkatan: pick(r,['angkatan','Angkatan'],'-'),
+                    matkul: pick(r,['matkul','mataKuliah','Mata Kuliah Praktikum yang Dilamar','mataKuliahPraktikumYangDilamar'],'-'),
+                    wa: pick(r,['whatsApp','whatsapp','noWhatsapp','Nomor WhatsApp','nomorWhatsApp'],'-'),
+                    status: pick(r,['status','Status'],'Menunggu')
+                })).sort((a,b)=> new Date(b.tanggal)-new Date(a.tanggal));
+
+                if (table) { table.destroy(); table = null; }
+                if (!rows.length) { tbody.innerHTML = '<tr><td colspan="8" class="text-muted">Belum ada pendaftar.</td></tr>'; return; }
+                tbody.innerHTML = rows.map(r => `<tr>
+                    <td>${fmt(r.tanggal)}</td><td>${r.nama}</td><td>${r.nim}</td><td>${r.angkatan}</td><td>${r.matkul}</td><td>${r.wa}</td>
+                    <td>${badge(r.status)}</td>
+                    <td>
+                        <button class="btn btn-sm btn-action btn-outline-primary me-1" onclick="setStatus(${r.rowId},'Diterima')"><i class="fas fa-check"></i></button>
+                        <button class="btn btn-sm btn-action btn-outline-warning me-1" onclick="setStatus(${r.rowId},'Ditolak')"><i class="fas fa-xmark"></i></button>
+                        <button class="btn btn-sm btn-action btn-delete" onclick="hapus(${r.rowId})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`).join('');
+                table = $('#asprakTable').DataTable({ order:[], language:{ search:'Cari:', lengthMenu:'Tampilkan _MENU_ data', info:'Menampilkan _START_ hingga _END_ dari _TOTAL_ data' } });
+            } catch (e) {
+                console.error(e);
+                tbody.innerHTML = '<tr><td colspan="8" class="text-danger">Gagal memuat data. Pastikan Spreadsheet ID asprak di <code>admin/js/utils.js</code> sudah diisi.</td></tr>';
+            }
+        }
+
+        async function setStatus(rowId, status){
+            const ok = await fetch(`${gsAPI.appsScriptURL}?action=updateData&module=asprak&rowId=${rowId}&columnIndex=13&newValue=${encodeURIComponent(status)}`);
+            const data = await ok.json();
+            if (data.success !== false) { Swal.fire({icon:'success',title:'Status diperbarui',timer:1200,showConfirmButton:false}); loadData(); }
+            else Swal.fire({icon:'error',title:'Gagal memperbarui status'});
+        }
+        async function hapus(rowId){
+            const r = await Swal.fire({title:'Hapus data ini?',icon:'warning',showCancelButton:true,confirmButtonText:'Hapus',cancelButtonText:'Batal'});
+            if (!r.isConfirmed) return;
+            const ok = await fetch(`${gsAPI.appsScriptURL}?action=deleteData&module=asprak&rowId=${rowId}`);
+            const data = await ok.json();
+            if (data.success !== false) { Swal.fire({icon:'success',title:'Dihapus',timer:1000,showConfirmButton:false}); loadData(); }
+            else Swal.fire({icon:'error',title:'Gagal menghapus'});
+        }
+
+        loadData();
+    </script>
+</body>
+</html>

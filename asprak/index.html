@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Asisten Praktikum | Lab IF UM Bandung</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --umb-blue:#002d5d; --umb-blue-light:#00428a; --umb-gold:#ffc107; --bg-light:#f8faff; }
+        body { font-family:'Poppins',sans-serif; background:var(--bg-light); color:#1f2937; display:flex; flex-direction:column; min-height:100vh; }
+        .navbar { background:rgba(0,45,93,0.98); backdrop-filter:blur(10px); border-bottom:3px solid var(--umb-gold); }
+        .navbar-brand { font-weight:700; color:#fff !important; }
+        .nav-link { font-weight:500; font-size:.95rem; color:rgba(255,255,255,.7)!important; margin:0 12px; position:relative; }
+        .nav-link::after { content:''; position:absolute; width:0; height:2px; bottom:0; left:50%; background:var(--umb-gold); transition:.3s; transform:translateX(-50%); }
+        .nav-link:hover::after, .nav-link.active::after { width:100%; }
+        .nav-link:hover, .nav-link.active { color:var(--umb-gold)!important; }
+        .page-header { background:linear-gradient(to right,rgba(0,45,93,.95),rgba(0,45,93,.75)),url('../lab-if.jpeg'); background-size:cover; background-position:center; color:#fff; padding:80px 0 100px; text-align:center; }
+        .hero-title { font-weight:800; text-shadow:2px 2px 4px rgba(0,0,0,.3); letter-spacing:-1px; }
+        .overlap-wrapper { margin-top:-60px; position:relative; z-index:10; }
+        .card-box { border-radius:16px; background:#fff; padding:35px 25px; box-shadow:0 8px 25px rgba(0,0,0,.06); border:none; }
+        .form-label { color:var(--umb-blue); font-weight:600; font-size:.9rem; }
+        .form-control, .form-select { border:1px solid #e0e0e0; padding:10px 15px; border-radius:8px; }
+        .form-control:focus, .form-select:focus { border-color:var(--umb-blue); box-shadow:0 0 0 .25rem rgba(0,45,93,.1); }
+        .btn-primary { background:linear-gradient(135deg,var(--umb-blue) 0%,#004a99 100%)!important; border:none!important; }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 5px 15px rgba(0,45,93,.3); }
+        .main-footer { background:#0b1d33; color:#fff; padding:70px 0 0; margin-top:auto; }
+        .footer-title { color:var(--umb-gold); font-weight:700; margin-bottom:25px; text-transform:uppercase; letter-spacing:1px; }
+        .footer-link { color:rgba(255,255,255,.7); text-decoration:none; display:block; margin-bottom:12px; transition:.3s; font-size:.9rem; }
+        .footer-link:hover { color:var(--umb-gold); padding-left:5px; }
+        .copyright-area { background:#061221; padding:25px 0; margin-top:50px; border-top:1px solid rgba(255,255,255,.05); font-size:.85rem; color:#9ca3af; }
+        .made-by strong { color:var(--umb-gold); }
+        .info-pill { background:#eef4ff; border:1px solid #dbe7ff; color:var(--umb-blue); border-radius:10px; padding:14px 16px; font-size:.9rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <i class="fas fa-university fs-3 me-3 text-warning"></i>
+                <div class="d-flex flex-column">
+                    <span class="fs-6 fw-bold" style="line-height:1.2;">LABORATORIUM INFORMATIKA</span>
+                    <small class="opacity-75" style="font-size:.75rem;font-weight:500;">UNIVERSITAS MUHAMMADIYAH BANDUNG</small>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../info/">Informasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../jadwal/">Jadwal</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../fasilitas/">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../bebas-lab/">Bebas Lab</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../peminjaman/">Peminjaman</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="display-5 hero-title mb-3">Pendaftaran Asisten Praktikum</h1>
+            <p class="fs-5 mb-0 opacity-75">Bergabung menjadi bagian dari tim Laboratorium Informatika UM Bandung.</p>
+        </div>
+    </header>
+
+    <section class="pb-5">
+        <div class="container overlap-wrapper">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card-box h-100">
+                        <h5 class="fw-bold mb-3" style="color:var(--umb-blue);"><i class="fas fa-circle-info me-2 text-warning"></i>Ketentuan Umum</h5>
+                        <ul class="text-muted small ps-3 mb-3">
+                            <li class="mb-2">Mahasiswa aktif Program Studi Teknik Informatika UM Bandung.</li>
+                            <li class="mb-2">Memiliki komitmen waktu untuk kegiatan praktikum.</li>
+                            <li class="mb-2">Menguasai materi praktikum yang dilamar.</li>
+                            <li class="mb-2">Bersedia mengikuti seleksi yang ditentukan laboratorium.</li>
+                        </ul>
+                        <div class="info-pill"><i class="fas fa-bullhorn me-2"></i>Periode pendaftaran mengikuti pengumuman resmi di halaman <a href="../info/">Info &amp; Berita</a>.</div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card-box mt-4">
+                        <h5 class="fw-bold mb-3" style="color:var(--umb-blue);"><i class="fas fa-search me-2 text-warning"></i>Cek Status Pendaftaran</h5>
+                        <p class="text-muted small mb-3">Masukkan NIM untuk melihat status pendaftaran Anda.</p>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" id="nimCheck" placeholder="Masukkan NIM">
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-primary w-100" onclick="cekStatusAsprak()">Cek Status</button>
+                            </div>
+                        </div>
+                        <div id="statusResult" class="mt-3"></div>
+                    </div>
+                </div>
+                    <div class="card-box">
+                        <h5 class="fw-bold mb-1" style="color:var(--umb-blue);">Form Pendaftaran</h5>
+                        <p class="text-muted small mb-4">Isi data dengan benar. Pastikan nomor WhatsApp dan email aktif.</p>
+                        <form id="asprakForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="namaLengkap" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">NIM <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="nim" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Program Studi</label>
+                                    <input type="text" class="form-control" name="prodi" value="Teknik Informatika">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Angkatan <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="angkatan" placeholder="Contoh: 2023" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Aktif <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" name="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">No. WhatsApp <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" name="whatsapp" placeholder="08xxxxxxxxxx" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Mata Kuliah Praktikum yang Dilamar <span class="text-danger">*</span></label>
+                                    <select class="form-select" name="matkul" id="matkulSelect" required>
+                                        <option value="" selected disabled>Pilih mata kuliah...</option>
+                                    </select>
+                                    <div class="form-text">Daftar matkul diperbarui setiap semester.</div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Nilai MK (Teori/Praktikum) <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="nilaiMk" placeholder="Contoh: A/B+" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">IPK (opsional)</label>
+                                    <input type="text" class="form-control" name="ipk" placeholder="Contoh: 3.50">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Motivasi / Pengalaman Singkat <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" name="motivasi" rows="4" required placeholder="Ceritakan singkat motivasi atau pengalamanmu."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Link CV/Transkrip (Google Drive, opsional)</label>
+                                    <input type="url" class="form-control" name="linkBerkas" placeholder="https://drive.google.com/...">
+                                    <div class="form-text">Pastikan akses link dibuka (Anyone with the link).</div>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" id="submitBtn" class="btn btn-primary px-4 py-2 fw-semibold"><i class="fas fa-paper-plane me-2"></i>Kirim Pendaftaran</button>
+                                    <span id="formStatus" class="ms-3 small text-muted"></span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 pe-lg-5">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="me-3 d-flex align-items-center justify-content-center" style="width:50px;height:50px;background:rgba(255,255,255,0.1);border-radius:12px;border:1px solid rgba(255,193,7,0.3);">
+                            <i class="fas fa-university fs-4" style="color:#ffc107;"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-white fw-bold mb-0" style="line-height:1.2;">LABORATORIUM<br>INFORMATIKA</h5>
+                            <small class="opacity-75">Universitas Muhammadiyah Bandung</small>
+                        </div>
+                    </div>
+                    <p class="text-white-50 small mb-4">Mewujudkan lingkungan riset teknologi yang inovatif, profesional, dan berlandaskan nilai-nilai Islami.</p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="footer-title">Tautan</h6>
+                    <a href="../index.html" class="footer-link">Home</a>
+                    <a href="../info/" class="footer-link">Info & Berita</a>
+                    <a href="../jadwal/" class="footer-link">Jadwal Lab</a>
+                    <a href="../fasilitas/" class="footer-link">Fasilitas</a>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="footer-title">Layanan</h6>
+                    <a href="../bebas-lab/" class="footer-link">Bebas Laboratorium</a>
+                    <a href="../asprak/" class="footer-link">Asisten Praktikum</a>
+                    <a href="https://lms.umbandung.ac.id/login/index.php" target="_blank" class="footer-link">E-Learning UMB</a>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="footer-title">Kontak</h6>
+                    <p class="text-white-50 small mb-2"><i class="fas fa-map-marker-alt me-2 text-warning"></i>Kampus 2, Jl. Soekarno Hatta No.752, Cipadung Kidul, Panyileukan, Kota Bandung</p>
+                    <p class="text-white-50 small mb-2"><i class="fas fa-envelope me-2 text-warning"></i>lab.informatika@umbandung.ac.id</p>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-area">
+            <div class="container text-center">
+                <span class="copyright-text">&copy; <span id="tahun"></span> Teknik Informatika UM Bandung. All rights reserved.</span><br class="d-md-none">
+                <span class="ms-md-2 made-by">Developed by <strong>Laboratory of Informatics</strong></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.getElementById('tahun').textContent = new Date().getFullYear();
+        // URL Web App GAS pendaftaran asprak.
+        const ASPRAK_GAS_URL = 'https://script.google.com/macros/s/AKfycbzGbwPed5_qLEfLZHgWYw31i9cpXkuhwz6erjF9RaO5eyGF31wOCaN563A9BVO_OLfnEg/exec';
+
+        // UPDATE TIAP SEMESTER: ganti daftar ini sesuai matkul praktikum yang dibuka.
+        const MATKUL_PRAKTIKUM = [
+            'Praktikum Jaringan Saraf Tiruan',
+            'Praktikum Pemrograman Perangkat Bergerak',
+            'Praktikum Multimedia',
+            'Praktikum Sistem Informasi',
+            'Praktikum Digital Marketing',
+            'Praktikum Desain dan Teknologi Game',
+            'Praktikum Pengolahan Citra Digital',
+            'Praktikum Machine Learning',
+            'Praktikum Struktur Data',
+            'Praktikum Manajemen Basis Data',
+            'Praktikum Web Desain',
+        ];
+        const sel = document.getElementById('matkulSelect');
+        MATKUL_PRAKTIKUM.forEach(m => { const o = document.createElement('option'); o.value = o.textContent = m; sel.appendChild(o); });
+
+        document.getElementById('asprakForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const status = document.getElementById('formStatus');
+            if (!ASPRAK_GAS_URL) {
+                Swal.fire({icon:'info', title:'Belum dikonfigurasi', text:'Endpoint pendaftaran (GAS) belum diisi. Hubungi admin laboratorium.'});
+                return;
+            }
+            const data = Object.fromEntries(new FormData(e.target).entries());
+            btn.disabled = true; status.textContent = 'Mengirim...';
+            try {
+                await fetch(ASPRAK_GAS_URL, { method:'POST', mode:'no-cors', body: JSON.stringify(data) });
+                Swal.fire({icon:'success', title:'Pendaftaran terkirim', text:'Data pendaftaran asisten praktikum kamu sudah dikirim.'});
+                e.target.reset();
+            } catch (err) {
+                Swal.fire({icon:'error', title:'Gagal mengirim', text:'Coba lagi atau hubungi admin laboratorium.'});
+            } finally {
+                btn.disabled = false; status.textContent = '';
+            }
+        });
+
+        // Fungsi cek status pendaftaran
+        window.cekStatusAsprak = async function() {
+            const nim = document.getElementById('nimCheck').value.trim();
+            if (!nim) {
+                Swal.fire({icon: 'warning', title: 'Masukkan NIM', text: 'Silakan masukkan NIM untuk melihat status pendaftaran.'});
+                return;
+            }
+            const btn = document.getElementById('cekBtn');
+            btn.disabled = true; btn.textContent = 'Sedang cek...';
+            try {
+                const res = await fetch(`${ASPRAK_GAS_URL}?action=getData&module=asprak`);
+                const rows = await res.json();
+                const row = rows.find(r => (pick(r,['nim','nIM','NIM']) || '').toString().includes(nim));
+                if (!row) {
+                    Swal.fire({icon: 'error', title: 'Data tidak ditemukan', text: 'Tidak ada pendaftaran dengan NIM ' + nim + ' ditemukan di sistem.'});
+                    return;
+                }
+                const statusMap = {
+                    'Menunggu': 'badge-warning',
+                    'Diterima': 'badge-success',
+                    'Ditolak': 'badge-danger'
+                };
+                const cls = statusMap[row.status] || 'badge-secondary';
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Status Pendaftaran',
+                    html: `
+                        <div class="mb-3"><strong>Nama:</strong> ${row.namaLengkap}</div>
+                        <div class="mb-3"><strong>NIM:</strong> ${row.nim}</div>
+                        <div class="mb-3"><strong>Prodi:</strong> ${row.prodi || 'Teknik Informatika'}</div>
+                        <div class="mb-3"><strong>Angkatan:</strong> ${row.angkatan || ''}</div>
+                        <div class="mb-3"><strong>Matkul:</strong> ${row.matkul}</div>
+                        <div class="mb-3"><strong>Status:</strong> <span class="badge-status ${cls}">${row.status}</span></div>
+                        ${row.motivasi ? '<div class="small mt-2"><strong>Motivasi:</strong> ' + row.motivasi + '</div>' : ''}
+                    `,
+                    confirmButtonText: 'Tutup'
+                });
+            } catch (err) {
+                Swal.fire({icon: 'error', title: 'Gagal', text: 'Gagal mengambil data. Coba lagi nanti.'});
+            } finally {
+                btn.disabled = false; btn.textContent = 'Cek Status';
+            }
+        };
+    </script>
+</body>
+</html>

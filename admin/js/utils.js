@@ -4,20 +4,22 @@
 class GoogleSheetsAPI {
     constructor() {
         // URL Google Apps Script - URL deployment web app Anda
-        this.appsScriptURL = 'https://script.google.com/macros/s/AKfycbzdK8HlTDc6yh6G_SfyhCx-hA9VXT4_VHKBKaj6CYvgjhf_m9qJ2pdagdFvEHoaYTTE_w/exec';
+        this.appsScriptURL = 'https://script.google.com/macros/s/AKfycbx1Un1PgD0dOJyyaDVGa1lXWQK6_BsvSjDmCaAP2-35CxtOkRNXYI5nIfhjEQVpVvUs9g/exec';
         
         // ID Spreadsheet untuk setiap modul
         this.sheetIds = {
             berita: '15JWk-ItlTGXX3xCNtO4cc8hBLdYVJkCMo0eTcac9QO4',
             bebaslab: '1Ke7WpL9qsUlez63hyctzIJuQwpCBRbf0uQr3NROtm9g',
-            peminjaman: '1Kd6te5CvI4rdn05G1taE9uaUApYxJtJdqmQeqnrut1A'
+            peminjaman: '1Kd6te5CvI4rdn05G1taE9uaUApYxJtJdqmQeqnrut1A',
+            asprak: '1xRywx2k0seB7c0Fad_59eCtzzUIagCVHn6c_N4u9Vcs'
         };
-        
+
         // Sheet names untuk setiap modul (berita pakai Sheet1, lainnya Form Responses 1)
         this.sheetNames = {
             berita: 'Sheet1',
             bebaslab: 'Form Responses 1',
-            peminjaman: 'Form Responses 1'
+            peminjaman: 'Form Responses 1',
+            asprak: 'Asprak'
         };
         
         // Mode development - true akan gunakan dummy data
