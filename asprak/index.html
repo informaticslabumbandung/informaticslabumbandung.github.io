@@ -38,7 +38,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="../index.html">
-                <i class="fas fa-university fs-3 me-3 text-warning"></i>
+                <img src="../Logo%20IF.png" alt="Logo Informatika UM Bandung" class="me-3" style="height:42px;width:auto;filter:brightness(0) invert(1);">
                 <div class="d-flex flex-column">
                     <span class="fs-6 fw-bold" style="line-height:1.2;">LABORATORIUM INFORMATIKA</span>
                     <small class="opacity-75" style="font-size:.75rem;font-weight:500;">UNIVERSITAS MUHAMMADIYAH BANDUNG</small>
@@ -47,12 +47,12 @@
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../info/">Informasi</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../jadwal/">Jadwal</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../fasilitas/">Fasilitas</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../bebas-lab/">Bebas Lab</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../peminjaman/">Peminjaman</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../info/">INFO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../jadwal/">JADWAL</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../fasilitas/">FASILITAS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../peminjaman/">PEMINJAMAN</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../bebas-lab/">BEBAS LAB</a></li>
                 </ul>
             </div>
         </div>
@@ -89,7 +89,7 @@
                                 <input type="text" class="form-control" id="nimCheck" placeholder="Masukkan NIM">
                             </div>
                             <div class="col-md-4">
-                                <button class="btn btn-primary w-100" onclick="cekStatusAsprak()">Cek Status</button>
+                                <button class="btn btn-primary w-100" id="cekBtn" onclick="cekStatusAsprak()">Cek Status</button>
                             </div>
                         </div>
                         <div id="statusResult" class="mt-3"></div>
@@ -166,7 +166,7 @@
                 <div class="col-lg-4 pe-lg-5">
                     <div class="d-flex align-items-center mb-4">
                         <div class="me-3 d-flex align-items-center justify-content-center" style="width:50px;height:50px;background:rgba(255,255,255,0.1);border-radius:12px;border:1px solid rgba(255,193,7,0.3);">
-                            <i class="fas fa-university fs-4" style="color:#ffc107;"></i>
+                            <img src="../Logo%20IF.png" alt="Logo IF" style="height:28px;width:auto;filter:brightness(0) invert(1);">
                         </div>
                         <div>
                             <h5 class="text-white fw-bold mb-0" style="line-height:1.2;">LABORATORIUM<br>INFORMATIKA</h5>
@@ -208,7 +208,7 @@
     <script>
         document.getElementById('tahun').textContent = new Date().getFullYear();
         // URL Web App GAS pendaftaran asprak.
-        const ASPRAK_GAS_URL = 'https://script.google.com/macros/s/AKfycbzGbwPed5_qLEfLZHgWYw31i9cpXkuhwz6erjF9RaO5eyGF31wOCaN563A9BVO_OLfnEg/exec';
+        const ASPRAK_GAS_URL = 'https://script.google.com/macros/s/AKfycbx1Un1PgD0dOJyyaDVGa1lXWQK6_BsvSjDmCaAP2-35CxtOkRNXYI5nIfhjEQVpVvUs9g/exec';
 
         // UPDATE TIAP SEMESTER: ganti daftar ini sesuai matkul praktikum yang dibuka.
         const MATKUL_PRAKTIKUM = [
@@ -238,7 +238,7 @@
             const data = Object.fromEntries(new FormData(e.target).entries());
             btn.disabled = true; status.textContent = 'Mengirim...';
             try {
-                await fetch(ASPRAK_GAS_URL, { method:'POST', mode:'no-cors', body: JSON.stringify(data) });
+                await fetch(ASPRAK_GAS_URL, { method:'POST', mode:'no-cors', body: JSON.stringify(data) }); // ponytail: no-cors = opaque response (can't read success); upgrade when GAS returns CORS headers for POST
                 Swal.fire({icon:'success', title:'Pendaftaran terkirim', text:'Data pendaftaran asisten praktikum kamu sudah dikirim.'});
                 e.target.reset();
             } catch (err) {
@@ -255,33 +255,32 @@
                 Swal.fire({icon: 'warning', title: 'Masukkan NIM', text: 'Silakan masukkan NIM untuk melihat status pendaftaran.'});
                 return;
             }
+            const pick = (obj, keys) => { for (const k of keys) { if (obj && obj[k] !== undefined && obj[k] !== '') return obj[k]; } return ''; };
             const btn = document.getElementById('cekBtn');
             btn.disabled = true; btn.textContent = 'Sedang cek...';
             try {
                 const res = await fetch(`${ASPRAK_GAS_URL}?action=getData&module=asprak`);
                 const rows = await res.json();
-                const row = rows.find(r => (pick(r,['nim','nIM','NIM']) || '').toString().includes(nim));
+                const list = Array.isArray(rows) ? rows : [];
+                const row = list.find(r => String(pick(r, ['nim','nIM','NIM'])).includes(nim));
                 if (!row) {
                     Swal.fire({icon: 'error', title: 'Data tidak ditemukan', text: 'Tidak ada pendaftaran dengan NIM ' + nim + ' ditemukan di sistem.'});
                     return;
                 }
-                const statusMap = {
-                    'Menunggu': 'badge-warning',
-                    'Diterima': 'badge-success',
-                    'Ditolak': 'badge-danger'
-                };
-                const cls = statusMap[row.status] || 'badge-secondary';
+                const statusMap = { 'Menunggu': 'bg-warning text-dark', 'Diterima': 'bg-success', 'Ditolak': 'bg-danger' };
+                const status = pick(row, ['status','Status']) || 'Menunggu';
+                const cls = statusMap[status] || 'bg-secondary';
                 Swal.fire({
                     icon: 'info',
                     title: 'Status Pendaftaran',
                     html: `
-                        <div class="mb-3"><strong>Nama:</strong> ${row.namaLengkap}</div>
-                        <div class="mb-3"><strong>NIM:</strong> ${row.nim}</div>
-                        <div class="mb-3"><strong>Prodi:</strong> ${row.prodi || 'Teknik Informatika'}</div>
-                        <div class="mb-3"><strong>Angkatan:</strong> ${row.angkatan || ''}</div>
-                        <div class="mb-3"><strong>Matkul:</strong> ${row.matkul}</div>
-                        <div class="mb-3"><strong>Status:</strong> <span class="badge-status ${cls}">${row.status}</span></div>
-                        ${row.motivasi ? '<div class="small mt-2"><strong>Motivasi:</strong> ' + row.motivasi + '</div>' : ''}
+                        <div class="mb-3"><strong>Nama:</strong> ${pick(row,['namaLengkap','namalengkap','Nama Lengkap'])}</div>
+                        <div class="mb-3"><strong>NIM:</strong> ${pick(row,['nim','nIM','NIM'])}</div>
+                        <div class="mb-3"><strong>Prodi:</strong> ${pick(row,['prodi','Prodi']) || 'Teknik Informatika'}</div>
+                        <div class="mb-3"><strong>Angkatan:</strong> ${pick(row,['angkatan','Angkatan'])}</div>
+                        <div class="mb-3"><strong>Matkul:</strong> ${pick(row,['matkul','mataKuliah','Mata Kuliah Praktikum yang Dilamar'])}</div>
+                        <div class="mb-3"><strong>Status:</strong> <span class="badge ${cls}">${status}</span></div>
+                        ${pick(row,['motivasi','Motivasi']) ? '<div class="small mt-2"><strong>Motivasi:</strong> ' + pick(row,['motivasi','Motivasi']) + '</div>' : ''}
                     `,
                     confirmButtonText: 'Tutup'
                 });

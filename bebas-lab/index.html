@@ -8,6 +8,7 @@
     <!-- Bootstrap & FontAwesome -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     
     <!-- Google Fonts -->
@@ -156,7 +157,7 @@
     </style>
 
     <!-- Security headers -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com https://docs.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://cdn.datatables.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; frame-src https://datastudio.google.com https://lookerstudio.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net https://docs.google.com; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com https://docs.google.com https://accounts.google.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://cdn.datatables.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; frame-src https://datastudio.google.com https://lookerstudio.google.com https://www.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net https://docs.google.com https://www.google.com https://www.gstatic.com; base-uri 'self'; form-action 'self';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
@@ -165,7 +166,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="../index.html">
-                <i class="fas fa-university fs-3 me-3 text-warning"></i>
+                <img src="../Logo%20IF.png" alt="Logo Informatika UM Bandung" class="me-3" style="height:42px;width:auto;filter:brightness(0) invert(1);">
                 <div class="d-flex flex-column">
                     <span class="fs-6 fw-bold" style="line-height: 1.2;">LABORATORIUM INFORMATIKA</span>
                     <small class="opacity-75" style="font-size: 0.75rem; font-weight: 500;">UNIVERSITAS MUHAMMADIYAH BANDUNG</small>
@@ -218,7 +219,7 @@
                 </div>
                 
                 <div class="alert alert-light border-0 small mb-4 p-3 text-muted" style="background-color: #f8faff; border-left: 4px solid var(--umb-blue) !important;">
-                    <i class="fas fa-info-circle me-2 text-primary"></i> <strong>Pemberitahuan:</strong> Silakan cari NIM atau Nama Anda pada tabel di bawah. Jika status sudah "SELESAI", Anda dapat langsung mengunduh Surat Bebas Lab dengan menekan tombol CETAK.
+                    <i class="fas fa-info-circle me-2 text-primary"></i> <strong>Pemberitahuan:</strong> Cari nama Anda di tabel. Jika status "SELESAI", klik <strong>CETAK</strong> lalu masukkan NIM untuk verifikasi — dokumen dapat diunduh, dicetak sendiri, lalu dibawa ke Laboratorium untuk tanda tangan.
                 </div>
 
                 <div id="loading" class="text-center py-5">
@@ -315,7 +316,7 @@
                     <div class="d-flex align-items-center mb-4">
                         <div class="me-3 d-flex align-items-center justify-content-center" 
                             style="width: 50px; height: 50px; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,193,7,0.2);">
-                            <i class="fas fa-university fs-4" style="color: #ffc107;"></i>
+                            <img src="../Logo%20IF.png" alt="Logo IF" style="height:28px;width:auto;filter:brightness(0) invert(1);">
                         </div>
                         <div>
                             <h6 class="fw-bold mb-0 text-white" style="letter-spacing: 0.5px;">LABORATORIUM INFORMATIKA</h6>
@@ -377,7 +378,7 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
         <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js" integrity="sha384-edQnMujp90eoACbp4sS9zj/0dMW+mjTJFxCNeW0hM7rVy4OutMVBq6ec4axiLP9U" crossorigin="anonymous"></script>
         <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js" integrity="sha384-ON66nBewQ67SNHiJWBO8f7ldsYeQ6wShDTaaikVGjNyNxC7P2rTge/Gf77mL/Ijt" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js" integrity="sha384-hW8ZCQHtRH+nVOAkHZ4amZvYsAtKn1ZOvMV6dNag1Rb1thWmLZMBKTRxFV0cOxiK" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
         <script src="https://www.google.com/recaptcha/api.js?render=6LergVktAAAAAMpfKW0u3wH-VE-eYfFgqlenggJX"></script>
         <script>
             // reCAPTCHA v3 helper
@@ -404,6 +405,16 @@
         window.handleResponse = function(response) {
             try {
                 const rows = response.table.rows;
+                const parseTs = (v) => {
+                    if (!v) return 0;
+                    if (v instanceof Date) return v.getTime();
+                    if (typeof v === 'number') return v;
+                    const s = String(v);
+                    const m = s.match(/Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)/);
+                    if (m) return new Date(+m[1], +m[2], +m[3], +(m[4]||0), +(m[5]||0), +(m[6]||0)).getTime();
+                    const t = Date.parse(s); return isNaN(t) ? 0 : t;
+                };
+                rows.sort((a, b) => parseTs(b.c?.[0]?.v ?? b.c?.[0]?.f) - parseTs(a.c?.[0]?.v ?? a.c?.[0]?.f));
                 let bodyHtml = '';
                 rows.forEach((row) => {
                     const tgl      = row.c[0] ? (row.c[0].f || row.c[0].v) : '-';
@@ -413,19 +424,24 @@
                     const link     = row.c[8] ? row.c[8].v : '';
 
                     if (nama === '-' && nim === '-') return;
+                    const nimStr = String(nim).trim();
+                    const nimTampil = nimStr.length > 3 ? '•'.repeat(nimStr.length - 3) + nimStr.slice(-3) : nimStr;
 
                     let statusHtml = progress.includes("selesai") ? `<span class="badge bg-success shadow-sm px-3 py-2" style="border-radius: 8px;">SELESAI</span>` :
                                     progress.includes("tolak") ? `<span class="badge bg-danger shadow-sm px-3 py-2" style="border-radius: 8px;">DITOLAK</span>` :
                                     `<span class="badge bg-warning text-dark shadow-sm px-3 py-2" style="border-radius: 8px;">PROSES</span>`;
 
-                    let aksiHtml = progress.includes("selesai") ? `<a href="${link}" target="_blank" class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm fw-bold"><i class="fas fa-download me-1"></i> CETAK</a>` :
-                                progress.includes("tolak") ? `<span class="text-danger small fw-bold"><i class="fas fa-exclamation-circle"></i> Hubungi Admin</span>` :
-                                `<button class="btn btn-sm rounded-pill px-3 border" style="background-color: #f3f4f6; color: #9ca3af;" disabled>Antre</button>`;
+                    const linkAttr = String(link).replace(/"/g, '&quot;');
+                    const nimAttr = String(nim).replace(/"/g, '&quot;');
+                    let aksiHtml = progress.includes("selesai")
+                        ? `<button class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm fw-bold" data-link="${linkAttr}" data-nim="${nimAttr}" onclick="unduhBebasLab(this.dataset.link,this.dataset.nim)"><i class="fas fa-download me-1"></i> CETAK</button>`
+                        : progress.includes("tolak") ? `<span class="text-danger small fw-bold"><i class="fas fa-exclamation-circle"></i> Hubungi Admin</span>` :
+                        `<button class="btn btn-sm rounded-pill px-3 border" style="background-color: #f3f4f6; color: #9ca3af;" disabled>Antre</button>`;
 
                     bodyHtml += `<tr>
                         <td class="small align-middle">${tgl}</td>
                         <td class="fw-bold align-middle text-dark">${nama.toUpperCase()}</td>
-                        <td class="align-middle">${nim}</td>
+                        <td class="align-middle">${nimTampil}</td>
                         <td class="align-middle text-center">${statusHtml}</td>
                         <td class="align-middle text-center">${aksiHtml}</td>
                     </tr>`;
@@ -436,15 +452,32 @@
                 document.getElementById('tabel-bebas-lab').style.display = 'table';
                 
                 if ($.fn.DataTable.isDataTable('#tabel-bebas-lab')) { $('#tabel-bebas-lab').DataTable().destroy(); }
-                $('#tabel-bebas-lab').DataTable({ 
-                    "order": [[0, "desc"]], 
-                    "columnDefs": [
-                        { "type": "date", "targets": 0 } 
-                    ],
-                    "language": { "search": "Cari Mahasiswa:" } 
+                $('#tabel-bebas-lab').DataTable({
+                    "order": [], // keep pre-sorted order (newest first)
+                    "language": { "search": "Cari Mahasiswa:" }
                 });
             } catch (err) { console.error(err); }
         };
+
+        async function unduhBebasLab(link, nimBenar) {
+            if (!link) { Swal.fire('Belum tersedia', 'Link dokumen belum tersedia. Hubungi admin laboratorium.', 'info'); return; }
+            const { value: nimInput } = await Swal.fire({
+                title: 'Verifikasi NIM',
+                input: 'text',
+                inputLabel: 'Masukkan NIM untuk mengunduh dokumen Anda',
+                inputPlaceholder: 'Masukkan NIM Anda',
+                showCancelButton: true,
+                confirmButtonText: 'Unduh',
+                cancelButtonText: 'Batal',
+                inputValidator: (v) => { if (!v) return 'NIM wajib diisi'; }
+            });
+            if (!nimInput) return;
+            if (String(nimInput).trim() !== String(nimBenar).trim()) {
+                Swal.fire('NIM tidak cocok', 'NIM yang dimasukkan tidak sesuai dengan data pengajuan ini.', 'error');
+                return;
+            }
+            window.open(link, '_blank');
+        }
 
         // 2. SUBMIT FORM
         document.getElementById('bebasLabForm').onsubmit = function(e) {
