@@ -386,32 +386,46 @@
 
         <!-- Dashboard Content -->
         <div class="row">
-            <div class="col-lg-3 col-md-6">
+            <div class="col-lg-4 col-md-6">
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-laptop-house"></i></div>
                     <div class="stat-number" id="totalPeminjaman">0</div>
                     <div class="stat-label">Total Peminjaman</div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6">
+            <div class="col-lg-4 col-md-6">
                 <div class="stat-card red">
                     <div class="stat-icon"><i class="fas fa-clock"></i></div>
                     <div class="stat-number" id="pendingRequests">0</div>
                     <div class="stat-label">Peminjaman Pending</div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6">
+            <div class="col-lg-4 col-md-6">
                 <div class="stat-card gold">
                     <div class="stat-icon"><i class="fas fa-file-signature"></i></div>
                     <div class="stat-number" id="totalBebasLab">0</div>
                     <div class="stat-label">Pengajuan Bebas Lab</div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6">
+            <div class="col-lg-4 col-md-6">
                 <div class="stat-card green">
                     <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
                     <div class="stat-number" id="selesaiBebasLab">0</div>
                     <div class="stat-label">Bebas Lab Selesai</div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                    <div class="stat-number" id="totalAsprak">0</div>
+                    <div class="stat-label">Pendaftar Asprak</div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="stat-card red">
+                    <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="stat-number" id="asprakMenunggu">0</div>
+                    <div class="stat-label">Asprak Menunggu</div>
                 </div>
             </div>
         </div>
@@ -450,6 +464,23 @@
         <div class="row mt-4">
             <div class="col-lg-6">
                 <div class="table-container">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 class="mb-0"><i class="fas fa-user-graduate me-2" style="color: var(--umb-blue);"></i>Pendaftar Asprak Terbaru</h5>
+                        <a href="asprak.html" class="btn btn-sm btn-outline-primary">Lihat semua</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead><tr><th>Nama</th><th>Matkul</th><th>Status</th></tr></thead>
+                            <tbody id="recentAsprak"><tr><td colspan="3" class="text-muted">Memuat data...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-lg-6">
+                <div class="table-container">
                     <h5 class="mb-0"><i class="fas fa-info-circle me-2" style="color: var(--umb-blue);"></i>Ringkasan Data</h5>
                     <div class="mt-3" id="dataSummary">
                         <div class="d-flex justify-content-between py-2 border-bottom"><span>Peminjaman (total)</span><strong id="sumPeminjaman">-</strong></div>
@@ -457,6 +488,8 @@
                         <div class="d-flex justify-content-between py-2 border-bottom"><span>Bebas Lab (total)</span><strong id="sumBebasLab">-</strong></div>
                         <div class="d-flex justify-content-between py-2 border-bottom"><span>Bebas Lab (on progress)</span><strong id="sumBebasLabProgress">-</strong></div>
                         <div class="d-flex justify-content-between py-2 border-bottom"><span>Bebas Lab (selesai)</span><strong id="sumBebasLabSelesai">-</strong></div>
+                        <div class="d-flex justify-content-between py-2 border-bottom"><span>Asprak (total pendaftar)</span><strong id="sumAsprak">-</strong></div>
+                        <div class="d-flex justify-content-between py-2 border-bottom"><span>Asprak (menunggu)</span><strong id="sumAsprakMenunggu">-</strong></div>
                         <div class="d-flex justify-content-between py-2"><span>Berita (total)</span><strong id="sumBerita">-</strong></div>
                     </div>
                     <small class="text-muted d-block mt-3">Terakhir dimuat: <span id="lastUpdate" class="fw-bold">-</span></small>
@@ -469,6 +502,7 @@
                     <div class="d-grid gap-2 mt-3">
                         <a class="btn btn-outline-primary text-start" href="peminjaman.html"><i class="fas fa-laptop-house me-2"></i>Kelola Peminjaman</a>
                         <a class="btn btn-outline-primary text-start" href="bebaslab.html"><i class="fas fa-file-signature me-2"></i>Kelola Bebas Lab</a>
+                        <a class="btn btn-outline-primary text-start" href="asprak.html"><i class="fas fa-user-graduate me-2"></i>Kelola Asprak</a>
                         <a class="btn btn-outline-primary text-start" href="berita.html"><i class="fas fa-newspaper me-2"></i>Kelola Berita</a>
                     </div>
                 </div>
@@ -529,10 +563,11 @@
         async function loadDashboardStats() {
             const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             try {
-                const [beritaData, peminjamanData, bebaslabData] = await Promise.all([
+                const [beritaData, peminjamanData, bebaslabData, asprakData] = await Promise.all([
                     gsAPI.loadData('berita'),
                     gsAPI.loadData('peminjaman'),
-                    gsAPI.loadData('bebaslab')
+                    gsAPI.loadData('bebaslab'),
+                    gsAPI.loadData('asprak')
                 ]);
 
                 const pNorm = peminjamanData.map(p => ({
@@ -547,27 +582,40 @@
                     progress: pick(b, ['progress','Progress','status','Status'], '-'),
                     ts: pick(b, ['tanggalPengisian','timestamp','Timestamp','tanggal'], '')
                 }));
+                const aNorm = (asprakData || []).map(a => ({
+                    nama: pick(a, ['namalengkap','namaLengkap','nama','Nama Lengkap'], '-'),
+                    matkul: pick(a, ['matkul','mataKuliah','Mata Kuliah Praktikum yang Dilamar'], '-'),
+                    status: pick(a, ['status','Status'], 'Menunggu'),
+                    ts: pick(a, ['timestamp','Timestamp'], '')
+                }));
 
                 const pending = pNorm.filter(p => ['pending','diproses','proses'].includes(String(p.status).toLowerCase())).length;
                 const blSelesai = bNorm.filter(b => String(b.progress).toLowerCase() === 'selesai').length;
                 const blProgress = bNorm.filter(b => ['on progress','diproses','pending','proses'].includes(String(b.progress).toLowerCase())).length;
+                const aMenunggu = aNorm.filter(a => String(a.status).toLowerCase() === 'menunggu').length;
 
                 set('totalPeminjaman', pNorm.length);
                 set('pendingRequests', pending);
                 set('totalBebasLab', bNorm.length);
                 set('selesaiBebasLab', blSelesai);
+                set('totalAsprak', aNorm.length);
+                set('asprakMenunggu', aMenunggu);
 
                 set('sumPeminjaman', pNorm.length);
                 set('sumPeminjamanPending', pending);
                 set('sumBebasLab', bNorm.length);
                 set('sumBebasLabProgress', blProgress);
                 set('sumBebasLabSelesai', blSelesai);
+                set('sumAsprak', aNorm.length);
+                set('sumAsprakMenunggu', aMenunggu);
                 set('sumBerita', beritaData.length);
 
                 renderRecent('recentPeminjaman', pNorm.sort((a,b)=>new Date(b.ts)-new Date(a.ts)).slice(0,5),
                     r => `<td>${esc(r.kegiatan)}</td><td>${fmtDate(r.tanggal)}</td><td>${badge(r.status)}</td>`, 3);
                 renderRecent('recentBebasLab', bNorm.sort((a,b)=>new Date(b.ts)-new Date(a.ts)).slice(0,5),
                     r => `<td>${esc(r.nama)}</td><td>${fmtDate(r.tanggal)}</td><td>${badge(r.progress)}</td>`, 3);
+                renderRecent('recentAsprak', aNorm.sort((a,b)=>new Date(b.ts)-new Date(a.ts)).slice(0,5),
+                    r => `<td>${esc(r.nama)}</td><td>${esc(r.matkul)}</td><td>${badge(r.status)}</td>`, 3);
 
                 set('lastUpdate', new Date().toLocaleString('id-ID'));
                 set('loadStatus', 'Data berhasil dimuat dari server.');
@@ -580,6 +628,7 @@
                 set('totalBebasLab', bDummy.length); set('selesaiBebasLab', bDummy.filter(b=>/selesai/i.test(b.progress)).length);
                 renderRecent('recentPeminjaman', pDummy, r => `<td>${esc(r.kegiatan)}</td><td>${fmtDate(r.tanggal)}</td><td>${badge(r.status)}</td>`, 3);
                 renderRecent('recentBebasLab', bDummy, r => `<td>${esc(r.nama)}</td><td>${fmtDate(r.tanggal)}</td><td>${badge(r.progress)}</td>`, 3);
+                renderRecent('recentAsprak', [], r => r, 3);
                 set('lastUpdate', new Date().toLocaleString('id-ID'));
             }
         }
