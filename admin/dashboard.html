@@ -518,7 +518,34 @@
         <script src="js/utils.js"></script>
     
         <script>
-        function toggleSidebar(){document.getElementById('sidebar').classList.toggle('show');document.getElementById('sidebarOverlay').classList.toggle('show');}
+        function toggleSidebar(forceClose) {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const isOpen = sidebar.classList.contains('show');
+    const shouldClose = forceClose === true || (forceClose !== false && isOpen);
+    
+    if (shouldClose) {
+        sidebar.classList.remove('show');
+        overlay.classList.remove('show');
+        document.body.style.overflow = '';
+    } else {
+        sidebar.classList.add('show');
+        overlay.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+// Close sidebar on escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') toggleSidebar(true);
+});
+
+// Close sidebar when clicking a nav link on mobile
+document.querySelectorAll('#sidebar .nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+        if (window.innerWidth < 992) toggleSidebar(true);
+    });
+});
 
         document.addEventListener("DOMContentLoaded", function() {
             checkSession();

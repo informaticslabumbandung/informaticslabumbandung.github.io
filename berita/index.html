@@ -235,49 +235,57 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="main-footer">
+        <footer class="main-footer">
         <div class="container">
             <div class="row g-4">
-                <div class="col-lg-4 pe-lg-5 text-center text-md-start">
-                    <div class="d-flex align-items-center mb-4 justify-content-center justify-content-md-start">
+                <div class="col-lg-4 pe-lg-5">
+                    <div class="d-flex align-items-center mb-4">
                         <div class="me-3 d-flex align-items-center justify-content-center" 
                             style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 12px; border: 1px solid rgba(255,193,7,0.3);">
-                            <img src="../Logo%20IF.png" alt="Logo IF" style="height:28px;width:auto;filter:brightness(0) invert(1);">
+                            <img src="../Logo%%20IF.png" alt="Logo IF" style="height:28px;width:auto;filter:brightness(0) invert(1);">
                         </div>
                         <div>
                             <h6 class="fw-bold mb-0 text-white">LABORATORIUM INFORMATIKA</h6>
-                            <small style="color: #ffc107;">UM BANDUNG</small>
+                            <small style="color: #ffc107; font-size: 0.75rem;">UM BANDUNG</small>
                         </div>
                     </div>
                     <p class="text-white-50 small mb-4">Pusat praktikum, riset, dan pengembangan teknologi mahasiswa Teknik Informatika UM Bandung. Unggul dalam keilmuan dan islami dalam karakter.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white opacity-75"><i class="fab fa-instagram fs-5"></i></a>
+                        <a href="#" class="text-white opacity-75"><i class="fab fa-facebook fs-5"></i></a>
+                        <a href="#" class="text-white opacity-75"><i class="fab fa-youtube fs-5"></i></a>
+                    </div>
                 </div>
 
-                <div class="col-lg-2 col-md-6 px-lg-4 text-center text-md-start">
+                <div class="col-lg-2 col-md-4">
                     <h6 class="footer-title">Tautan</h6>
-                    <a href="../index.html" class="footer-link small">Home</a>
-                    <a href="../info/" class="footer-link small">Info & Berita</a>
-                    <a href="../jadwal/" class="footer-link small">Jadwal Lab</a>
+                    <a href="../index.html" class="footer-link">Home</a>
+                    <a href="../info/" class="footer-link">Info & Berita</a>
+                    <a href="../jadwal/" class="footer-link">Jadwal Lab</a>
+                    <a href="../fasilitas/" class="footer-link">Fasilitas</a>
                 </div>
 
-                <div class="col-lg-3 col-md-6 text-center text-md-start">
+                <div class="col-lg-3 col-md-4">
                     <h6 class="footer-title">Layanan</h6>
-                    <a href="../bebas-lab/" class="footer-link small">Bebas Laboratorium</a>
-                    <a href="../peminjaman/" class="footer-link small">Peminjaman</a>
-                    <a href="https://lms.umbandung.ac.id/" target="_blank" class="footer-link small">E-Learning UMB</a>
+                    <a href="../bebas-lab/" class="footer-link">Bebas Laboratorium</a>
+                    <a href="../asprak/" class="footer-link">Asisten Praktikum</a>
+                    <a href="https://lms.umbandung.ac.id/login/index.php" target="_blank" class="footer-link">E-Learning UMB</a>
+                    <a href="#" class="footer-link">Pusat Bantuan</a>
                 </div>
 
-                <div class="col-lg-3 text-center text-md-start">
-                    <h6 class="footer-title">Kontak Kami</h6>
-                    <div class="footer-contact-text small text-white-50">
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="footer-title">Kontak</h6>
+                    <div class="small text-white-50">
                         <p><i class="fas fa-map-marker-alt text-warning me-2"></i> Jl. Soekarno Hatta No.752, Bandung.</p>
                         <p><i class="fas fa-envelope text-warning me-2"></i> informaticslab.umbandung@gmail.com</p>
+                        <p><i class="fas fa-phone text-warning me-2"></i> (022) 1234567</p>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="copyright-area">
+        <div class="copyright-area mt-5">
             <div class="container text-center">
-                <span class="text-white-50 small">&copy; <span id="tahun"></span> Teknik Informatika UM Bandung. All rights reserved.</span>
+                <span class="copyright-text">&copy; <span id="tahun-otomatis"></span> Teknik Informatika. All rights reserved.</span>
             </div>
         </div>
     </footer>
@@ -412,5 +420,7 @@
                                             }
                                         });
                                     </script>
-                                    </body>
+                                    
+    <script>if(document.getElementById("tahun-otomatis")) document.getElementById("tahun-otomatis").textContent = new Date().getFullYear();</script>
+</body>
                                     </html>
