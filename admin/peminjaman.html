@@ -12,13 +12,16 @@
         :root { --umb-blue: #002d5d; --umb-gold: #ffc107; --sidebar-bg: #0b1d33; }
         body { font-family: 'Poppins', sans-serif; background-color: #f5f7fa; min-height: 100vh; display: flex; }
         #sidebar { width: 280px; background: var(--sidebar-bg); color: white; min-height: 100vh; position: fixed; left: 0; top: 0; z-index: 1000; }
-        #sidebar .sidebar-header { padding: 25px 20px; background: rgba(0,0,0,0.2); }
+        #sidebar .sidebar-header { padding: 25px 20px; background: rgba(0,0,0,0.2); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        #sidebar .sidebar-menu { padding: 20px 0; }
+        #sidebar .nav-link i { width:20px; text-align:center; font-size:1.1rem; }
+        .user-avatar { width:40px; height:40px; border-radius:50%; background:var(--umb-blue); color:white; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:.85rem; }
         #sidebar .logo { display: flex; align-items: center; gap: 15px; }
         #sidebar .logo-icon { width: 45px; height: 45px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--umb-gold); font-size: 1.5rem; }
         #sidebar .logo-text h5 { margin: 0; font-weight: 700; font-size: 1rem; }
         #sidebar .logo-text small { font-size: 0.7rem; opacity: 0.7; }
         #sidebar .nav-link { color: rgba(255,255,255,0.7); padding: 15px 25px; border-left: 4px solid transparent; transition: all 0.3s; font-weight: 500; font-size: 0.9rem; display: flex; align-items: center; gap: 12px; }
-        #sidebar .nav-link:hover, #sidebar .nav-link.active { color: white; background: rgba(255,255,255,0.05); border-left-color: var(--umb-gold); }
+        #sidebar .nav-link:hover, #sidebar .nav-link.active { color:white; background:#1a2d4a; border-left-color:var(--umb-gold); }
         #sidebar .logout-section { position: absolute; bottom: 0; width: 100%; padding: 20px; background: rgba(0,0,0,0.2); }
         #content { flex: 1; margin-left: 280px; padding: 20px; min-height: 100vh; }
         .page-header { background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-left: 5px solid var(--umb-blue); }
@@ -72,7 +75,10 @@
             <div class="d-flex align-items-center justify-content-between">
                 <div class="d-flex align-items-center gap-2">
                     <div class="user-avatar" id="userInitials">AD</div>
-                    <div><small class="d-block fw-semibold" id="adminName">Administrator</small></div>
+                    <div>
+                        <small class="d-block fw-semibold" id="adminName">Administrator</small>
+                        <small class="opacity-75">Super Admin</small>
+                    </div>
                 </div>
                 <button class="btn btn-sm btn-outline-light rounded-pill" onclick="logout()"><i class="fas fa-sign-out-alt me-1"></i> Logout</button>
             </div>
