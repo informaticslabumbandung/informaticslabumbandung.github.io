@@ -461,14 +461,14 @@
     <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
     <!-- Script SweetAlert -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
-    <script src="https://www.google.com/recaptcha/api.js?render=6LergVktAAAAAMpfKW0u3wH-VE-eYfFgqlenggJX"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=6LfFFUQuAAAAAAZ73I7XlVKhjHXULP765FMn0WKV"></script>
     
     <script>
         // reCAPTCHA v3 helper
         function getRecaptchaToken(action) {
             return new Promise(resolve => {
                 grecaptcha.ready(() => {
-                    grecaptcha.execute('6LergVktAAAAAMpfKW0u3wH-VE-eYfFgqlenggJX', {action}).then(resolve);
+                    grecaptcha.execute('6LfFFUQuAAAAAAZ73I7XlVKhjHXULP765FMn0WKV', {action}).then(resolve);
                 });
             });
         }
