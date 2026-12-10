@@ -530,7 +530,13 @@
             const loginTime = localStorage.getItem('login_time');
             const currentTime = new Date().getTime();
             if (isLoggedIn !== 'true') { window.location.href = 'index.html'; return; }
-            if (loginTime && (currentTime - parseInt(loginTime)) > 28800000) { logout(); } // 8 jam
+            // ponytail: hard logout on expired session (no confirm) — add refresh-token flow when auth moves server-side.
+            if (loginTime && (currentTime - parseInt(loginTime)) > 28800000) {
+                localStorage.removeItem('admin_logged_in');
+                localStorage.removeItem('admin_username');
+                localStorage.removeItem('login_time');
+                window.location.href = 'index.html';
+            }
         }
 
         function loadAdminData() {
