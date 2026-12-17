@@ -208,6 +208,8 @@
       const data = await res.json();
       if (data.success) {
         localStorage.setItem('admin_logged_in', 'true');
+        localStorage.setItem('admin_token', data.token || '');
+        localStorage.setItem('admin_username', u);
         localStorage.setItem('login_time', Date.now());
         location.href = 'dashboard.html';
       } else {

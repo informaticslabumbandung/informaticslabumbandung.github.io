@@ -51,4 +51,4 @@ Desktop.ini
 
 # Backup files
 *.backup
-*.oldadmin/js/GoogleAppsScript.gs
+*.old

@@ -248,7 +248,7 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
                         const res = await fetch(API_URL, {
                             method: 'POST',
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: JSON.stringify(params)
+                            body: JSON.stringify({ ...params, token: localStorage.getItem('admin_token') || '' })
                         });
                         return await res.json();
                     }
@@ -507,6 +507,7 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
             .then(function(result) {
                 if (result.isCsConfirmed || result.isConfirmed) {
                     localStorage.removeItem('admin_logged_in');
+                    localStorage.removeItem('admin_token');
                     localStorage.removeItem('admin_username');
                     window.location.href = 'index.html';
                 }
@@ -514,7 +515,7 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
         }
 
         document.addEventListener("DOMContentLoaded", function() {
-            if (localStorage.getItem('admin_logged_in') !== 'true') {
+            if (localStorage.getItem('admin_logged_in') !== 'true' || !localStorage.getItem('admin_token')) {
                 window.location.href = 'index.html';
                 return;
             }

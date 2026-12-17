@@ -220,7 +220,7 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
         });
 
         function checkSession() {
-            if (localStorage.getItem('admin_logged_in') !== 'true') {
+            if (localStorage.getItem('admin_logged_in') !== 'true' || !localStorage.getItem('admin_token')) {
                 window.location.href = 'index.html';
             }
         }
@@ -399,7 +399,7 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
 
         async function updateProgressInSheet(rowId, progress) {
             try {
-                const res = await fetch(gsAPI.appsScriptURL + '?action=updateData&module=bebaslab&rowId=' + rowId + '&columnIndex=8&newValue=' + encodeURIComponent(progress));
+                const res = await fetch(gsAPI.authUrl('action=updateData&module=bebaslab&rowId=' + rowId + '&columnIndex=8&newValue=' + encodeURIComponent(progress)));
                 const result = await res.json();
                 console.log('Update progress result:', result);
                 return result.success;
@@ -412,7 +412,7 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
             .then(async (result) => {
                 if (result.isConfirmed) {
                     try {
-                        const response = await fetch(gsAPI.appsScriptURL + '?action=deleteData&module=bebaslab&rowId=' + item.rowId);
+                        const response = await fetch(gsAPI.authUrl('action=deleteData&module=bebaslab&rowId=' + item.rowId));
                         const res = await response.json();
                         if (res.success) {
                             bebasLabData.splice(index, 1);
@@ -443,6 +443,7 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
             .then((result) => {
                 if (result.isConfirmed) {
                     localStorage.removeItem('admin_logged_in');
+                    localStorage.removeItem('admin_token');
                     localStorage.removeItem('admin_username');
                     localStorage.removeItem('login_time');
                     window.location.href = 'index.html';

@@ -5,7 +5,7 @@ class GoogleSheetsAPI {
     constructor() {
         // URL Google Apps Script - URL deployment web app Anda
         this.appsScriptURL = 'https://script.google.com/macros/s/AKfycbx1Un1PgD0dOJyyaDVGa1lXWQK6_BsvSjDmCaAP2-35CxtOkRNXYI5nIfhjEQVpVvUs9g/exec';
-        
+
         // ID Spreadsheet untuk setiap modul
         this.sheetIds = {
             berita: '15JWk-ItlTGXX3xCNtO4cc8hBLdYVJkCMo0eTcac9QO4',
@@ -25,6 +25,19 @@ class GoogleSheetsAPI {
         // Mode development - true akan gunakan dummy data
         // SET KE FALSE UNTUK PRODUCTION/LIVE
         this.devMode = false;
+    }
+
+    get token() { return localStorage.getItem('admin_token') || ''; }
+
+    authUrl(query) { return `${this.appsScriptURL}?${query}&token=${encodeURIComponent(this.token)}`; }
+
+    handleAuth(result) {
+        if (result && result.error === 'Unauthorized') {
+            ['admin_logged_in', 'admin_username', 'admin_token', 'login_time'].forEach(k => localStorage.removeItem(k));
+            window.location.href = 'index.html';
+            return false;
+        }
+        return true;
     }
 
     // Fungsi untuk memuat data dari Google Sheets
@@ -63,13 +76,14 @@ class GoogleSheetsAPI {
     // Fungsi untuk memperbarui data di Google Sheets - pakai columnName (header) bukan index
     async updateData(module, rowId, columnName, newValue) {
         try {
-            const response = await fetch(`${this.appsScriptURL}?action=updateData&module=${module}&rowId=${rowId}&columnName=${encodeURIComponent(columnName)}&newValue=${encodeURIComponent(newValue)}`);
-            
+            const response = await fetch(this.authUrl(`action=updateData&module=${module}&rowId=${rowId}&columnName=${encodeURIComponent(columnName)}&newValue=${encodeURIComponent(newValue)}`));
+
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
             
             const result = await response.json();
+            if (!this.handleAuth(result)) return false;
             return result.success;
         } catch (error) {
             console.error(`Error updating data for ${module}:`, error);
@@ -84,16 +98,18 @@ class GoogleSheetsAPI {
             const params = new URLSearchParams({
                 action: 'addData',
                 module: module,
+                token: this.token,
                 ...rowData
             });
             
             const response = await fetch(`${this.appsScriptURL}?${params.toString()}`);
-            
+
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
             
             const result = await response.json();
+            if (!this.handleAuth(result)) return false;
             return result.success;
         } catch (error) {
             console.error(`Error adding data for ${module}:`, error);
@@ -104,13 +120,14 @@ class GoogleSheetsAPI {
     // Fungsi untuk menghapus data
     async deleteData(module, rowId) {
         try {
-            const response = await fetch(`${this.appsScriptURL}?action=deleteData&module=${module}&rowId=${rowId}`);
-            
+            const response = await fetch(this.authUrl(`action=deleteData&module=${module}&rowId=${rowId}`));
+
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
             
             const result = await response.json();
+            if (!this.handleAuth(result)) return false;
             return result.success;
         } catch (error) {
             console.error(`Error deleting data for ${module}:`, error);

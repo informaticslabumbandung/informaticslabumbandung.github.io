@@ -140,13 +140,14 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
     });
 });
         const session = localStorage.getItem('admin_logged_in');
-        if (session !== 'true') window.location.href = 'index.html';
+        if (session !== 'true' || !localStorage.getItem('admin_token')) window.location.href = 'index.html';
         const uname = localStorage.getItem('admin_username') || 'Admin';
         document.getElementById('adminName').textContent = uname;
         document.getElementById('welcomeText').textContent = 'Selamat datang, ' + uname + '!';
         document.getElementById('userInitials').textContent = uname.substring(0,2).toUpperCase();
         document.getElementById('userInitialsHeader').textContent = uname.substring(0,2).toUpperCase();
-        function logout(){ localStorage.removeItem('admin_logged_in'); localStorage.removeItem('admin_username'); localStorage.removeItem('login_time'); window.location.href='index.html'; }
+        function logout(){ localStorage.removeItem('admin_logged_in');
+                    localStorage.removeItem('admin_token'); localStorage.removeItem('admin_username'); localStorage.removeItem('login_time'); window.location.href='index.html'; }
 
         let table;
         function pick(obj, keys, fb='-'){ for(const k of keys){ if(obj && obj[k]!==undefined && obj[k]!=='' ) return obj[k]; } return fb; }
@@ -188,7 +189,7 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
         }
 
         async function setStatus(rowId, status){
-            const ok = await fetch(`${gsAPI.appsScriptURL}?action=updateData&module=asprak&rowId=${rowId}&columnIndex=13&newValue=${encodeURIComponent(status)}`);
+            const ok = await fetch(gsAPI.authUrl(`action=updateData&module=asprak&rowId=${rowId}&columnIndex=13&newValue=${encodeURIComponent(status)}`));
             const data = await ok.json();
             if (data.success !== false) { Swal.fire({icon:'success',title:'Status diperbarui',timer:1200,showConfirmButton:false}); loadData(); }
             else Swal.fire({icon:'error',title:'Gagal memperbarui status'});
@@ -196,7 +197,7 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
         async function hapus(rowId){
             const r = await Swal.fire({title:'Hapus data ini?',icon:'warning',showCancelButton:true,confirmButtonText:'Hapus',cancelButtonText:'Batal'});
             if (!r.isConfirmed) return;
-            const ok = await fetch(`${gsAPI.appsScriptURL}?action=deleteData&module=asprak&rowId=${rowId}`);
+            const ok = await fetch(gsAPI.authUrl(`action=deleteData&module=asprak&rowId=${rowId}`));
             const data = await ok.json();
             if (data.success !== false) { Swal.fire({icon:'success',title:'Dihapus',timer:1000,showConfirmButton:false}); loadData(); }
             else Swal.fire({icon:'error',title:'Gagal menghapus'});
