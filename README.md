@@ -69,8 +69,6 @@ Dokumen ini memetakan **Google Sheet, Google Form, dan Google Apps Script** yang
 
 ### Project lain di akun (tidak dipakai website ini / kemungkinan lama)
 
-> **GetFormPinjam** (`1Fi4D99krnVujZPZdB1zHnU1UkaNYpfD-v7rMN3bnvbSfcHuw0xUzsdD8`) dan **BebasLab** (`1UGrWObgWuM-9C5yEqPjCfqcTr6XkcmJGoCPdQWql9_1eDkYNmfaZdBSy`) sudah **digabung ke `Lab IF Admin API`** (project utama). Code-nya sekarang berada di project `1gm0uoWEqPkSGNC1ZDKAwU1CJPEf1mc6uUpu71_i8KD-gO2dHGcfcbGIb` dengan URL web app tetap: `https://script.google.com/macros/s/AKfycbx1Un1PgD0dOJyyaDVGa1lXWQK6_BsvSjDmCaAP2-35CxtOkRNXYI5nIfhjEQVpVvUs9g/exec`. Trigger `onFormSubmit` di spreadsheet sudah diarahkan ke `updateKitStatus` + `autofillReturn_` di project admin ini.
-
 > Project `KIT Status` (`16H-yu2f7...`) sudah digabung dan dihapus dari akun.
 
 > Sisa project lain (`KIT QR Setup`, `Validasi Form`, `PendaftaranAsprak`, `Script Warna`, `Admin Web`, 3× `Untitled project`, 2× `Web Jadwal`, `Script Labkom Universitas`, `Script Jadwal Labkom IF`) tetap dicatat sebagai referensi; hapus manual dari halaman `My Projects` di Google Apps Script jika sudah yakin tidak digunakan oleh autotisasi/email.
