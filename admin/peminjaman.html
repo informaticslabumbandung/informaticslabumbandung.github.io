@@ -125,6 +125,40 @@
             </div>
         </div>
 
+        <!-- Card Stok KIT Real-time -->
+        <div class="card card-fitar mb-4" style="background: white; border-radius: 15px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background:none; border-bottom: 2px solid var(--umb-gold); padding-bottom: 10px; margin-bottom: 15px;">
+                <h5 class="mb-0" style="color: var(--umb-blue); font-weight: 700;">Stok Kotak Kit Lab IF</h5>
+                <small class="text-muted">Total: <span id="totalKit">30</span></small>
+            </div>
+            <div class="card-body p-0">
+                <div id="kitStockGrid" style="min-height: 90px;overflow-x:auto;"></div>
+            </div>
+        </div>
+
+        <!-- Log Transaksi KIT -->
+        <div class="card card-fitar mb-4" style="background: white; border-radius: 15px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background:none; border-bottom: 2px solid var(--umb-gold); padding-bottom: 10px; margin-bottom: 15px;">
+                <div>
+                    <h5 class="mb-0" style="color: var(--umb-blue); font-weight: 700;">Log Peminjaman / Pengembalian KIT</h5>
+                    <small class="text-muted">Mahasiswa scan QR (catat). Status sah setelah laboran verifikasi fisik.</small>
+                </div>
+                <a class="btn btn-sm btn-outline-primary" href="https://docs.google.com/spreadsheets/d/1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg/edit?gid=14560978#gid=14560978" target="_blank" rel="noopener">Buka Sheet</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive" style="max-height: 360px; overflow-y: auto;">
+                    <table class="table table-sm table-hover mb-0">
+                        <thead style="position: sticky; top: 0; background: white; z-index: 10;">
+                            <tr>
+                                <th>Waktu</th><th>Status</th><th>Kode KIT</th><th>Nama</th><th>Kondisi</th><th>Foto</th><th>Verifikasi</th><th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kitLogTable"><tr><td colspan="8" class="text-muted">Memuat...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
         <div class="table-container">
             <h5>Data Peminjaman Ruang & Alat</h5>
             <div class="table-responsive">
@@ -153,6 +187,7 @@
     <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/utils.js"></script>
 
     <script>
         function toggleSidebar(forceClose) {
@@ -184,28 +219,12 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
     });
 });
 
-        // Definisi langsung gsAPI agar tidak terjadi error gsAPI is not defined
-        const gsAPI = {
-            appsScriptURL: 'https://script.google.com/macros/s/AKfycbx1Un1PgD0dOJyyaDVGa1lXWQK6_BsvSjDmCaAP2-35CxtOkRNXYI5nIfhjEQVpVvUs9g/exec'
-        };
-
         const PeminjamanManager = (function() {
             const API_URL = gsAPI.appsScriptURL;
             let allData = [];
             let table = null;
 
-            // Mapping berdasarkan struktur Spreadsheet Peminjaman Anda:
-            // 1: A = Email Address
-            // 2: B = Nama Kegiatan
-            // 3: C = Nama PIC
-            // 4: D = Nomor WhatsApp PIC
-            // 5: E = Tanggal Kegiatan
-            // 6: F = Tanggal Kembali
-            // 7: G = Surat Peminjaman
-            // 8: H = Waktu Mulai Kegiatan
-            // 9: I = Waktu Selesai Kegiatan
-            // 10: J = Keterangan
-            // 11: K = Status Kegiatan
+            // Kolom sheet peminjaman (Form Responses 1): 1 Timestamp,2 Email,3 Nama Kegiatan,4 Nama PIC,5 WhatsApp,6 Tanggal Kegiatan,7 Tanggal Kembali,8 Surat,9 Waktu Mulai,10 Waktu Selesai,11 Keterangan,12 Status Kegiatan
             const UPDATE_FIELDS = {
                 keterangan: 11,
                 statusKegiatan: 12
@@ -259,19 +278,21 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
             }
 
             function mapRow(item) {
+                const pick = (a, b) => item[a] ?? item[b] ?? '';
                 return {
                     rowId: item.rowId,
-                    timestamp: item.timestamp,
-                    emailAddress: item.emailAddress,
-                    namaKegiatan: item.namaKegiatan,
-                    namaPIC: item.namaPIC,
-                    nomorWhatsAppPIC: item.nomorWhatsAppPIC,
-                    tanggalKegiatan: item.tanggalKegiatan,
-                    suratPeminjaman: item.suratPeminjaman,
-                    waktuMulaiKegiatan: item.waktuMulaiKegiatan,
-                    waktuSelesaiKegiatan: item.waktuSelesaiKegiatan,
-                    keterangan: item.keterangan,
-                    statusKegiatan: item.statusKegiatan
+                    timestamp: pick('timestamp', 'Timestamp'),
+                    emailAddress: pick('emailAddress', 'Email Address'),
+                    namaKegiatan: pick('namaKegiatan', 'Nama Kegiatan'),
+                    namaPIC: pick('namaPIC', 'Nama PIC'),
+                    nomorWhatsAppPIC: pick('nomorWhatsAppPIC', 'Nomor WhatsApp PIC'),
+                    tanggalKegiatan: pick('tanggalKegiatan', 'Tanggal Kegiatan'),
+                    tanggalKembali: pick('tanggalKembali', 'Tanggal Kembali'),
+                    suratPeminjaman: pick('suratPeminjaman', 'Surat Peminjaman'),
+                    waktuMulaiKegiatan: pick('waktuMulaiKegiatan', 'Waktu Mulai Kegiatan'),
+                    waktuSelesaiKegiatan: pick('waktuSelesaiKegiatan', 'Waktu Selesai Kegiatan'),
+                    keterangan: pick('keterangan', 'Keterangan'),
+                    statusKegiatan: pick('statusKegiatan', 'Status Kegiatan')
                 };
             }
 
@@ -329,7 +350,7 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
                     const surat = item.suratPeminjaman
                         ? `<a href="${item.suratPeminjaman}" target="_blank"><i class="fas fa-file-pdf text-danger"></i> Lihat</a>`
                         : '-';
-                    const waktu = item.waktuMulaiKegiatan && item.waktuSelesaiKegiatan
+                    const waktu = (item.waktuMulaiKegiatan || item.waktuSelesaiKegiatan)
                         ? `${formatTime(item.waktuMulaiKegiatan)} - ${formatTime(item.waktuSelesaiKegiatan)}`
                         : '-';
 
@@ -370,6 +391,7 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
                     setDefaultDates();
                     await loadData();
                 },
+                applyFilters,
 
                 async viewDetail(rowId) {
                     const item = findItem(rowId);
@@ -379,11 +401,12 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
                         <div class="text-start">
                             <p><strong>Kegiatan:</strong> ${item.namaKegiatan || '-'}</p>
                             <p><strong>PIC:</strong> ${item.namaPIC || '-'}</p>
-                            <p><strong>WhatsApp:</strong> ${item.nomorWhatsAppPIC || '-'}</p>
                             <p><strong>Email:</strong> ${item.emailAddress || '-'}</p>
-                            <p><strong>Tanggal:</strong> ${formatDate(item.tanggalKegiatan)}</p>
-                            <p><strong>Waktu:</strong> ${item.waktuMulaiKegiatan && item.waktuSelesaiKegiatan ? formatTime(item.waktuMulaiKegiatan) + ' - ' + formatTime(item.waktuSelesaiKegiatan) : '-'}</p>
-                            <p><strong>Surat:</strong> ${item.suratPeminjaman ? `<a href="${item.suratPeminjaman}" target="_blank"><i class="fas fa-file-pdf text-danger"></i> Lihat</a>` : '-'}</p>
+                            <p><strong>WhatsApp:</strong> ${item.nomorWhatsAppPIC || '-'}</p>
+                            <p><strong>Tanggal Kegiatan:</strong> ${formatDate(item.tanggalKegiatan)}</p>
+                            <p><strong>Tanggal Kembali:</strong> ${formatDate(item.tanggalKembali)}</p>
+                            <p><strong>Waktu:</strong> ${formatTime(item.waktuMulaiKegiatan)} - ${formatTime(item.waktuSelesaiKegiatan)}</p>
+                            <p><strong>Surat:</strong> ${item.suratPeminjaman ? `<a href="${item.suratPeminjaman}" target="_blank">Lihat</a>` : '-'}</p>
                             <p><strong>Keterangan:</strong> ${item.keterangan || '-'}</p>
                             <p><strong>Status:</strong> ${getStatusBadge(item.statusKegiatan)}</p>
                         </div>
@@ -527,6 +550,137 @@ document.querySelectorAll('#sidebar .nav-link').forEach(link => {
             document.getElementById('welcomeText').textContent = 'Kelola Peminjaman - ' + username;
 
             PeminjamanManager.init();
+            loadKitStock();
+            loadKitLog();
+
+    // Fungsi load stok KIT dari Google Sheets
+    async function loadKitStock() {
+        const STOCK_SHEET_ID = '1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg';
+        const STOCK_GID = '1880491898'; // tab "Status Stok Real-Time" (gid 14560978 = log transaksi KIT)
+        try {
+            const res = await fetch(`https://docs.google.com/spreadsheets/d/${STOCK_SHEET_ID}/gviz/tq?tqx=out:csv&gid=${STOCK_GID}`);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const text = await res.text();
+            const rows = parseCsv(text);
+            const headers = (rows.shift() || []).map(h => h.trim());
+            const data = rows.filter(r => r.some(c => String(c||'').trim())).map(r => Object.fromEntries(headers.map((h, i) => [h, r[i] ?? ''])));
+            renderKitStock(data);
+        } catch (error) {
+            console.error('Error load stok KIT:', error);
+            document.getElementById('kitStockGrid').innerHTML = '<div class="text-muted">Gagal memuat stok (pastikan tab stok bisa diakses / dipublish).</div>';
+        }
+    }
+
+    function parseCsv(str) {
+        const out = []; let row = [], cur = '', q = false;
+        for (let i = 0; i < str.length; i++) {
+            const c = str[i], n = str[i+1];
+            if (c === '"' && q && n === '"') { cur += '"'; i++; continue; }
+            if (c === '"') { q = !q; continue; }
+            if (c === ',' && !q) { row.push(cur); cur = ''; continue; }
+            if ((c === '\n' || c === '\r') && !q) { if (c === '\r' && n === '\n') i++; row.push(cur); out.push(row); row = []; cur = ''; continue; }
+            cur += c;
+        }
+        if (cur.length || row.length) { row.push(cur); out.push(row); }
+        return out;
+    }
+
+    // Render kotak stok KIT (grid 3 baris × 10 kotak, warna sesuai status)
+    function renderKitStock(data) {
+        const grid = document.getElementById('kitStockGrid');
+        const codes = {};
+        (data || []).forEach(item => {
+            const code = String(item['Kode Kotak'] || item.kodeKotak || item['Kode Kotak Kit'] || '').trim().toUpperCase();
+            if (code.startsWith('KIT-')) codes[code] = item;
+        });
+        const statusStyle = (s) => {
+            if (/PINJAM/.test(s)) return { bg: '#dc3545', label: 'DIPINJAM' };        // merah
+            if (/MENUNGGU|CEK/.test(s)) return { bg: '#ffc107', label: 'MENUNGGU CEK', fg: '#333' }; // kuning
+            if (/MASALAH|RUSAK|HILANG/.test(s)) return { bg: '#fd7e14', label: s.includes('HILANG')||s.includes('RUSAK') ? 'RUSAK/HILANG' : 'ADA MASALAH' }; // oranye
+            return { bg: '#28a745', label: 'TERSEDIA' }; // hijau (default)
+        };
+        let html = '<div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;min-width:680px;">';
+        for (let i = 1; i <= 30; i++) {
+            const code = 'KIT-' + String(i).padStart(2, '0');
+            const item = codes[code] || {};
+            const status = String(item['Status Terakhir'] || item.statusKegiatan || item.status || '').toUpperCase().trim();
+            const st = statusStyle(status);
+            const fg = st.fg || '#fff';
+            html += `<div title="${code}: ${st.label}" style="background:${st.bg};color:${fg};border-radius:8px;padding:8px 4px;text-align:center;font-size:11px;line-height:1.2;min-height:52px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.12);">
+                <div style="font-weight:700;">${code}</div>
+                <div style="font-size:9px;opacity:.95;">${st.label}</div>
+            </div>`;
+        }
+        html += '</div>';
+        html += '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#555;">'
+            + '<span><span style="display:inline-block;width:12px;height:12px;background:#28a745;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Tersedia</span>'
+            + '<span><span style="display:inline-block;width:12px;height:12px;background:#dc3545;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Dipinjam</span>'
+            + '<span><span style="display:inline-block;width:12px;height:12px;background:#ffc107;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Menunggu Cek</span>'
+            + '<span><span style="display:inline-block;width:12px;height:12px;background:#fd7e14;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Masalah/Rusak</span>'
+            + '</div>';
+        grid.innerHTML = html;
+        document.getElementById('totalKit').textContent = '30';
+    }
+
+    async function loadKitLog() {
+        const tbody = document.getElementById('kitLogTable');
+        try {
+            const data = await gsAPI.loadData('kitlog');
+            if (!data.length) { tbody.innerHTML = '<tr><td colspan="8" class="text-muted">Belum ada log.</td></tr>'; return; }
+            const get = (o, ...keys) => keys.find(k => o[k] !== undefined && o[k] !== '') ? o[keys.find(k => o[k] !== undefined && o[k] !== '')] : '';
+            tbody.innerHTML = [...data].reverse().slice(0, 30).map(r => {
+                const ts = get(r,'Timestamp');
+                const st = get(r,'Status Transaksi');
+                const kode = get(r,'Kode Kotak Kit');
+                const nama = get(r,'Nama Lengkap Mahasiswa (Perwakilan Kelompok)');
+                const kondisi = get(r,'Kondisi Komponen');
+                const foto = get(r,'Link Foto Isi Kotak (opsional, upload ke Drive)');
+                const ver = get(r,'Verifikasi Laboran');
+                const oleh = get(r,'Diverifikasi Oleh');
+                const cat = get(r,'Catatan Verifikasi');
+                const verText = ver ? `${ver}${oleh ? ' ('+oleh+')' : ''}${cat ? ' - '+cat : ''}` : '<span class="text-warning fw-semibold">Belum dicek</span>';
+                const fotoHtml = foto ? `<a href="${foto}" target="_blank" rel="noopener">Lihat</a>` : '-';
+                const tgl = ts ? new Date(ts).toLocaleDateString('id-ID', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '-';
+                const payload = encodeURIComponent(JSON.stringify({rowId:r.rowId,kode,nama,st,ver,oleh,cat}));
+                return `<tr><td>${tgl}</td><td>${st||'-'}</td><td>${kode||'-'}</td><td>${nama||'-'}</td><td>${kondisi||'-'}</td><td>${fotoHtml}</td><td>${verText}</td><td><button class="btn btn-sm btn-outline-primary" onclick="verifyKit('${payload}')">Verifikasi</button></td></tr>`;
+            }).join('');
+        } catch (e) {
+            console.error('loadKitLog', e);
+            tbody.innerHTML = '<tr><td colspan="8" class="text-muted">Gagal memuat log KIT.</td></tr>';
+        }
+    }
+
+    window.verifyKit = async function(encoded) {
+        const item = JSON.parse(decodeURIComponent(encoded));
+        const { value: form } = await Swal.fire({
+            title: 'Verifikasi KIT',
+            html: `<div class="text-start small">
+                <div class="mb-2"><strong>${item.kode||'-'}</strong> — ${item.nama||'-'} (${item.st||'-'})</div>
+                <label class="form-label mb-1">Hasil verifikasi</label>
+                <select id="kitVer" class="form-select mb-2">
+                    <option value="OK" ${item.ver==='OK'?'selected':''}>OK (lengkap & normal)</option>
+                    <option value="Ada Masalah" ${item.ver==='Ada Masalah'?'selected':''}>Ada Masalah</option>
+                    <option value="Hilang/Rusak" ${item.ver==='Hilang/Rusak'?'selected':''}>Hilang/Rusak</option>
+                </select>
+                <label class="form-label mb-1">Diverifikasi oleh</label>
+                <input id="kitOleh" class="form-control mb-2" value="${(item.oleh||localStorage.getItem('admin_username')||'').replace(/"/g,'&quot;')}">
+                <label class="form-label mb-1">Catatan</label>
+                <input id="kitCat" class="form-control" value="${(item.cat||'').replace(/"/g,'&quot;')}" placeholder="opsional">
+            </div>`,
+            showCancelButton: true, confirmButtonText: 'Simpan', confirmButtonColor: '#002d5d',
+            preConfirm: () => ({ ver: document.getElementById('kitVer').value, oleh: document.getElementById('kitOleh').value, cat: document.getElementById('kitCat').value })
+        });
+        if (!form) return;
+        Swal.fire({ title: 'Menyimpan...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        const updates = [
+            gsAPI.updateData('kitlog', item.rowId, 'Verifikasi Laboran', form.ver),
+            gsAPI.updateData('kitlog', item.rowId, 'Diverifikasi Oleh', form.oleh),
+            gsAPI.updateData('kitlog', item.rowId, 'Catatan Verifikasi', form.cat)
+        ];
+        const ok = (await Promise.all(updates)).every(Boolean);
+        if (ok) { Swal.fire({icon:'success',title:'Tersimpan',timer:1200,showConfirmButton:false}); loadKitLog(); loadKitStock(); }
+        else Swal.fire({icon:'error',title:'Gagal menyimpan',text:'Cek koneksi/token admin lalu coba lagi.'});
+    }
         });
     </script>
 </body>

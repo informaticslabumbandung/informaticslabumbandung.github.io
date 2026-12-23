@@ -10,8 +10,9 @@ class GoogleSheetsAPI {
         this.sheetIds = {
             berita: '15JWk-ItlTGXX3xCNtO4cc8hBLdYVJkCMo0eTcac9QO4',
             bebaslab: '1Ke7WpL9qsUlez63hyctzIJuQwpCBRbf0uQr3NROtm9g',
-            peminjaman: '1Kd6te5CvI4rdn05G1taE9uaUApYxJtJdqmQeqnrut1A',
-            asprak: '1xRywx2k0seB7c0Fad_59eCtzzUIagCVHn6c_N4u9Vcs'
+            peminjaman: '1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg',
+            asprak: '1xRywx2k0seB7c0Fad_59eCtzzUIagCVHn6c_N4u9Vcs',
+            kitlog: '1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg'
         };
 
         // Sheet names untuk setiap modul (berita pakai Sheet1, lainnya Form Responses 1)
@@ -19,7 +20,8 @@ class GoogleSheetsAPI {
             berita: 'Sheet1',
             bebaslab: 'Form Responses 1',
             peminjaman: 'Form Responses 1',
-            asprak: 'Asprak'
+            asprak: 'Asprak',
+            kitlog: 'Form Responses 1' // gid 14560978; GAS perlu mapping modul ini
         };
         
         // Mode development - true akan gunakan dummy data

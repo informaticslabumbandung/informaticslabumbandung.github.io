@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan KIT Lab IF</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f8fb;color:#1f2937;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px}
+    .card{background:#fff;max-width:520px;width:100%;padding:28px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.08);text-align:center}
+    h1{font-size:20px;margin:0 0 8px;color:#002d5d}
+    p{margin:0;color:#4b5563;line-height:1.5}
+    .muted{font-size:13px;color:#6b7280;margin-top:12px}
+    .err{color:#b91c1c}
+    a{color:#00428a}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">Menyiapkan form KIT...</h1>
+    <p id="msg">Mengecek status peminjaman terakhir.</p>
+    <p class="muted" id="detail"></p>
+  </div>
+<script>
+(async () => {
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSecCtPQzcQ3AIAXVn9nIEXXnnwmy7aAnl1ZncqWsXvSvjx_xg/viewform?usp=pp_url';
+  // entry IDs (dari Google Form)
+  const E = { status:'1593568068', kit:'289718635', nama:'846999472', nim:'1404119884', kelas:'1292900818', dosen:'1207025333', wa:'1872223922' };
+  const SHEET = '1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg';
+  const GID = '14560978'; // Form Responses 1
+  const params = new URLSearchParams(location.search);
+  const kit = (params.get('kit') || '').trim().toUpperCase();
+  const title = document.getElementById('title');
+  const msg = document.getElementById('msg');
+  const detail = document.getElementById('detail');
+
+  if (!/^KIT-\d{2}$/.test(kit)) {
+    title.textContent = 'Kode KIT tidak valid';
+    msg.innerHTML = 'Gunakan link seperti <code>scan.html?kit=KIT-01</code>.';
+    return;
+  }
+
+  const kitNum = Number(kit.slice(4));
+  const kitLabel = kit + (kitNum <= 22 ? ' (Dengan LCD)' : ' (Tanpa LCD)');
+  detail.textContent = kitLabel;
+
+  // parse CSV sederhana
+  function parseCsv(str) {
+    const out = []; let row = [], cur = '', q = false;
+    for (let i = 0; i < str.length; i++) {
+      const c = str[i], n = str[i+1];
+      if (c === '"' && q && n === '"') { cur += '"'; i++; continue; }
+      if (c === '"') { q = !q; continue; }
+      if (c === ',' && !q) { row.push(cur); cur = ''; continue; }
+      if ((c === '\n' || c === '\r') && !q) { if (c === '\r' && n === '\n') i++; row.push(cur); out.push(row); row = []; cur = ''; continue; }
+      cur += c;
+    }
+    if (cur.length || row.length) { row.push(cur); out.push(row); }
+    return out;
+  }
+
+  const get = (obj, name) => obj[name] ?? '';
+  let activeLoan = null;
+  try {
+    const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&gid=${GID}`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const rows = parseCsv(await res.text());
+    const headers = (rows.shift() || []).map(h => h.trim());
+    const data = rows.filter(r => r.some(c => String(c||'').trim())).map(r => Object.fromEntries(headers.map((h,i)=>[h, r[i] ?? ''])));
+    // cari peminjaman aktif terakhir untuk KIT ini (Peminjaman tanpa Pengembalian setelahnya)
+    for (let i = data.length - 1; i >= 0; i--) {
+      const r = data[i];
+      const k = String(get(r,'Kode Kotak Kit')).trim().toUpperCase();
+      if (k !== kit && !k.startsWith(kit + ' ')) continue;
+      const st = String(get(r,'Status Transaksi')).trim().toLowerCase();
+      if (st === 'peminjaman') { activeLoan = r; break; }
+      if (st === 'pengembalian') { activeLoan = null; break; } // sudah ada pengembalian terakhir
+    }
+  } catch (e) {
+    console.warn('Gagal cek sheet, fallback ke form kosong:', e);
+    detail.textContent = kitLabel + ' (gagal cek status, form tetap dibuka)';
+  }
+
+  const url = new URL(FORM);
+  url.searchParams.set('entry.' + E.kit, kitLabel);
+  if (activeLoan) {
+    // mode pengembalian: auto-isi identitas dari peminjaman terakhir
+    url.searchParams.set('entry.' + E.status, 'Pengembalian');
+    const nama = String(get(activeLoan,'Nama Lengkap Mahasiswa (Perwakilan Kelompok)')).trim();
+    const nim = String(get(activeLoan,'NIM Mahasiswa')).trim();
+    const kelas = String(get(activeLoan,'Kelas / Mata Kuliah')).trim();
+    const dosen = String(get(activeLoan,'Nama Dosen Pengampu')).trim();
+    const wa = String(get(activeLoan,'Nomor WhatsApp Aktif')).trim();
+    if (nama) url.searchParams.set('entry.' + E.nama, nama);
+    if (nim) url.searchParams.set('entry.' + E.nim, nim);
+    if (kelas) url.searchParams.set('entry.' + E.kelas, kelas);
+    if (dosen) url.searchParams.set('entry.' + E.dosen, dosen);
+    if (wa) url.searchParams.set('entry.' + E.wa, wa);
+    title.textContent = 'Mode Pengembalian';
+    msg.textContent = `Data peminjam terakhir (${nama || 'tanpa nama'}) diisi otomatis. Lengkapi kondisi & foto.`;
+  } else {
+    url.searchParams.set('entry.' + E.status, 'Peminjaman');
+    title.textContent = 'Mode Peminjaman';
+    msg.textContent = 'KIT tersedia. Isi identitas untuk meminjam.';
+  }
+
+  // beri jeda kecil agar user sempat lihat mode
+  setTimeout(() => { location.replace(url.toString()); }, 600);
+})();
+</script>
+</body>
+</html>

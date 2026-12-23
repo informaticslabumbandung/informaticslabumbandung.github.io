@@ -289,6 +289,18 @@
                 </div>
             </div>
            
+            <!-- Stok Kotak KIT -->
+            <div class="card-table mb-4">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+                    <h4 class="fw-bold text-dark mb-0 d-flex align-items-center">
+                        <i class="fas fa-microchip me-3 fs-3" style="color: var(--umb-gold);"></i>
+                        Ketersediaan Kotak KIT
+                    </h4>
+                    <small class="text-muted">Scan QR pada kotak untuk pinjam / kembalikan.</small>
+                </div>
+                <div id="kitStockPublic" style="min-height:70px;overflow-x:auto;"><div class="text-muted small">Memuat stok KIT...</div></div>
+            </div>
+
             <!-- Tabel Status Peminjaman -->
             <div class="card-table">
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
@@ -402,7 +414,7 @@
                     <div class="d-flex align-items-center mb-4">
                         <div class="me-3 d-flex align-items-center justify-content-center" 
                             style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 12px; border: 1px solid rgba(255,193,7,0.3);">
-                            <img src="../Logo%%20IF.png" alt="Logo IF" style="height:28px;width:auto;filter:brightness(0) invert(1);">
+                            <img src="../Logo%20IF.png" alt="Logo IF" style="height:28px;width:auto;filter:brightness(0) invert(1);">
                         </div>
                         <div>
                             <h6 class="fw-bold mb-0 text-white">LABORATORIUM INFORMATIKA</h6>
@@ -558,8 +570,49 @@
             } catch (e) { console.error(e); }
         };
        
+        // Stok KIT publik (klik -> scan.html auto-prefill)
+        async function loadKitStockPublic() {
+            const el = document.getElementById('kitStockPublic');
+            const SHEET = '1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg';
+            const GID = '1880491898';
+            const parseCsv = (str) => { const out=[]; let row=[],cur='',q=false; for(let i=0;i<str.length;i++){const c=str[i],n=str[i+1]; if(c=='"'&&q&&n=='"'){cur+='"';i++;continue;} if(c=='"'){q=!q;continue;} if(c==','&&!q){row.push(cur);cur='';continue;} if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&n=='\n')i++; row.push(cur); out.push(row); row=[]; cur=''; continue;} cur+=c;} if(cur.length||row.length){row.push(cur);out.push(row);} return out; };
+            try {
+                const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&gid=${GID}`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const rows = parseCsv(await res.text());
+                const headers = (rows.shift() || []).map(h => h.trim());
+                const data = rows.filter(r => r.some(c => String(c||'').trim())).map(r => Object.fromEntries(headers.map((h,i)=>[h, r[i] ?? ''])));
+                const codes = {};
+                data.forEach(item => { const code = String(item['Kode Kotak']||'').trim().toUpperCase(); if (code.startsWith('KIT-')) codes[code]=item; });
+                const st = (s) => {
+                    if (/PINJAM/.test(s)) return {bg:'#dc3545', fg:'#fff', label:'DIPINJAM'};
+                    if (/MENUNGGU|CEK/.test(s)) return {bg:'#ffc107', fg:'#333', label:'MENUNGGU CEK'};
+                    if (/MASALAH|RUSAK|HILANG/.test(s)) return {bg:'#fd7e14', fg:'#fff', label:'MASALAH'};
+                    return {bg:'#28a745', fg:'#fff', label:'TERSEDIA'};
+                };
+                let html = '<div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;min-width:680px;">';
+                for (let i=1;i<=30;i++){
+                    const code='KIT-'+String(i).padStart(2,'0');
+                    const status=String((codes[code]||{})['Status Terakhir']||'').toUpperCase().trim();
+                    const s=st(status);
+                    html += `<div style="background:${s.bg};color:${s.fg};border-radius:8px;padding:8px 4px;text-align:center;font-size:11px;line-height:1.2;min-height:52px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.12);" title="${code}: ${s.label}"><div style="font-weight:700;">${code}</div><div style="font-size:9px;opacity:.95;">${s.label}</div></div>`;
+                }
+                html += '</div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#555;">'
+                    + '<span><span style="display:inline-block;width:12px;height:12px;background:#28a745;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Tersedia</span>'
+                    + '<span><span style="display:inline-block;width:12px;height:12px;background:#dc3545;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Dipinjam</span>'
+                    + '<span><span style="display:inline-block;width:12px;height:12px;background:#ffc107;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Menunggu Cek</span>'
+                    + '<span><span style="display:inline-block;width:12px;height:12px;background:#fd7e14;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Masalah/Rusak</span>'
+                    + '</div>';
+                el.innerHTML = html;
+            } catch (e) {
+                console.error('loadKitStockPublic', e);
+                el.innerHTML = '<div class="text-muted small">Gagal memuat stok KIT.</div>';
+            }
+        }
+
         $(document).ready(function() {
             ambilData();
+            loadKitStockPublic();
         });
        
         // 3. SUBMIT FORM
@@ -596,7 +649,7 @@
                     fetch(WEB_APP_URL, { 
                         method: "POST", 
                         body: JSON.stringify(dataObj), 
-                        mode: 'no-cors' // Mode ini membuat Javascript mengabaikan response error dari server
+                        
                     })
                     .then(() => {
                         // Karena no-cors, script akan SELALU masuk ke sini meskipun Google Script error.
