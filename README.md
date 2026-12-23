@@ -8,7 +8,7 @@ Dokumen ini memetakan **Google Sheet, Google Form, dan Google Apps Script** yang
 
 | Modul | Google Sheet (ID) | Tab | Backend / Apps Script | Dipakai di file |
 |---|---|---|---|---|
-| **KIT (log + stok)** | `1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg` | `Form Responses 1` (gid `14560978`), `Status Stok Real-Time` (gid `1880491898`) | `KIT Status` (trigger form) + `Lab IF Admin API` (verifikasi admin) | `admin/peminjaman.html`, `admin/dashboard.html`, `peminjaman/index.html`, `qr-kit/scan.html`, `admin/js/utils.js` (`kitlog`) |
+| **KIT (log + stok)** | `1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg` | `Form Responses 1` (gid `14560978`), `Status Stok Real-Time` (gid `1880491898`) | `Lab IF Admin API` (trigger form + verifikasi admin) | `admin/peminjaman.html`, `admin/dashboard.html`, `peminjaman/index.html`, `qr-kit/scan.html`, `admin/js/utils.js` (`kitlog`) |
 | **Peminjaman Ruang & Alat** | `1Kd6te5CvI4rdn05G1taE9uaUApYxJtJdqmQeqnrut1A` | `Form Responses 1` (active sheet) | `GetFormPinjam` (POST form publik) + `Lab IF Admin API` (module `peminjaman`) | `peminjaman/index.html`, `admin/peminjaman.html`, `admin/dashboard.html` |
 | **Berita** | `15JWk-ItlTGXX3xCNtO4cc8hBLdYVJkCMo0eTcac9QO4` | `Sheet1` | `Lab IF Admin API` (module `berita`) | `index.html`, `berita/index.html`, `info/index.html`, `admin/dashboard.html` |
 | **Bebas Lab** | `1Ke7WpL9qsUlez63hyctzIJuQwpCBRbf0uQr3NROtm9g` | `Form Responses 1` | `BebasLab` (POST form publik) + `Lab IF Admin API` (module `bebaslab`) | `bebas-lab/index.html`, `verifikasi.html`, `admin/dashboard.html` |
@@ -53,8 +53,7 @@ Dokumen ini memetakan **Google Sheet, Google Form, dan Google Apps Script** yang
 
 | Nama Project | Project ID | Fungsi | Link |
 |---|---|---|---|
-| **Lab IF Admin API** | `1gm0uoWEqPkSGNC1ZDKAwU1CJPEf1mc6uUpu71_i8KD-gO2dHGcfcbGIb` | Backend admin: login/token, `getData`, `addData`, `updateData`, `deleteData` untuk 5 modul; `updateKitStatus_()` dipanggil saat verifikasi KIT | [Editor](https://script.google.com/home/projects/1gm0uoWEqPkSGNC1ZDKAwU1CJPEf1mc6uUpu71_i8KD-gO2dHGcfcbGIb/edit) |
-| **KIT Status** | `16H-yu2f7YxO_5233j9-helCAxmCqw6qYzJ0iBIGhU_PR-wedr69t1A-w` | Trigger **From spreadsheet → On form submit** memanggil `updateKitStatus()` → jalankan `autofillReturn_()` (isi Nama/NIM/Kelas/Dosen/WA baris Pengembalian dari Peminjaman terakhir) lalu update `Status Stok Real-Time` | [Editor](https://script.google.com/home/projects/16H-yu2f7YxO_5233j9-helCAxmCqw6qYzJ0iBIGhU_PR-wedr69t1A-w/edit) |
+| **Lab IF Admin API** | `1gm0uoWEqPkSGNC1ZDKAwU1CJPEf1mc6uUpu71_i8KD-gO2dHGcfcbGIb` | Backend admin: login/token, `getData`, `addData`, `updateData`, `deleteData` untuk 5 modul; **trigger From spreadsheet → On form submit** memanggil `updateKitStatus()` → `autofillReturn_()` (isi Nama/NIM/Kelas/Dosen/WA baris Pengembalian dari Peminjaman terakhir) + update `Status Stok Real-Time`; `updateKitStatus_()` dipanggil saat verifikasi KIT; `setupKitTriggerOnce()` untuk pasang ulang trigger | [Editor](https://script.google.com/home/projects/1gm0uoWEqPkSGNC1ZDKAwU1CJPEf1mc6uUpu71_i8KD-gO2dHGcfcbGIb/edit) |
 | **GetFormPinjam** | `1Fi4D99krnVujZPZdB1zHnU1UkaNYpfD-v7rMN3bnvbSfcHuw0xUzsdD8` | Terima POST form peminjaman ruang & alat, upload surat ke Drive, append ke sheet `1Kd6te5...` | [Editor](https://script.google.com/home/projects/1Fi4D99krnVujZPZdB1zHnU1UkaNYpfD-v7rMN3bnvbSfcHuw0xUzsdD8/edit) |
 | **BebasLab** | `1UGrWObgWuM-9C5yEqPjCfqcTr6XkcmJGoCPdQWql9_1eDkYNmfaZdBSy` | Terima POST form Bebas Lab, upload BAP ke Drive, append ke sheet `1Ke7WpL...` | [Editor](https://script.google.com/home/projects/1UGrWObgWuM-9C5yEqPjCfqcTr6XkcmJGoCPdQWql9_1eDkYNmfaZdBSy/edit) |
 
@@ -69,6 +68,8 @@ Dokumen ini memetakan **Google Sheet, Google Form, dan Google Apps Script** yang
 > **Script Properties** wajib di `Lab IF Admin API`: `ADMIN_USER`, `ADMIN_PASS`, `TOKEN_TTL_SECONDS`.
 
 ### Project lain di akun (tidak dipakai website ini / kemungkinan lama)
+> Project `KIT Status` (`16H-yu2f7...`) sudah digabung ke `Lab IF Admin API` dan dihapus.
+
 `KIT QR Setup` (`1nrSQHiZ0...`), `Validasi Form` (`1Mo-a3qTK...`), `PendaftaranAsprak` (`1Ovcr05E...`), `Script Warna` (`1ZoW27nf...`), `Admin Web` (`1ZruBxC...`), 3× `Untitled project`, 2× `Web Jadwal`, `Script Labkom Universitas`, `Script Jadwal Labkom IF`. Jangan dihapus sebelum dipastikan tidak ada automation/email yang masih memakainya.
 
 ---
@@ -82,7 +83,7 @@ QR stiker (qr-kit/QR-Scan-KIT-01-30.png)
       • terakhir Peminjaman  → form prefill "Pengembalian" + Nama/NIM/Kelas/Dosen/WA
       • selain itu           → form prefill "Peminjaman"
   → Google Form (entry ID di atas) → baris baru di Form Responses 1
-  → Trigger "KIT Status" (on form submit):
+  → Trigger di "Lab IF Admin API" (on form submit → updateKitStatus):
       autofillReturn_()  : isi identitas baris Pengembalian jika masih kosong
       updateKitStatus()  : tulis Status Stok Real-Time
         Peminjaman   → DIPINJAM
@@ -117,7 +118,7 @@ Warna status (semua halaman): hijau `TERSEDIA`, merah `DIPINJAM`, kuning `MENUNG
 ## 6. Perawatan Cepat
 
 - **Ubah password admin** → Script Properties `ADMIN_PASS` di `Lab IF Admin API` (deploy ulang tidak perlu kalau hanya properties).
-- **Tambah/ubah kolom form KIT** → perhatikan `autofillReturn_()` di `KIT Status` dan `updateKitStatus()`/`updateKitStatus_()` (keduanya pakai nama header, bukan index, kecuali `updateData` dengan `columnIndex`).
+- **Tambah/ubah kolom form KIT** → perhatikan `autofillReturn_()`, `updateKitStatus()`, dan `updateKitStatus_()` di `Lab IF Admin API` (pakai nama header, bukan index, kecuali `updateData` dengan `columnIndex`).
 - **Sheet stok tidak muncul di halaman** → pastikan `Status Stok Real-Time` bisa diakses via `gviz/tq?tqx=out:csv&gid=1880491898` (publish / anyone with link).
-- **Trigger hilang** → di `KIT Status`: Triggers → `From spreadsheet - On form submit` → fungsi `updateKitStatus`.
+- **Trigger hilang** → di `Lab IF Admin API`: jalankan `setupKitTriggerOnce()`, atau Triggers → `From spreadsheet - On form submit` → fungsi `updateKitStatus`.
 - **Deploy ulang Web App** → `Lab IF Admin API`: Deploy → Manage deployments → Edit → New version. **URL deployment jangan diganti** supaya tidak perlu ubah kode website.
