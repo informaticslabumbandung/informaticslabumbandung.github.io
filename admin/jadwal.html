@@ -1,0 +1,463 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Jadwal | Admin Lab IF UM Bandung</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <style>
+        :root { --umb-blue: #002d5d; --umb-gold: #ffc107; --sidebar-bg: #0b1d33; }
+        body { font-family: 'Poppins', sans-serif; background-color: #f5f7fa; min-height: 100vh; display: flex; }
+        #sidebar { width: 280px; background: var(--sidebar-bg); color: white; min-height: 100vh; position: fixed; left: 0; top: 0; z-index: 1000; transition: all 0.3s ease; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        #sidebar .sidebar-header { padding: 25px 20px; background: rgba(0,0,0,0.2); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        #sidebar .sidebar-menu { padding: 20px 0; }
+        #sidebar .nav-link i { width:20px; text-align:center; font-size:1.1rem; }
+        #sidebar .nav-link:hover i { color: var(--umb-gold); }
+        .user-avatar { width:40px; height:40px; border-radius:50%; background:var(--umb-blue); color:white; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:.85rem; }
+        #sidebar .logo { display: flex; align-items: center; gap: 15px; }
+        #sidebar .logo-icon { width: 45px; height: 45px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--umb-gold); font-size: 1.5rem; }
+        #sidebar .logo-text h5 { margin: 0; font-weight: 700; font-size: 1rem; }
+        #sidebar .logo-text small { font-size: 0.7rem; opacity: 0.7; }
+        #sidebar .nav-link { color: rgba(255,255,255,0.7); padding: 15px 25px; border-left: 4px solid transparent; transition: all 0.3s; font-weight: 500; font-size: 0.9rem; display: flex; align-items: center; gap: 12px; }
+        #sidebar .nav-link:hover, #sidebar .nav-link.active { color:white; background:#1a2d4a; border-left-color:var(--umb-gold); }
+        #sidebar .logout-section { position: absolute; bottom: 0; width: 100%; padding: 20px; background: rgba(0,0,0,0.2); border-top: 1px solid rgba(255,255,255,0.05); }
+        #content { flex: 1; margin-left: 280px; padding: 20px; min-height: 100vh; }
+        .page-header { background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-left: 5px solid var(--umb-blue); }
+        .page-header h1 { color: var(--umb-blue); font-weight: 700; font-size: 1.8rem; margin: 0; }
+        @media (max-width: 992px) {
+            #sidebar { margin-left: -280px; }
+            #sidebar.show { margin-left: 0; }
+            #content { margin-left: 0; }
+        }
+        .sidebar-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:999; }
+        .sidebar-overlay.show { display:block; }
+
+        .card-box { background:#fff; border-radius:15px; padding:24px; box-shadow:0 5px 15px rgba(0,0,0,0.05); margin-bottom:20px; }
+        .form-label { font-weight:500; font-size:.9rem; }
+        .help { font-size:.78rem; color:#6b7280; }
+        code.cfg { background:#f3f4f6; padding:2px 6px; border-radius:4px; font-size:.82rem; }
+        .editor-table th { background:#f8faff; color:var(--umb-blue); font-size:.8rem; text-transform:uppercase; letter-spacing:.4px; white-space:nowrap; }
+        .editor-table td, .editor-table th { padding:10px; vertical-align:middle; }
+        .editor-table .form-control, .editor-table .form-select { font-size:.82rem; }
+        .editor-table textarea { min-width:280px; resize:vertical; line-height:1.35; }
+        .editor-table tr.grp-0 > td { background:#eef6ff; }
+        .editor-table tr.grp-1 > td { background:#fff8e6; }
+        .editor-table tr.grp-2 > td { background:#eefaf2; }
+        .editor-table tr.grp-3 > td { background:#f6efff; }
+        .editor-table tr.grp-start > td { border-top:2px solid var(--umb-blue); }
+        .editor-table tr[data-i] > td:first-child { font-weight:700; }
+    </style>
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://cdn.datatables.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; frame-src https://datastudio.google.com https://lookerstudio.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net https://docs.google.com; base-uri 'self'; form-action 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon"><img src="../Logo%20IF.png" alt="Logo IF" style="width:28px;height:28px;object-fit:contain;filter:brightness(0) invert(1);"></div>
+                <div class="logo-text"><h5>LABORATORIUM INFORMATIKA</h5><small>UM BANDUNG | ADMIN PANEL</small></div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="peminjaman.html"><i class="fas fa-laptop-house"></i><span>Kelola Peminjaman</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="bebaslab.html"><i class="fas fa-file-signature"></i><span>Kelola Bebas Lab</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="berita.html"><i class="fas fa-newspaper"></i><span>Kelola Berita</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="asprak.html"><i class="fas fa-user-graduate"></i><span>Kelola Asprak</span></a></li>
+                <li class="nav-item"><a class="nav-link active" href="jadwal.html"><i class="fas fa-calendar-alt"></i><span>Kelola Jadwal</span></a></li>
+            </ul>
+        </div>
+        <div class="logout-section">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="user-avatar" id="userInitials">AD</div>
+                    <div>
+                        <small class="d-block fw-semibold" id="adminName">Administrator</small>
+                        <small class="opacity-75">Super Admin</small>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline-light rounded-pill" onclick="logout()"><i class="fas fa-sign-out-alt me-1"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div id="content">
+        <div class="page-header d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-secondary d-lg-none" type="button" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                <h1>Kelola Jadwal</h1>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span id="welcomeText">Selamat datang, Admin!</span>
+                <div class="user-avatar" id="userInitialsHeader">AD</div>
+            </div>
+        </div>
+
+        <div class="card-box d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+            <div class="text-muted small">Edit SETTING, Group, dan Libur langsung dari sini — tanpa membuka Google Sheet.</div>
+            <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-outline-secondary btn-sm" id="btnReload"><i class="fas fa-sync-alt me-1"></i>Muat dari Sheet</button>
+                <button class="btn btn-sm" id="btnSaveSheet" style="background:var(--umb-blue);border-color:var(--umb-blue);color:#fff;"><i class="fas fa-save me-1"></i>Simpan ke Sheet</button>
+            </div>
+        </div>
+
+        <div id="msg" class="small mb-3"></div>
+
+        <div class="card-box">
+            <h5 class="mb-3" style="color:var(--umb-blue);font-weight:700;"><i class="fas fa-sliders-h me-2" style="color:var(--umb-gold);"></i>SETTING (Periode Jadwal)</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Start Date</label>
+                    <input type="date" id="setStart" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Durasi (bulan)</label>
+                    <input type="number" id="setBulan" class="form-control" min="1" max="60">
+                </div>
+                <div class="col-md-5 d-flex align-items-end">
+                    <div class="help">End Date &amp; Durasi (hari) dihitung otomatis oleh rumus sheet (<code class="cfg">=EOMONTH</code>, <code class="cfg">=B4-B2+1</code>).</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-box">
+            <h5 class="mb-3" style="color:var(--umb-blue);font-weight:700;"><i class="fas fa-exchange-alt me-2" style="color:var(--umb-gold);"></i>Jadwal Request (Override Sesi)</h5>
+            <p class="help">Dipakai saat jadwal tetap (dosen) tidak masuk: jadwal request menggantikan <b>satu sesi pada tanggal tertentu saja</b>. Pola 7 hari di Group tetap utuh; hapus override untuk mengembalikan jadwal semula.</p>
+            <div class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label small mb-1">Tanggal</label>
+                    <input type="date" id="reqDate" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small mb-1">Sesi</label>
+                    <select id="reqSesi" class="form-select"><option>Sesi 1</option><option>Sesi 2</option><option>Sesi 3</option><option>Sesi 4</option></select>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small mb-1">Teks Jadwal Request (kegiatan / jam / PIC)</label>
+                    <input type="text" id="reqTeks" class="form-control" placeholder="contoh: Request Lab - IF-5A / 07.00 - 09.50 / Bu Dina">
+                </div>
+                <div class="col-md-2">
+                    <button class="btn w-100" id="btnApplyOverride" style="background:var(--umb-blue);border-color:var(--umb-blue);color:#fff;"><i class="fas fa-check me-1"></i>Terapkan</button>
+                </div>
+            </div>
+            <div class="table-responsive mt-3">
+                <table class="table table-bordered align-middle editor-table mb-0">
+                    <thead><tr>
+                        <th style="width:150px;">Tanggal</th>
+                        <th style="width:110px;">Sesi</th>
+                        <th>Jadwal Request</th>
+                        <th style="width:90px;">Aksi</th>
+                    </tr></thead>
+                    <tbody id="overrideBody"><tr><td colspan="4" class="text-center text-muted py-3">Memuat dari sheet...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-box">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h5 class="mb-0" style="color:var(--umb-blue);font-weight:700;"><i class="fas fa-layer-group me-2" style="color:var(--umb-gold);"></i>Group (Jadwal Praktikum Berulang)</h5>
+                <button class="btn btn-outline-primary btn-sm" id="btnAddGroup"><i class="fas fa-plus me-1"></i>Tambah Group</button>
+            </div>
+            <p class="help">Isi <b>Blok Matkul / Jam / Dosen</b> satu blok per baris (baris baru = enter). <b>Sesi</b> menentukan kolom Sesi 1–4 di tabel publik. <b>Start Date</b> + <b>Freq</b> + <b>Durasi</b> mengatur pengulangan mingguan. <span class="text-muted small">Tombol hapus dinonaktifkan karena jadwal tetap (6 hari).</span></p>
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle editor-table mb-0">
+                    <thead><tr>
+                        <th style="width:40px;">#</th>
+                        <th>Blok Matkul / Jam / Dosen</th>
+                        <th style="width:110px;">Sesi</th>
+                        <th style="width:150px;">Start Date</th>
+                        <th style="width:100px;">Freq (hari)</th>
+                        <th style="width:100px;">Durasi (hari)</th>                        
+                    </tr></thead>
+                    <tbody id="groupBody"><tr><td colspan="7" class="text-center text-muted py-4">Memuat dari sheet...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-box">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h5 class="mb-0" style="color:var(--umb-blue);font-weight:700;"><i class="fas fa-umbrella-beach me-2" style="color:var(--umb-gold);"></i>Libur (Hari Libur Nasional)</h5>
+                <button class="btn btn-outline-primary btn-sm" id="btnAddLibur"><i class="fas fa-plus me-1"></i>Tambah Libur</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle editor-table mb-0">
+                    <thead><tr>
+                        <th style="width:40px;">#</th>
+                        <th style="width:170px;">Tanggal</th>
+                        <th>Keterangan Libur</th>
+                        <th style="width:50px;"></th>
+                    </tr></thead>
+                    <tbody id="liburBody"><tr><td colspan="4" class="text-center text-muted py-4">Memuat dari sheet...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-box">
+            <h5 class="mb-3" style="color:var(--umb-blue);font-weight:700;"><i class="fas fa-cog me-2" style="color:var(--umb-gold);"></i>Pengaturan Tampilan Publik</h5>
+            <p class="help mb-3">Halaman <code class="cfg">/jadwal/</code> membaca langsung <code class="cfg">Jadwal Group</code> dari sheet yang sama. Pengaturan ini hanya untuk judul &amp; sumber alternatif di browser ini.</p>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">ID Spreadsheet</label>
+                    <input type="text" id="sheetId" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">GID Jadwal</label>
+                    <input type="text" id="gidJadwal" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">GID Libur</label>
+                    <input type="text" id="gidLibur" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Judul Halaman</label>
+                    <input type="text" id="title" class="form-control">
+                </div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-3">
+                <button class="btn btn-outline-primary btn-sm" id="btnSaveCfg"><i class="fas fa-save me-1"></i>Simpan Tampilan</button>
+                <button class="btn btn-outline-secondary btn-sm" id="btnResetCfg"><i class="fas fa-undo me-1"></i>Reset Default</button>
+                <a class="btn btn-outline-success btn-sm" id="btnOpenPublic" href="../jadwal/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Buka Halaman Jadwal</a>
+                <a class="btn btn-outline-secondary btn-sm" id="btnOpenSheet" href="#" target="_blank" rel="noopener"><i class="fas fa-table me-1"></i>Buka Sheet</a>
+            </div>
+            <div id="cfgMsg" class="mt-2 small"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const API = 'https://script.google.com/macros/s/AKfycbx1Un1PgD0dOJyyaDVGa1lXWQK6_BsvSjDmCaAP2-35CxtOkRNXYI5nIfhjEQVpVvUs9g/exec';
+        const DEF = { sheetId: '14mZtp5jWd6pAjAaOQ-uSmg1KIPYrjjfoh5sBWMXl7bA', gidJadwal: '17740501', gidLibur: '622066271', title: 'Jadwal Penggunaan Ruangan' };
+        const KEY = 'labif_jadwal_config';
+        const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        const token = () => localStorage.getItem('admin_token') || '';
+        const okAlert = (title, text) => Swal.fire({ icon:'success', title, text: text || '', timer:1800, showConfirmButton:false, confirmButtonColor:'#002d5d' });
+        const errAlert = (title, text) => Swal.fire({ icon:'error', title, text: text || '', confirmButtonColor:'#002d5d' });
+        const loadingAlert = (title) => Swal.fire({ title, allowOutsideClick:false, didOpen:() => Swal.showLoading() });
+        const confirmAlert = (title, text, confirmText = 'Ya') => Swal.fire({ title, text, icon:'warning', showCancelButton:true, confirmButtonColor:'#002d5d', cancelButtonColor:'#6b7280', confirmButtonText:confirmText, cancelButtonText:'Batal' });
+
+        let data = { start: '', bulan: 12, group: [], libur: [], overrides: [] };
+
+        function toggleSidebar(forceClose) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const isOpen = sidebar.classList.contains('show');
+            const shouldClose = forceClose === true || (forceClose !== false && isOpen);
+            if (shouldClose) { sidebar.classList.remove('show'); overlay.classList.remove('show'); document.body.style.overflow = ''; }
+            else { sidebar.classList.add('show'); overlay.classList.add('show'); document.body.style.overflow = 'hidden'; }
+        }
+        function logout() {
+            Swal.fire({ title:'Logout?', text:'Yakin keluar?', icon:'question', showCancelButton:true, confirmButtonColor:'#002d5d', confirmButtonText:'Ya' })
+                .then(r => { if (r.isConfirmed) {
+                    ['admin_logged_in','admin_token','admin_username','login_time'].forEach(k => localStorage.removeItem(k));
+                    window.location.href = 'index.html';
+                }});
+        }
+        function checkSession() {
+            if (localStorage.getItem('admin_logged_in') !== 'true' || !token()) { window.location.href = 'index.html'; return false; }
+            const loginTime = localStorage.getItem('login_time');
+            if (loginTime && (Date.now() - parseInt(loginTime)) > 28800000) {
+                ['admin_logged_in','admin_token','admin_username','login_time'].forEach(k => localStorage.removeItem(k));
+                window.location.href = 'index.html'; return false;
+            }
+            return true;
+        }
+        function msg(text, ok) {
+            const el = document.getElementById('msg');
+            el.className = 'small mb-3 ' + (ok ? 'text-success' : 'text-danger');
+            el.textContent = text;
+        }
+        function handleAuth(res) {
+            if (res && res.error === 'Unauthorized') {
+                ['admin_logged_in','admin_username','admin_token','login_time'].forEach(k => localStorage.removeItem(k));
+                window.location.href = 'index.html'; return false;
+            }
+            return true;
+        }
+
+        function collect() {
+            data.start = document.getElementById('setStart').value;
+            data.bulan = document.getElementById('setBulan').value;
+            data.group = [...document.querySelectorAll('#groupBody tr[data-i]')].map(tr => ({
+                teks: tr.querySelector('.g-teks').value,
+                sesi: tr.querySelector('.g-sesi').value,
+                start: tr.querySelector('.g-start').value,
+                freq: tr.querySelector('.g-freq').value,
+                durasi: tr.querySelector('.g-durasi').value
+            }));
+            data.libur = [...document.querySelectorAll('#liburBody tr[data-i]')].map(tr => ({
+                tanggal: tr.querySelector('.l-tanggal').value,
+                nama: tr.querySelector('.l-nama').value
+            }));
+        }
+        function render() {
+            document.getElementById('setStart').value = data.start || '';
+            document.getElementById('setBulan').value = data.bulan || '';
+            const sesiOpts = ['Sesi 1','Sesi 2','Sesi 3','Sesi 4'];
+            document.getElementById('groupBody').innerHTML = data.group.map((g, i) => `<tr data-i="${i}" class="grp-${Math.floor(i / 4) % 4}${i > 0 && i % 4 === 0 ? ' grp-start' : ''}">
+                <td class="text-muted small">${i+1}</td>
+                <td><textarea class="form-control g-teks" rows="3">${esc(g.teks)}</textarea></td>
+                <td><select class="form-select g-sesi">${sesiOpts.map(s => `<option value="${s}" ${g.sesi === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+                <td><input type="date" class="form-control g-start" value="${esc(g.start)}"></td>
+                <td><input type="number" class="form-control g-freq" min="1" value="${esc(g.freq)}"></td>
+                <td><input type="number" class="form-control g-durasi" min="1" value="${esc(g.durasi)}"></td>
+            </tr>`).join('') || '<tr><td colspan="6" class="text-center text-muted py-3">Belum ada group.</td></tr>';
+            document.getElementById('liburBody').innerHTML = data.libur.map((h, i) => `<tr data-i="${i}">
+                <td class="text-muted small">${i+1}</td>
+                <td><input type="date" class="form-control l-tanggal" value="${esc(h.tanggal)}"></td>
+                <td><input type="text" class="form-control l-nama" value="${esc(h.nama)}"></td>
+                <td><button class="btn btn-sm btn-outline-danger del-libur" title="Hapus"><i class="fas fa-trash"></i></button></td>
+            </tr>`).join('') || '<tr><td colspan="4" class="text-center text-muted py-3">Belum ada hari libur.</td></tr>';
+            document.getElementById('overrideBody').innerHTML = (data.overrides || []).map((o, i) => `<tr data-i="${i}">
+                <td>${esc(o.date)}</td>
+                <td>${esc(o.sesi)}</td>
+                <td>${esc(o.teks)}</td>
+                <td><button class="btn btn-sm btn-outline-danger del-override" title="Kembalikan jadwal tetap"><i class="fas fa-undo"></i></button></td>
+            </tr>`).join('') || '<tr><td colspan="4" class="text-center text-muted py-3">Belum ada jadwal request aktif.</td></tr>';
+        }
+        async function loadFromSheet(notify = true) {
+            if (notify) loadingAlert('Memuat dari Sheet...');
+            msg('Memuat data dari sheet...', true);
+            try {
+                const r = await fetch(API + '?action=jadwalGet&token=' + encodeURIComponent(token()));
+                const res = await r.json();
+                if (!handleAuth(res)) return;
+                if (!res || res.start === undefined) throw new Error((res && res.error) || 'Gagal membaca sheet');
+                data = res;
+                render();
+                const info = `${data.group.length} group, ${data.libur.length} libur, ${(data.overrides || []).length} request (${data.start} – ${data.end})`;
+                msg(`Termuat: ${info}.`, true);
+                if (notify) okAlert('Berhasil Memuat', info);
+            } catch (e) { msg('Gagal memuat: ' + e.message, false); if (notify) errAlert('Gagal Memuat', e.message); }
+            finally { if (Swal.isLoading()) Swal.close(); }
+        }
+        async function saveToSheet() {
+            collect();
+            loadingAlert('Menyimpan ke Sheet...');
+            msg('Menyimpan ke sheet...', true);
+            try {
+                const r = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'jadwalSave', token: token(), ...data }) });
+                const res = await r.json();
+                if (!handleAuth(res)) return;
+                if (!res.success) throw new Error(res.error || 'Gagal menyimpan');
+                await loadFromSheet(false);
+                okAlert('Tersimpan ke Sheet', 'Perubahan SETTING, Group, dan Libur langsung diterapkan ke jadwal publik.');
+            } catch (e) { msg('Gagal menyimpan: ' + e.message, false); errAlert('Gagal Menyimpan', e.message); }
+            finally { if (Swal.isLoading()) Swal.close(); }
+        }
+        async function postJadwal(payload, title, okText) {
+            loadingAlert('Memproses...');
+            msg('Memproses...', true);
+            try {
+                const r = await fetch(API, { method: 'POST', body: JSON.stringify({ token: token(), ...payload }) });
+                const res = await r.json();
+                if (!handleAuth(res)) return;
+                if (!res.success) throw new Error(res.error || 'Gagal memproses');
+                await loadFromSheet(false);
+                okAlert(title, okText);
+            } catch (e) { msg('Gagal: ' + e.message, false); errAlert('Gagal Memproses', e.message); }
+            finally { if (Swal.isLoading()) Swal.close(); }
+        }
+        function loadCfg() { try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { return { ...DEF }; } }
+        function fillCfg(c) {
+            document.getElementById('sheetId').value = c.sheetId || '';
+            document.getElementById('gidJadwal').value = c.gidJadwal || '';
+            document.getElementById('gidLibur').value = c.gidLibur || '';
+            document.getElementById('title').value = c.title || '';
+            document.getElementById('btnOpenSheet').href = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(c.sheetId || DEF.sheetId) + '/edit';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!checkSession()) return;
+            const username = localStorage.getItem('admin_username') || 'Admin';
+            const initials = username.substring(0, 2).toUpperCase();
+            document.getElementById('adminName').textContent = username;
+            document.getElementById('userInitials').textContent = initials;
+            document.getElementById('userInitialsHeader').textContent = initials;
+            document.getElementById('welcomeText').textContent = 'Selamat datang, ' + username + '!';
+            document.querySelectorAll('#sidebar .nav-link').forEach(link => link.addEventListener('click', () => { if (window.innerWidth < 992) toggleSidebar(true); }));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleSidebar(true); });
+
+            fillCfg(loadCfg());
+            const tgl = new Date();
+            document.getElementById('reqDate').value = tgl.getFullYear() + '-' + String(tgl.getMonth()+1).padStart(2,'0') + '-' + String(tgl.getDate()).padStart(2,'0');
+            loadFromSheet(false);
+
+            document.getElementById('btnReload').addEventListener('click', () => loadFromSheet(true));
+            document.getElementById('btnApplyOverride').addEventListener('click', () => {
+                const date = document.getElementById('reqDate').value;
+                const sesi = document.getElementById('reqSesi').value;
+                const teks = document.getElementById('reqTeks').value.trim();
+                if (!date || !teks) { errAlert('Data Belum Lengkap', 'Tanggal dan teks jadwal request wajib diisi.'); return; }
+                document.getElementById('reqTeks').value = '';
+                postJadwal({ action: 'jadwalOverride', date, sesi, teks }, 'Jadwal Request Diterapkan', `${date} ${sesi} sekarang memakai jadwal request.`);
+            });
+            document.getElementById('overrideBody').addEventListener('click', async e => {
+                if (!e.target.closest('.del-override')) return;
+                const o = data.overrides[Number(e.target.closest('tr').dataset.i)];
+                if (!o) return;
+                const c = await confirmAlert('Kembalikan ke Jadwal Tetap?', `Hapus jadwal request ${o.date} ${o.sesi} dan pulihkan jadwal aslinya?`, 'Kembalikan');
+                if (!c.isConfirmed) return;
+                postJadwal({ action: 'jadwalOverrideClear', date: o.date, sesi: o.sesi }, 'Jadwal Tetap Dikembalikan', `Override ${o.date} ${o.sesi} dihapus.`);
+            });
+            document.getElementById('btnSaveSheet').addEventListener('click', saveToSheet);
+            document.getElementById('btnAddGroup').addEventListener('click', () => {
+                collect();
+                data.group.push({ teks: '', sesi: 'Sesi 1', start: data.start || '', freq: 7, durasi: 1 });
+                render();
+                okAlert('Group Ditambahkan', 'Baris baru siap diisi. Jangan lupa klik Simpan ke Sheet.');
+            });
+            document.getElementById('btnAddLibur').addEventListener('click', () => {
+                collect();
+                data.libur.push({ tanggal: data.start || '', nama: '' });
+                render();
+                okAlert('Libur Ditambahkan', 'Baris baru siap diisi. Jangan lupa klik Simpan ke Sheet.');
+            });
+            // tombol hapus group dinonaktifkan karena jadwal tetap (6 hari)
+            document.getElementById('groupBody').addEventListener('click', async e => {
+                if (e.target.closest('.del-group')) return;
+                collect();
+                // tindakan hapus group di-disable, hanya muat/tampilan
+            });
+            document.getElementById('liburBody').addEventListener('click', async e => {
+                if (!e.target.closest('.del-libur')) return;
+                collect();
+                const i = Number(e.target.closest('tr').dataset.i);
+                const c = await confirmAlert('Hapus Libur Ini?', 'Baris ini akan dihapus dari daftar (belum disimpan ke sheet).', 'Hapus');
+                if (!c.isConfirmed) return;
+                data.libur.splice(i, 1);
+                render();
+                okAlert('Libur Dihapus', 'Klik Simpan ke Sheet untuk menerapkan perubahan.');
+            });
+            document.getElementById('btnSaveCfg').addEventListener('click', () => {
+                const c = {
+                    sheetId: document.getElementById('sheetId').value.trim() || DEF.sheetId,
+                    gidJadwal: document.getElementById('gidJadwal').value.trim() || DEF.gidJadwal,
+                    gidLibur: document.getElementById('gidLibur').value.trim() || DEF.gidLibur,
+                    title: document.getElementById('title').value.trim() || DEF.title,
+                };
+                localStorage.setItem(KEY, JSON.stringify(c));
+                fillCfg(c);
+                document.getElementById('cfgMsg').className = 'mt-2 small text-success';
+                document.getElementById('cfgMsg').textContent = 'Pengaturan tampilan disimpan.';
+                okAlert('Pengaturan Tersimpan', 'Tampilan halaman jadwal publik diperbarui di browser ini.');
+            });
+            document.getElementById('btnResetCfg').addEventListener('click', async () => {
+                const c = await confirmAlert('Reset ke Default?', 'Pengaturan tampilan publik dikembalikan ke nilai awal.', 'Reset');
+                if (!c.isConfirmed) return;
+                localStorage.removeItem(KEY);
+                fillCfg({ ...DEF });
+                document.getElementById('cfgMsg').className = 'mt-2 small text-success';
+                document.getElementById('cfgMsg').textContent = 'Dikembalikan ke default.';
+                okAlert('Dikembalikan ke Default', 'Pengaturan tampilan publik direset.');
+            });
+        });
+    </script>
+</body>
+</html>

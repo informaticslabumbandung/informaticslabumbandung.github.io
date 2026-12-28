@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <link rel="icon" type="image/png" href="/favicon.png">
@@ -6,143 +6,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jadwal Lab IF | UM Bandung</title>
 
-        <!-- Preconnect ke Looker Studio untuk percepat DNS/TCP -->
-        <link rel="preconnect" href="https://lookerstudio.google.com" crossorigin>
-        <link rel="dns-prefetch" href="https://lookerstudio.google.com">
-
-        <!-- Bootstrap & FontAwesome -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
-        :root { 
-            --umb-blue: #002d5d; 
+        :root {
+            --umb-blue: #002d5d;
             --umb-blue-light: #00428a;
-            --umb-gold: #ffc107; 
-            --bg-light: #f8faff; 
+            --umb-gold: #ffc107;
+            --bg-light: #f8faff;
             --text-gray: #4b5563;
         }
-        
-        body { 
-            font-family: 'Poppins', sans-serif; 
-            background-color: var(--bg-light); 
-            color: #1f2937;
-            scroll-behavior: smooth;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* Navbar Modern */
-        .navbar { 
-            background: rgba(0, 45, 93, 0.98); 
-            backdrop-filter: blur(10px);
-            border-bottom: 3px solid var(--umb-gold); 
-            transition: all 0.3s ease; 
-        }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-light); color: #1f2937; scroll-behavior: smooth; display: flex; flex-direction: column; min-height: 100vh; }
+        .navbar { background: rgba(0, 45, 93, 0.98); backdrop-filter: blur(10px); border-bottom: 3px solid var(--umb-gold); transition: all 0.3s ease; }
         .navbar-brand { font-weight: 700; letter-spacing: 0.5px; color: white !important; }
-        .nav-link { 
-            font-weight: 500; 
-            font-size: 0.95rem;
-            color: rgba(255,255,255,0.7) !important; 
-            margin: 0 12px; 
-            transition: 0.3s;
-            position: relative;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0; height: 2px;
-            bottom: 0; left: 50%;
-            background-color: var(--umb-gold);
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
+        .nav-link { font-weight: 500; font-size: 0.95rem; color: rgba(255,255,255,0.7) !important; margin: 0 12px; transition: 0.3s; position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 50%; background-color: var(--umb-gold); transition: all 0.3s ease; transform: translateX(-50%); }
         .nav-link:hover::after, .nav-link.active::after { width: 100%; }
         .nav-link:hover, .nav-link.active { color: var(--umb-gold) !important; }
-
-        /* Header Halaman (Serasi dengan Info & Home) */
-        .page-header {
-            background: linear-gradient(to right, rgba(0,45,93,0.95), rgba(0,45,93,0.75)), url('../lab-if.jpeg');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            padding: 80px 0 100px;
-            text-align: center;
-            position: relative;
-        }
-        .hero-title {
-            font-weight: 800;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            letter-spacing: -1px;
-        }
-
-        /* Wrapper Overlap */
-        .overlap-wrapper {
-            margin-top: -60px;
-            position: relative;
-            z-index: 10;
-        }
-
-        /* Looker Studio Container */
-        .report-container {
-            position: relative;
-            width: 100%;
-            height: 0;
-            padding-top: 75%; /* Rasio 4:3 */
-            border-radius: 12px;
-            overflow: hidden;
-            background: white;
-            border: 1px solid #e5e7eb;
-        }
-        .report-container iframe {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            border: none;
-        }
-
-        /* Alert Warning */
-        .alert-custom {
-            background-color: #fff8e6;
-            border-left: 5px solid var(--umb-gold);
-            color: #856404;
-            border-radius: 10px;
-        }
-
-        /* Footer */
+        .page-header { background: linear-gradient(to right, rgba(0,45,93,0.95), rgba(0,45,93,0.75)), url('../lab-if.jpeg'); background-size: cover; background-position: center; color: white; padding: 80px 0 100px; text-align: center; position: relative; }
+        .hero-title { font-weight: 800; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); letter-spacing: -1px; }
+        .overlap-wrapper { margin-top: -60px; position: relative; z-index: 10; }
+        .schedule-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid #e5e7eb; background:#fff; }
+        .schedule-table { width: 100%; min-width: 900px; border-collapse: separate; border-spacing: 0; margin:0; font-size: .88rem; }
+        .schedule-table th { background: var(--umb-blue); color: #fff; padding: 14px 12px; font-weight: 600; text-align: center; vertical-align: middle; position: sticky; top: 0; }
+        .schedule-table td { padding: 12px; border-bottom: 1px solid #edf0f4; vertical-align: top; line-height: 1.45; white-space: pre-line; }
+        .schedule-table tr:last-child td { border-bottom: none; }
+        .schedule-table .col-day { width: 110px; text-align: center; font-weight: 600; color: var(--umb-blue); white-space: nowrap; }
+        .schedule-table .col-date { width: 140px; text-align: center; white-space: nowrap; }
+        .schedule-table tr.is-today td { background: #fffbea; }
+        .schedule-table tr.is-today .col-day { color: #b45309; }
+        .schedule-table tr.is-holiday td { background: #fff5f5; }
+        .badge-today { background: var(--umb-gold); color: #5a4300; font-size: .7rem; padding: 3px 8px; border-radius: 20px; font-weight: 700; display: inline-block; margin-top: 4px; }
+        .badge-libur { background: #fee2e2; color: #b91c1c; font-size: .7rem; padding: 3px 8px; border-radius: 20px; font-weight: 700; display: inline-block; margin-top: 4px; }
+        .badge-now { background: #16a34a; color: #fff; font-size: .68rem; padding: 3px 8px; border-radius: 20px; font-weight: 700; display: inline-block; margin-bottom: 6px; }
+        .sesi-now { box-shadow: inset 4px 0 0 #16a34a; background: #f0fdf4 !important; }
+        .badge-req { background: #2563eb; color: #fff; font-size: .68rem; padding: 3px 8px; border-radius: 20px; font-weight: 700; display: inline-block; margin-bottom: 6px; }
+        .sesi-req { box-shadow: inset 4px 0 0 #2563eb; background: #eff6ff !important; }
+        @keyframes live-blink { 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.15; transform:scale(.7);} }
+        .live-dot { animation: live-blink 1s ease-in-out infinite; display:inline-block; }
+        .sesi-cell { min-width: 170px; }
+        .sesi-empty { color: #c0c7d1; text-align: center; }
+        .legend-dot { display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:6px; }
+        .filter-bar .form-control, .filter-bar .form-select { border-radius: 10px; }
         .main-footer { background-color: #0b1d33; color: #ffffff; padding: 70px 0 0; margin-top: auto; }
         .footer-title { color: var(--umb-gold); font-weight: 700; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
         .footer-link { color: rgba(255,255,255,0.7); text-decoration: none; display: block; margin-bottom: 12px; transition: 0.3s; font-size: 0.9rem;}
         .footer-link:hover { color: var(--umb-gold); padding-left: 5px; }
-        
         .copyright-area { background: #071424; padding: 25px 0; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px;}
         .copyright-text { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
-        .made-by { color: rgba(255,255,255,0.5); font-size: 0.85rem; display: block; margin-top: 5px; }
-        .made-by strong { color: var(--umb-gold); }
-        
-        .social-btn {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 38px; height: 38px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.05);
-            color: white; margin-right: 10px;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
+        .social-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.05); color: white; margin-right: 10px; transition: all 0.3s ease; text-decoration: none; }
         .social-btn:hover { background: var(--umb-gold); color: var(--umb-blue); transform: translateY(-3px); }
+        @media (max-width: 767px) { .page-header { padding: 60px 0 85px; } .hero-title { font-size: 1.8rem; } }
     </style>
 
-    <!-- Security headers -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; frame-src https://datastudio.google.com https://lookerstudio.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net https://docs.google.com; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net https://docs.google.com; base-uri 'self'; form-action 'self';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
-
-    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="../index.html">
@@ -152,11 +74,9 @@
                     <small class="opacity-75" style="font-size: 0.75rem; font-weight: 500;">UNIVERSITAS MUHAMMADIYAH BANDUNG</small>
                 </div>
             </a>
-
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto py-3 py-lg-0">
                     <li class="nav-item"><a class="nav-link" href="../index.html">HOME</a></li>
@@ -170,62 +90,86 @@
         </div>
     </nav>
 
-    <!-- HEADER HALAMAN -->
     <header class="page-header">
         <div class="container">
-            <h1 class="display-5 hero-title mb-3">Jadwal Penggunaan Ruangan</h1>
-            <p class="fs-5 mb-0 max-w-2xl mx-auto opacity-75">Sistem pemantauan jadwal praktikum dan penggunaan laboratorium secara real-time.</p>
+            <h1 class="display-5 hero-title mb-3" id="pageTitle">Jadwal Penggunaan Ruangan</h1>
+            <p class="fs-5 mb-0 max-w-2xl mx-auto opacity-75">Sistem pemantauan jadwal praktikum dan penggunaan laboratorium.</p>
         </div>
     </header>
 
-    <!-- KONTEN JADWAL (OVERLAP) -->
     <section class="pb-5 flex-grow-1">
         <div class="container overlap-wrapper bg-white rounded-4 shadow p-4 p-md-5">
-            
             <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
                 <div class="d-flex align-items-center">
                     <i class="fas fa-calendar-alt fs-3 me-3" style="color: var(--umb-gold);"></i>
                     <h2 class="fw-bold mb-0" style="color: var(--umb-blue);">Tabel Jadwal</h2>
                 </div>
-                <!-- Tombol Refresh Manual (Opsional) -->
-                <button onclick="document.getElementById('jadwalFrame').src = document.getElementById('jadwalFrame').src" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-2">
-                    <i class="fas fa-sync-alt me-2"></i> Refresh Data
-                </button>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" id="btnPrev"><i class="fas fa-chevron-left me-1"></i>Minggu lalu</button>
+                    <button class="btn btn-outline-primary btn-sm rounded-pill px-3" id="btnToday">Hari ini</button>
+                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" id="btnNext">Minggu depan<i class="fas fa-chevron-right ms-1"></i></button>
+                </div>
             </div>
 
-            <!-- Iframe Looker Studio (responsive + lazy) -->
-                                    <div class="report-container shadow-sm">
-                                        <iframe
-                                            id="jadwalFrame"
-                                            src="https://datastudio.google.com/embed/reporting/12c26ded-64f2-4a86-9ba9-84e2af31bd50/page/p_e4dsxxz9td"
-                                            allowfullscreen
-                                            loading="lazy"
-                                            sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups"
-                                            style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;">
-                                        </iframe>
-                                    </div>
-            
-            <!-- Alert Informasi -->
-            <div class="alert alert-custom mt-4 border-0 shadow-sm" role="alert">
-                <div class="d-flex align-items-center">
-                    <i class="fas fa-info-circle fs-4 me-3"></i>
-                    <div>
-                        <strong>Informasi:</strong> Jadwal di atas tersinkronisasi langsung dengan sistem input asisten lab. Jika laporan tidak muncul atau error, silakan tekan tombol <strong>Refresh Data</strong> atau refresh halaman browser.
+            <div class="row g-2 mb-3 filter-bar align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label small text-muted mb-1">Cari matkul / dosen / kelas</label>
+                    <input type="text" id="q" class="form-control" placeholder="Ketik kata kunci...">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small text-muted mb-1">Tampilkan</label>
+                    <select id="rangeMode" class="form-select">
+                        <option value="week" selected>Minggu ini</option>
+                        <option value="day">Hari ini</option>
+                        <option value="all">Semua (tahun berjalan)</option>
+                    </select>
+                </div>
+                <div class="col-md-5 text-md-end">
+                    <div class="small text-muted mt-3 mt-md-0">
+                        <span class="me-3"><span class="legend-dot" style="background:#fffbea;border:1px solid #f5d76e;"></span>Hari ini</span>
+                        <span class="me-3"><span class="legend-dot" style="background:#fff5f5;border:1px solid #f5c2c2;"></span>Hari libur</span>
+                        <span><span class="legend-dot" style="background:#eff6ff;border:1px solid #93c5fd;"></span>Jadwal request</span>
                     </div>
                 </div>
             </div>
 
+            <div id="status" class="small text-muted mb-2">Memuat jadwal...</div>
+
+            <div class="schedule-wrap shadow-sm">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Hari</th>
+                            <th>Tanggal</th>
+                            <th>Sesi 1<br><small style="font-weight:400;opacity:.85">07.00 - 09.50</small></th>
+                            <th>Sesi 2<br><small style="font-weight:400;opacity:.85">10.00 - 12.50</small></th>
+                            <th>Sesi 3<br><small style="font-weight:400;opacity:.85">13.00 - 15.50</small></th>
+                            <th>Sesi 4<br><small style="font-weight:400;opacity:.85">16.00 - 18.50</small></th>
+                        </tr>
+                    </thead>
+                    <tbody id="jadwalBody">
+                        <tr><td colspan="6" class="text-center py-4 text-muted">Memuat jadwal...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert alert-custom mt-4 border-0 shadow-sm" role="alert" style="background-color:#fff8e6;border-left:5px solid var(--umb-gold);color:#856404;border-radius:10px;">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-info-circle fs-4 me-3"></i>
+                    <div>
+                        <strong>Informasi:</strong> Jadwal ditampilkan langsung dari sumber data laboratorium. Gunakan tombol <strong>Hari ini</strong> untuk lompat ke jadwal terkini.
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
-        <footer class="main-footer">
+    <footer class="main-footer">
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-4 pe-lg-5">
                     <div class="d-flex align-items-center mb-4">
-                        <div class="me-3 d-flex align-items-center justify-content-center" 
-                            style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 12px; border: 1px solid rgba(255,193,7,0.3);">
+                        <div class="me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 12px; border: 1px solid rgba(255,193,7,0.3);">
                             <img src="../Logo%20IF.png" alt="Logo IF" style="height:28px;width:auto;filter:brightness(0) invert(1);">
                         </div>
                         <div>
@@ -240,7 +184,6 @@
                         <a href="#" class="text-white opacity-75"><i class="fab fa-youtube fs-5"></i></a>
                     </div>
                 </div>
-
                 <div class="col-lg-2 col-md-4">
                     <h6 class="footer-title">Tautan</h6>
                     <a href="../index.html" class="footer-link">Home</a>
@@ -248,7 +191,6 @@
                     <a href="../jadwal/" class="footer-link">Jadwal Lab</a>
                     <a href="../fasilitas/" class="footer-link">Fasilitas</a>
                 </div>
-
                 <div class="col-lg-3 col-md-4">
                     <h6 class="footer-title">Layanan</h6>
                     <a href="../bebas-lab/" class="footer-link">Bebas Laboratorium</a>
@@ -256,7 +198,6 @@
                     <a href="https://lms.umbandung.ac.id/login/index.php" target="_blank" class="footer-link">E-Learning UMB</a>
                     <a href="#" class="footer-link">Pusat Bantuan</a>
                 </div>
-
                 <div class="col-lg-3 col-md-4">
                     <h6 class="footer-title">Kontak</h6>
                     <div class="small text-white-50">
@@ -274,32 +215,200 @@
         </div>
     </footer>
 
-    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
     <script>
         document.getElementById('tahun-otomatis').textContent = new Date().getFullYear();
-        
+
         document.addEventListener("DOMContentLoaded", function() {
             const currentPath = window.location.pathname;
-            const navLinks = document.querySelectorAll(".nav-link");
-
-            navLinks.forEach(link => {
+            document.querySelectorAll(".nav-link").forEach(link => {
                 const href = link.getAttribute("href");
                 link.classList.remove("active");
-
-                // Logika Deteksi Khusus Struktur Folder
                 const cleanHref = href.replace(/\.\.\//g, '');
-
                 if (currentPath === "/" || currentPath === "/index.html") {
-                    if (href === "../" || href === "/" || href === "index.html" || href === "../index.html") {
-                        link.classList.add("active");
-                    }
-                } 
-                else if (cleanHref !== "" && currentPath.includes(cleanHref)) {
+                    if (href === "../" || href === "/" || href === "index.html" || href === "../index.html") link.classList.add("active");
+                } else if (cleanHref !== "" && currentPath.includes(cleanHref)) {
                     link.classList.add("active");
                 }
             });
         });
+
+        const DEF = { sheetId: '14mZtp5jWd6pAjAaOQ-uSmg1KIPYrjjfoh5sBWMXl7bA', gidJadwal: '17740501', gidLibur: '622066271', title: 'Jadwal Penggunaan Ruangan' };
+        function loadCfg() {
+            try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem('labif_jadwal_config') || '{}')); } catch { return { ...DEF }; }
+        }
+        const CFG = loadCfg();
+        const DAY_NAMES = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+        const MONTHS = { jan:0,feb:1,mar:2,apr:3,mei:4,jun:5,jul:6,agu:7,sep:8,okt:9,nov:10,des:11,
+            january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11 };
+        function parseDate(s) {
+            if (!s) return null;
+            s = String(s).trim();
+            // "Sen, 5 Jan 2026" / "Monday, Dec 28, 2026"
+            let m = s.match(/[A-Za-z]+,?\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+            if (m) { const mo = MONTHS[m[2].toLowerCase().slice(0,3)]; if (mo !== undefined) return new Date(+m[3], mo, +m[1]); }
+            // "5 Jan 2026"
+            m = s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+            if (m) { const mo = MONTHS[m[2].toLowerCase().slice(0,3)]; if (mo !== undefined) return new Date(+m[3], mo, +m[1]); }
+            // dd/mm/yyyy or yyyy-mm-dd
+            m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+            if (m) return new Date(+m[3], +m[2]-1, +m[1]);
+            m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (m) return new Date(+m[1], +m[2]-1, +m[3]);
+            const d = new Date(s); return isNaN(d) ? null : d;
+        }
+        function sameDay(a,b){ return a && b && a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
+        function startOfWeek(d){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const day = x.getDay(); const diff = (day === 0 ? -6 : 1 - day); x.setDate(x.getDate() + diff); return x; } // Monday
+        function endOfWeek(d){ const s = startOfWeek(d); s.setDate(s.getDate()+6); return s; }
+        function fmtDate(d){ return d.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}); }
+        function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+        function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+        function parseCsv(str) {
+            const out=[]; let row=[],cur='',q=false;
+            for(let i=0;i<str.length;i++){const c=str[i],n=str[i+1];
+                if(c=='"'&&q&&n=='"'){cur+='"';i++;continue;}
+                if(c=='"'){q=!q;continue;}
+                if(c==','&&!q){row.push(cur);cur='';continue;}
+                if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&n=='\n')i++; row.push(cur); out.push(row); row=[]; cur=''; continue;}
+                cur+=c;
+            }
+            if(cur.length||row.length){row.push(cur);out.push(row);} return out;
+        }
+        async function fetchSheet(gid) {
+            const url = `https://docs.google.com/spreadsheets/d/${CFG.sheetId}/gviz/tq?tqx=out:csv&gid=${gid}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return parseCsv(await res.text());
+        }
+
+        let allRows = [];
+        let holidays = new Map(); // ymd -> name
+        let anchor = new Date();
+
+        function buildData(jadwalRows, liburRows) {
+            holidays = new Map();
+            (liburRows||[]).slice(1).forEach(r => {
+                const d = parseDate(r[0]);
+                const name = String(r[1]||'').trim();
+                if (d && name) holidays.set(ymd(d), name);
+            });
+            const header = (jadwalRows[0]||[]).map(h => String(h||'').trim().toLowerCase());
+            // Expect: Tanggal, Sesi 1, Sesi 2, Sesi 3, Sesi 4
+            const iTgl = header.findIndex(h => h.includes('tanggal'));
+            const iS1 = header.findIndex(h => h.includes('sesi 1'));
+            const iS2 = header.findIndex(h => h.includes('sesi 2'));
+            const iS3 = header.findIndex(h => h.includes('sesi 3'));
+            const iS4 = header.findIndex(h => h.includes('sesi 4'));
+            const idx = { tgl: iTgl>=0?iTgl:0, s1: iS1>=0?iS1:1, s2: iS2>=0?iS2:2, s3: iS3>=0?iS3:3, s4: iS4>=0?iS4:4 };
+            allRows = (jadwalRows||[]).slice(1).map(r => {
+                const raw = String(r[idx.tgl]||'').trim();
+                const d = parseDate(raw);
+                return {
+                    raw, date: d, key: d ? ymd(d) : '',
+                    s1: String(r[idx.s1]||'').trim(),
+                    s2: String(r[idx.s2]||'').trim(),
+                    s3: String(r[idx.s3]||'').trim(),
+                    s4: String(r[idx.s4]||'').trim(),
+                };
+            }).filter(r => r.date || r.raw);
+        }
+
+        function inRange(row) {
+            if (!row.date) return false;
+            const mode = document.getElementById('rangeMode').value;
+            if (mode === 'all') return true;
+            if (mode === 'day') return sameDay(row.date, anchor);
+            const s = startOfWeek(anchor); const e = endOfWeek(anchor);
+            const d = new Date(row.date.getFullYear(), row.date.getMonth(), row.date.getDate());
+            return d >= s && d <= e;
+        }
+
+        function matchesQ(row, q) {
+            if (!q) return true;
+            const hay = (row.raw+' '+row.s1+' '+row.s2+' '+row.s3+' '+row.s4).toLowerCase();
+            return hay.includes(q);
+        }
+
+        function render() {
+            const q = document.getElementById('q').value.trim().toLowerCase();
+            const mode = document.getElementById('rangeMode').value;
+            const today = new Date();
+            let rows = allRows.filter(r => inRange(r) && matchesQ(r, q));
+            rows.sort((a,b) => (a.date||0) - (b.date||0));
+
+            const tbody = document.getElementById('jadwalBody');
+            if (!rows.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Tidak ada jadwal untuk rentang ini.</td></tr>';
+            } else {
+                tbody.innerHTML = rows.map(r => {
+                    const isToday = r.date && sameDay(r.date, today);
+                    const holidayName = r.date ? holidays.get(ymd(r.date)) : '';
+                    const isSunday = r.date && r.date.getDay() === 0; // ponytail: Minggu selalu libur meski sel sheet kosong
+                    const isHoliday = !!holidayName || isSunday || [r.s1,r.s2,r.s3,r.s4].some(s => s.toLowerCase() === 'libur');
+                    const cls = (isToday ? 'is-today ' : '') + (isHoliday ? 'is-holiday' : '');
+                    const dayName = r.date ? DAY_NAMES[r.date.getDay()] : '-';
+                    const dateLabel = r.date ? fmtDate(r.date) : esc(r.raw);
+                    const badge = (isToday ? '<div><span class="badge-today">Hari ini</span></div>' : '') + (holidayName ? `<div><span class="badge-libur">${esc(holidayName)}</span></div>` : (!holidayName && isHoliday ? '<div><span class="badge-libur">Libur</span></div>' : ''));
+                    const nowMin = today.getHours() * 60 + today.getMinutes();
+                    const sesiRange = [[7*60, 9*60+50],[10*60, 12*60+50],[13*60, 15*60+50],[16*60, 18*60+50]];
+                    const activeSesi = isToday ? sesiRange.findIndex(([a,b]) => nowMin >= a && nowMin <= b) : -1;
+                    const cell = (v, idx) => {
+                        const raw = String(v||'').trim();
+                        const isReq = raw.startsWith('__REQ__'); // ponytail: sentinel dipakai bersama admin GAS untuk menandai override
+                        const t = isReq ? raw.slice(7).trim() : raw;
+                        const running = idx === activeSesi;
+                        const nowBadge = running ? '<div><span class="badge-now"><i class="fas fa-circle me-1 live-dot" style="font-size:.45rem;vertical-align:middle;"></i>Sedang berjalan</span></div>' : '';
+                        const reqBadge = isReq ? '<div><span class="badge-req"><i class="fas fa-exchange-alt me-1" style="font-size:.6rem;"></i>Jadwal Request</span></div>' : '';
+                        const clsCell = 'sesi-cell' + (running ? ' sesi-now' : '') + (isReq ? ' sesi-req' : '');
+                        if (!t) return `<td class="${clsCell} sesi-empty">${reqBadge}${nowBadge || '-'}</td>`;
+                        if (t.toLowerCase() === 'libur') return `<td class="${clsCell}" style="color:#b91c1c;font-weight:600;text-align:center;">${reqBadge}${nowBadge}Libur</td>`;
+                        return `<td class="${clsCell}">${reqBadge}${nowBadge}${esc(t)}</td>`;
+                    };
+                    return `<tr class="${cls}">
+                        <td class="col-day">${esc(dayName)}${badge}</td>
+                        <td class="col-date">${esc(dateLabel)}</td>
+                        ${cell(r.s1,0)}${cell(r.s2,1)}${cell(r.s3,2)}${cell(r.s4,3)}
+                    </tr>`;
+                }).join('');
+            }
+
+            const s = startOfWeek(anchor), e = endOfWeek(anchor);
+            let label = '';
+            if (mode === 'day') label = 'Hari: ' + fmtDate(anchor);
+            else if (mode === 'week') label = 'Minggu: ' + fmtDate(s) + ' – ' + fmtDate(e);
+            else label = 'Semua jadwal' + (allRows.length ? ' (' + allRows.filter(r=>r.date).length + ' hari)' : '');
+            const qNote = q ? ` • filter: "${q}"` : '';
+            document.getElementById('status').textContent = label + ' • ' + rows.length + ' baris' + qNote;
+        }
+
+        async function init() {
+            if (CFG.title) { document.getElementById('pageTitle').textContent = CFG.title; document.title = CFG.title + ' | UM Bandung'; }
+            try {
+                const [jadwalRows, liburRows] = await Promise.all([fetchSheet(CFG.gidJadwal), fetchSheet(CFG.gidLibur).catch(()=>[])]);
+                buildData(jadwalRows, liburRows);
+                // default anchor: today if within data range, else nearest
+                const today = new Date();
+                const hasToday = allRows.some(r => r.date && sameDay(r.date, today));
+                if (hasToday) anchor = today;
+                else {
+                    const future = allRows.find(r => r.date && r.date >= today);
+                    anchor = future ? future.date : (allRows[allRows.length-1]?.date || today);
+                }
+                render();
+            } catch (e) {
+                console.error(e);
+                document.getElementById('jadwalBody').innerHTML = '<tr><td colspan="6" class="text-center py-4 text-danger">Gagal memuat jadwal. Coba muat ulang halaman.</td></tr>';
+                document.getElementById('status').textContent = 'Gagal memuat data.';
+            }
+        }
+
+        document.getElementById('btnPrev').addEventListener('click', () => { anchor.setDate(anchor.getDate()-7); render(); });
+        document.getElementById('btnNext').addEventListener('click', () => { anchor.setDate(anchor.getDate()+7); render(); });
+        document.getElementById('btnToday').addEventListener('click', () => { anchor = new Date(); document.getElementById('rangeMode').value = 'week'; render(); });
+        document.getElementById('rangeMode').addEventListener('change', render);
+        document.getElementById('q').addEventListener('input', render);
+
+        init();
     </script>
 </body>
 </html>
