@@ -123,3 +123,38 @@ Warna status (semua halaman): hijau `TERSEDIA`, merah `DIPINJAM`, kuning `MENUNG
 - **Sheet stok tidak muncul di halaman** → pastikan `Status Stok Real-Time` bisa diakses via `gviz/tq?tqx=out:csv&gid=1880491898` (publish / anyone with link).
 - **Trigger hilang** → di `Lab IF Admin API`: jalankan `setupKitTriggerOnce()`, atau Triggers → `From spreadsheet - On form submit` → fungsi `updateKitStatus`.
 - **Deploy ulang Web App** → `Lab IF Admin API`: Deploy → Manage deployments → Edit → New version. **URL deployment jangan diganti** supaya tidak perlu ubah kode website.
+
+---
+## 7. Update hari ini (28 Des 2026) — Kelola Jadwal
+
+### Fitur utama di `admin/jadwal.html`
+
+- **Header & layout seimbang** dengan halaman admin lain: judul `Kelola Jadwal` di kiri, welcome + avatar admin di kanan, tombol **Muat dari Sheet** & **Simpan ke Sheet** dipindah ke baris baru sebagai `card-box` terpisah di bawah header (bukan menyangkut kalimat welcome).
+- **Semua tombol menggunakan SweetAlert2**: loading saat proses, sukses/error setelahnya, serta konfirmasi untuk aksi utama (Logout, Reset Default, Kembalikan override, Hapus group/libur jika aktif) dan validasi error untuk input tidak lengkap (Terapkan).
+- **Group (Jadwal Praktikum Berulang) — 6 hari, tanpa tombol hapus**: setiap baris hanya 6 kolom, warna bergilir per 4 baris (`grp-0` sampai `grp-3` dengan garis pemisah `2px` di baris kelipatan 4). Teks bantuan: *"Tombol hapus dinonaktifkan karena jadwal tetap (6 hari)"*. Klik hapus hanya `return` saja (tidak menghapus).
+- **Jadwal Request (Override Sesi)**: admin isi Tanggal + Sesi 1–4 + Teks request, klik **Terapkan**. Hanya sel satu sesi pada tanggal tersebut yang dilabeli `__REQ__` di sheet `Jadwal Group`, sisanya tetap jadwal tetap (pola 7 hari). Daftar override aktif tampil di kartu; tombol **↩** menghapus override dan pulihkan rumus asli otomatis.
+- **Public `/jadwal/`**: sel override menampilkan badge biru **"Jadwal Request"** + highlight biru, sambil badge hijau **"Sedang berjalan"** tetap aktif jika sesi sekarang. Sunda tetap merah/"Libur".
+
+### Backend: `Lab IF Admin API` (deploy v41, URL sama)
+
+- Fungsi baru: `jadwalGet` (baca SETTING/Group/Libur/overrides via token), `jadwalSave` (tulis SETTING/Group/Libur, jaga rumus `EOMONTH`/`B4-B2+1` dan `Jadwal Group` 365 baris), `jadwalOverride` (tulis `__REQ__...` ke sel Group per tanggal/sesi), `jadwalOverrideClear` (hapus override, pulihkan formula).
+- Semua action wajib token admin (`verifyToken_(p.token)`).
+- `jadwalSave` tidak mengganti `SETTING!B4`/`B5` formula, jadi end date & durasi hari tetap otomatis.
+- `jadwalOverride` hanya menulis nilai teks ke sel Group, tidak merusak formula grup.
+
+### File yang berubah
+
+- `admin/jadwal.html` — uluran lengkap (header, tabel, tombol, Swal, warna per 4 baris, fitur override).
+- `jadwal/index.html` — sudah sebelumnya memiliki badge/review untuk request override.
+- `admin/js/utils.js` — belum perlu berubah (GAS sudah menyediakan endpoint baru).
+- `README.md` — dokumentasi ini ditambahkan section 7.
+
+### Catatan penting
+
+- Jika admin klik tombol hapus di Group, tidak terjadi apa-apa (hanya return), karena jadwal tetap 6 hari belum boleh dihapus dari admin panel.
+- Override hanya mempengaruhi sesi yang dipilih tanggal tertentu; pola mingguan 7 hari di Group tidak ikut berubah.
+- Deploy ulang GAS sudah dilakukan (versi ke-41), URL web app tetap `https://script.google.com/macros/s/AKfycbx1Un1PgD0dOJyyaDVGa1lXWQK6_BsvSjDmCaAP2-35CxtOkRNXYI5nIfhjEQVpVvUs9g/exec`.
+
+---
+
+---
