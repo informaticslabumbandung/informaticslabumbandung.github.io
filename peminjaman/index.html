@@ -570,40 +570,102 @@
             } catch (e) { console.error(e); }
         };
        
-        // Stok KIT publik (klik -> scan.html auto-prefill)
+        // Stok KIT publik (klik -> detail isi kit)
         async function loadKitStockPublic() {
             const el = document.getElementById('kitStockPublic');
             const SHEET = '1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg';
             const GID = '1880491898';
             const parseCsv = (str) => { const out=[]; let row=[],cur='',q=false; for(let i=0;i<str.length;i++){const c=str[i],n=str[i+1]; if(c=='"'&&q&&n=='"'){cur+='"';i++;continue;} if(c=='"'){q=!q;continue;} if(c==','&&!q){row.push(cur);cur='';continue;} if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&n=='\n')i++; row.push(cur); out.push(row); row=[]; cur=''; continue;} cur+=c;} if(cur.length||row.length){row.push(cur);out.push(row);} return out; };
+            const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+            const KIT_MAIN = {
+                lcd: ['LCD 16x2 + Modul I2C', 'NodeMCU Type-C', 'Kabel Type-C', 'Breadboard 400', 'HC-SR04', 'DHT11', 'LDR (2x)', 'Servo SG90', 'Relay 1-Ch', 'Buzzer 5V', 'Potensio 10K', 'Kotak kit'],
+                nolcd: ['NodeMCU Type-C', 'Kabel Type-C', 'Breadboard 400', 'HC-SR04', 'DHT11', 'LDR (2x)', 'Servo SG90', 'Relay 1-Ch', 'Buzzer 5V', 'Potensio 10K', 'Kotak kit']
+            };
+            const KIT_CONS = ['Kabel jumper (30x)', 'LED RGB (2x)', 'LED biasa (6x)', 'Resistor 220\u03a9 & 10K (20x)', 'Push button (4x)'];
+            const maxQty = (name) => { const m = String(name).match(/\((\d+)x\)/i); return m ? parseInt(m[1], 10) : 1; };
+            const defDetail = (code) => {
+                const key = parseInt(code.replace(/[^0-9]/g,''),10) <= 22 ? 'lcd' : 'nolcd';
+                return { main: KIT_MAIN[key].map(n=>({n,max:maxQty(n),ok:maxQty(n),hp:false})), cons: KIT_CONS.map(n=>({n,max:maxQty(n),ok:maxQty(n),hp:true})) };
+            };
             try {
-                const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&gid=${GID}`);
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const rows = parseCsv(await res.text());
+                const [stockRes, logRes] = await Promise.all([
+                    fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&gid=${GID}`),
+                    fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&gid=14560978`)
+                ]);
+                if (!stockRes.ok) throw new Error('HTTP ' + stockRes.status);
+                const rows = parseCsv(await stockRes.text());
                 const headers = (rows.shift() || []).map(h => h.trim());
                 const data = rows.filter(r => r.some(c => String(c||'').trim())).map(r => Object.fromEntries(headers.map((h,i)=>[h, r[i] ?? ''])));
                 const codes = {};
                 data.forEach(item => { const code = String(item['Kode Kotak']||'').trim().toUpperCase(); if (code.startsWith('KIT-')) codes[code]=item; });
+
+                const logMap = {};
+                if (logRes.ok) {
+                    const lrows = parseCsv(await logRes.text());
+                    const lh = (lrows.shift() || []).map(h => h.trim());
+                    const get = (row, name) => row[lh.indexOf(name)] ?? '';
+                    lrows.forEach(r => {
+                        const code = String(get(r,'Kode Kotak Kit')).trim().toUpperCase();
+                        if (!code.startsWith('KIT-')) return;
+                        const cat = String(get(r,'Catatan Verifikasi')||'');
+                        const m = cat.match(/\[\[KITDATA:(.*?)\]\]/);
+                        const ver = String(get(r,'Verifikasi Laboran')||'').trim();
+                        const ts = String(get(r,'Timestamp')||'').trim();
+                        let detail = null; if (m) { try { detail = JSON.parse(m[1]); } catch {} }
+                        const cleanCat = cat.replace(/\s*\[\[KITDATA:.*?\]\]\s*/g,'').replace(/(^|\|\s*)Habis pakai:[^|]*/gi,'').replace(/\s*\|\s*$/,'').trim();
+                        if (m || ver) logMap[code] = { ts, ver, oleh: String(get(r,'Diverifikasi Oleh')||''), cat: cleanCat, detail };
+                    });
+                }
+
                 const st = (s) => {
                     if (/PINJAM/.test(s)) return {bg:'#dc3545', fg:'#fff', label:'DIPINJAM'};
                     if (/MENUNGGU|CEK/.test(s)) return {bg:'#ffc107', fg:'#333', label:'MENUNGGU CEK'};
                     if (/MASALAH|RUSAK|HILANG/.test(s)) return {bg:'#fd7e14', fg:'#fff', label:'MASALAH'};
                     return {bg:'#28a745', fg:'#fff', label:'TERSEDIA'};
                 };
-                let html = '<div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;min-width:680px;">';
+
+                window.__kitDetail = (code) => {
+                    const item = codes[code] || {};
+                    const status = String(item['Status Terakhir']||'').toUpperCase().trim();
+                    const s = st(status);
+                    const log = logMap[code];
+                    const d = (log && log.detail) || defDetail(code);
+                    const row = (x) => {
+                        const ok = x.ok >= x.max;
+                        const qty = x.max > 1 ? ` (${x.ok}/${x.max})` : '';
+                        const badge = ok ? '<span style="color:#16a34a;font-weight:600;">Lengkap</span>' : '<span style="color:#dc2626;font-weight:600;">Kurang'+qty+'</span>';
+                        return `<tr><td style="padding:6px 8px;border-bottom:1px solid #eee;">${esc(x.n)}</td><td style="padding:6px 8px;border-bottom:1px solid #eee;text-align:center;">${x.max}</td><td style="padding:6px 8px;border-bottom:1px solid #eee;text-align:center;">${x.ok}</td><td style="padding:6px 8px;border-bottom:1px solid #eee;">${badge}</td></tr>`;
+                    };
+                    const allItems = [...(d.main||[]), ...(d.cons||d.consumable||[])];
+                    const section = (title, arr) => arr.length ? `<div style="margin-top:10px;"><div style="font-weight:700;font-size:.82rem;margin-bottom:6px;color:#374151;">${title}</div><div style="overflow-x:auto;"><table style="width:100%;font-size:.8rem;border-collapse:collapse;"><thead><tr style="background:#f8fafc;color:#374151;"><th style="padding:6px 8px;text-align:left;">Komponen</th><th style="padding:6px 8px;text-align:center;">Total</th><th style="padding:6px 8px;text-align:center;">Ada</th><th style="padding:6px 8px;text-align:left;">Kondisi</th></tr></thead><tbody>${arr.map(row).join('')}</tbody></table></div></div>` : '';
+                    const info = log ? `<div style="font-size:.75rem;color:#6b7280;margin-top:8px;">Update terakhir: ${esc(log.ts||'-')}${log.oleh?` &bull; dicek oleh ${esc(log.oleh)}`:''}${log.cat?`<br>Catatan: ${esc(log.cat)}`:''}</div>` : `<div style="font-size:.75rem;color:#6b7280;margin-top:8px;">Belum ada data verifikasi detail. Menampilkan daftar isi standar.</div>`;
+                    Swal.fire({
+                        title: code,
+                        width: 720,
+                        html: `<div style="text-align:left;">
+                            <div style="margin-bottom:8px;"><span style="display:inline-block;padding:4px 10px;border-radius:999px;background:${s.bg};color:${s.fg};font-size:.75rem;font-weight:700;">${s.label}</span></div>
+                            ${section('Isi Kotak', allItems)}
+                            ${info}
+                        </div>`,
+                        confirmButtonText: 'Tutup', confirmButtonColor: '#002d5d'
+                    });
+                };
+
+                let htm = '<div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;min-width:680px;">';
                 for (let i=1;i<=30;i++){
                     const code='KIT-'+String(i).padStart(2,'0');
                     const status=String((codes[code]||{})['Status Terakhir']||'').toUpperCase().trim();
                     const s=st(status);
-                    html += `<div style="background:${s.bg};color:${s.fg};border-radius:8px;padding:8px 4px;text-align:center;font-size:11px;line-height:1.2;min-height:52px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.12);" title="${code}: ${s.label}"><div style="font-weight:700;">${code}</div><div style="font-size:9px;opacity:.95;">${s.label}</div></div>`;
+                    htm += `<div onclick="window.__kitDetail('${code}')" style="background:${s.bg};color:${s.fg};border-radius:8px;padding:8px 4px;text-align:center;font-size:11px;line-height:1.2;min-height:52px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:pointer;" title="Klik untuk lihat isi ${code}"><div style="font-weight:700;">${code}</div><div style="font-size:9px;opacity:.95;">${s.label}</div></div>`;
                 }
-                html += '</div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#555;">'
+                htm += '</div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#555;">'
                     + '<span><span style="display:inline-block;width:12px;height:12px;background:#28a745;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Tersedia</span>'
                     + '<span><span style="display:inline-block;width:12px;height:12px;background:#dc3545;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Dipinjam</span>'
                     + '<span><span style="display:inline-block;width:12px;height:12px;background:#ffc107;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Menunggu Cek</span>'
                     + '<span><span style="display:inline-block;width:12px;height:12px;background:#fd7e14;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Masalah/Rusak</span>'
+                    + '<span style="margin-left:auto;color:#888;">Klik kotak untuk lihat isi KIT</span>'
                     + '</div>';
-                el.innerHTML = html;
+                el.innerHTML = htm;
             } catch (e) {
                 console.error('loadKitStockPublic', e);
                 el.innerHTML = '<div class="text-muted small">Gagal memuat stok KIT.</div>';
