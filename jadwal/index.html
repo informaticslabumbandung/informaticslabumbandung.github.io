@@ -22,9 +22,13 @@
         .navbar { background: rgba(0, 45, 93, 0.98); backdrop-filter: blur(10px); border-bottom: 3px solid var(--umb-gold); transition: all 0.3s ease; }
         .navbar-brand { font-weight: 700; letter-spacing: 0.5px; color: white !important; }
         .nav-link { font-weight: 500; font-size: 0.95rem; color: rgba(255,255,255,0.7) !important; margin: 0 12px; transition: 0.3s; position: relative; }
-        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 50%; background-color: var(--umb-gold); transition: all 0.3s ease; transform: translateX(-50%); }
-        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link:not(.dropdown-toggle)::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 50%; background-color: var(--umb-gold); transition: all 0.3s ease; transform: translateX(-50%); }
+        .nav-link:not(.dropdown-toggle):hover::after, .nav-link:not(.dropdown-toggle).active::after { width: 100%; }
         .nav-link:hover, .nav-link.active { color: var(--umb-gold) !important; }
+        .dropdown-menu { border: none; box-shadow: 0 10px 30px rgba(0,0,0,.12); border-radius: 10px; padding: .4rem; min-width: 180px; }
+        .dropdown-item { border-radius: 8px; padding: .55rem .85rem; font-size: .9rem; color: #374151; }
+        .dropdown-item:hover, .dropdown-item:focus { background: rgba(0,45,93,.06); color: var(--umb-blue); }
+        .dropdown-item.active { background: rgba(0,45,93,.1); color: var(--umb-blue); font-weight: 600; }
         .page-header { background: linear-gradient(to right, rgba(0,45,93,0.95), rgba(0,45,93,0.75)), url('../lab-if.jpeg'); background-size: cover; background-position: center; color: white; padding: 80px 0 100px; text-align: center; position: relative; }
         .hero-title { font-weight: 800; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); letter-spacing: -1px; }
         .overlap-wrapper { margin-top: -60px; position: relative; z-index: 10; }
@@ -65,26 +69,41 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
+    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="../index.html">
-                <img src="../Logo%20IF.png" alt="Logo Informatika UM Bandung" class="me-3" style="height:42px;width:auto;filter:brightness(0) invert(1);">
+                <img src="../Logo%20IF.png" alt="Logo Informatika UM Bandung" class="me-3" style="height:40px;width:auto;filter:brightness(0) invert(1);">
                 <div class="d-flex flex-column">
-                    <span class="fs-6 fw-bold" style="line-height: 1.2;">LABORATORIUM INFORMATIKA</span>
-                    <small class="opacity-75" style="font-size: 0.75rem; font-weight: 500;">UNIVERSITAS MUHAMMADIYAH BANDUNG</small>
+                    <span class="fw-bold" style="font-size:.95rem;line-height:1.2;letter-spacing:.2px;">Laboratorium Informatika</span>
+                    <small style="font-size:.68rem;font-weight:500;opacity:.75;letter-spacing:.4px;">Universitas Muhammadiyah Bandung</small>
                 </div>
             </a>
+
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto py-3 py-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="../index.html">HOME</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../info/">INFO</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../jadwal/">JADWAL</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../fasilitas/">FASILITAS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../peminjaman/">PEMINJAMAN</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../bebas-lab/">BEBAS LAB</a></li>
+                <ul class="navbar-nav ms-auto align-items-lg-center py-3 py-lg-0 gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Profil</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../about/">Tentang Lab</a></li>
+                            <li><a class="dropdown-item" href="../staff/">Staf</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="../info/">Informasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../fasilitas/">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../jadwal/">Jadwal</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Layanan</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="../peminjaman/">Peminjaman</a></li>
+                            <li><a class="dropdown-item" href="../bebas-lab/">Bebas Lab</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </div>
         </div>

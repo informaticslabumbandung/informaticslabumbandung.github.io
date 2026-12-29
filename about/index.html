@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Lab | Lab IF UM Bandung</title>
+    
+    <!-- Bootstrap & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --umb-blue: #002d5d; 
+            --umb-blue-light: #00428a;
+            --umb-gold: #ffc107; 
+            --bg-light: #f8faff; 
+            --text-gray: #4b5563;
+        }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--bg-light); 
+            color: #1f2937;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar Modern */
+        .navbar { 
+            background: rgba(0, 45, 93, 0.98); 
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--umb-gold); 
+            transition: all 0.3s ease; 
+        }
+        .navbar-brand { font-weight: 700; letter-spacing: 0.5px; color: white !important; }
+        .nav-link { 
+            font-weight: 500; 
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.7) !important; 
+            margin: 0 12px; 
+            transition: 0.3s;
+            position: relative;
+        }
+        .nav-link:not(.dropdown-toggle)::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: 0; left: 50%;
+            background-color: var(--umb-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:not(.dropdown-toggle):hover::after, .nav-link:not(.dropdown-toggle).active::after { width: 100%; }
+        .nav-link:hover, .nav-link.active { color: var(--umb-gold) !important; }
+        .dropdown-menu { border: none; box-shadow: 0 10px 30px rgba(0,0,0,.12); border-radius: 10px; padding: .4rem; min-width: 180px; }
+        .dropdown-item { border-radius: 8px; padding: .55rem .85rem; font-size: .9rem; color: #374151; }
+        .dropdown-item:hover, .dropdown-item:focus { background: rgba(0,45,93,.06); color: var(--umb-blue); }
+        .dropdown-item.active { background: rgba(0,45,93,.1); color: var(--umb-blue); font-weight: 600; }
+
+        /* Header Halaman (Serasi dengan halaman lain) */
+        .page-header {
+            background: linear-gradient(to right, rgba(0,45,93,0.95), rgba(0,45,93,0.75)), url('../lab-if.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+        .hero-title {
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+        }
+
+        /* Wrapper Overlap */
+        .overlap-wrapper {
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Judul Section Modern */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            color: var(--umb-blue);
+            font-weight: 800;
+            margin-bottom: 40px;
+            font-size: 1.75rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50px; height: 4px;
+            background: var(--umb-gold);
+            bottom: -10px; left: 0;
+            border-radius: 2px;
+        }
+        .section-title.center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Card Kegunaan */
+        .card-util {
+            border: none;
+            border-radius: 16px;
+            background: #ffffff;
+            padding: 35px 25px;
+            height: 100%;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            border-bottom: 4px solid transparent;
+        }
+        .card-util:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 12px 30px rgba(0, 45, 93, 0.12);
+            border-bottom: 4px solid var(--umb-gold); 
+        }
+        .icon-box {
+            width: 70px; height: 70px;
+            background: rgba(0, 45, 93, 0.05);
+            color: var(--umb-blue);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center; justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+        }
+        .card-util:hover .icon-box {
+            background: var(--umb-blue);
+            color: var(--umb-gold);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Card Spesifikasi */
+        .card-spec {
+            border: none;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            overflow: hidden;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .card-spec:hover {
+            box-shadow: 0 12px 30px rgba(0, 45, 93, 0.12);
+        }
+        .card-header-spec {
+            background: var(--umb-blue);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-bottom: 3px solid var(--umb-gold);
+        }
+        .spec-list { list-style: none; padding: 0; margin: 0; }
+        .spec-list li { 
+            padding: 15px 20px; 
+            border-bottom: 1px solid #f3f4f6; 
+            display: flex; 
+            align-items: center;
+            color: var(--text-gray);
+            transition: background 0.3s ease;
+        }
+        .spec-list li:hover { background: #f8faff; }
+        .spec-list li i { 
+            color: var(--umb-gold); 
+            margin-right: 15px; 
+            font-size: 1.1rem;
+            width: 25px; 
+            text-align: center; 
+        }
+        .spec-list li:last-child { border-bottom: none; }
+
+        /* Dokumentasi Images */
+        .img-doc-wrapper {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            position: relative;
+        }
+        .img-doc {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+        .img-doc-wrapper:hover .img-doc { 
+            transform: scale(1.08); 
+            filter: brightness(0.85); 
+        }
+
+        /* Footer */
+        .main-footer { background-color: #081627; color: #ffffff; padding: 70px 0 0; margin-top: auto; }
+        .footer-title { color: var(--umb-gold); font-weight: 700; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-link { color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 12px; transition: 0.3s; font-size: 0.9rem;}
+        .footer-link:hover { color: var(--umb-gold); padding-left: 8px; }
+        
+        .social-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: white; margin-right: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .social-btn:hover { background: var(--umb-gold); color: var(--umb-blue); transform: translateY(-3px); }
+
+        .copyright-area { background: #050e1a; padding: 25px 0; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
+    </style>
+
+    <!-- Security headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; frame-src https://datastudio.google.com https://lookerstudio.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net https://docs.google.com; base-uri 'self'; form-action 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="../Logo%20IF.png" alt="Logo Informatika UM Bandung" class="me-3" style="height:40px;width:auto;filter:brightness(0) invert(1);">
+                <div class="d-flex flex-column">
+                    <span class="fw-bold" style="font-size:.95rem;line-height:1.2;letter-spacing:.2px;">Laboratorium Informatika</span>
+                    <small style="font-size:.68rem;font-weight:500;opacity:.75;letter-spacing:.4px;">Universitas Muhammadiyah Bandung</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center py-3 py-lg-0 gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Profil</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item active" href="../about/">Tentang Lab</a></li>
+                            <li><a class="dropdown-item" href="../staff/">Staf</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="../info/">Informasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../fasilitas/">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../jadwal/">Jadwal</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Layanan</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="../peminjaman/">Peminjaman</a></li>
+                            <li><a class="dropdown-item" href="../bebas-lab/">Bebas Lab</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER HALAMAN -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="display-5 hero-title mb-3">Tentang Laboratorium</h1>
+            <p class="fs-5 mb-0 max-w-2xl mx-auto opacity-75">Profil Laboratorium Informatika Universitas Muhammadiyah Bandung.</p>
+        </div>
+    </header>
+
+    <!-- KONTEN FASILITAS (OVERLAP) -->
+    <section class="pb-5 flex-grow-1">
+        <div class="container overlap-wrapper bg-white rounded-4 shadow p-4 p-md-5">
+
+            <div class="text-center mb-4">
+                <h2 class="section-title center">Tentang Laboratorium</h2>
+            </div>
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-7">
+                    <p class="text-secondary" style="line-height:1.9;">
+                        Laboratorium Informatika Universitas Muhammadiyah Bandung merupakan fasilitas penunjang akademik
+                        bagi mahasiswa Program Studi Teknik Informatika untuk kegiatan praktikum, pembelajaran, riset,
+                        dan pengembangan teknologi.
+                    </p>
+                    <p class="text-secondary" style="line-height:1.9;">
+                        Lab ini menjadi tempat mahasiswa mengasah kemampuan teknis secara langsung ? mulai dari pemrograman,
+                        jaringan, sistem tertanam (IoT), hingga pengembangan perangkat lunak ? dengan pendampingan dosen
+                        dan asisten laboratorium.
+                    </p>
+                    <div class="mt-4 p-4 rounded-3" style="background:#f8faff;border-left:4px solid var(--umb-gold);">
+                        <div class="fw-semibold mb-1" style="color:var(--umb-blue);">Fokus</div>
+                        <div class="text-secondary" style="line-height:1.8;">Unggul dalam keilmuan dan islami dalam karakter, melalui layanan laboratorium yang tertib, aman, dan mendukung pembelajaran.</div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card-util mb-3">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="icon-box mb-0" style="width:52px;height:52px;font-size:1.2rem;flex:0 0 52px;"><i class="fas fa-bullseye"></i></div>
+                            <div>
+                                <div class="fw-bold mb-1" style="color:var(--umb-blue);">Fungsi Utama</div>
+                                <div class="text-secondary small" style="line-height:1.8;">Mendukung praktikum mata kuliah, riset mahasiswa/dosen, dan kegiatan akademik Teknik Informatika.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-util mb-3">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="icon-box mb-0" style="width:52px;height:52px;font-size:1.2rem;flex:0 0 52px;"><i class="fas fa-users"></i></div>
+                            <div>
+                                <div class="fw-bold mb-1" style="color:var(--umb-blue);">Pengguna</div>
+                                <div class="text-secondary small" style="line-height:1.8;">Mahasiswa, dosen, dan civitas akademika Teknik Informatika UM Bandung.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-util">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="icon-box mb-0" style="width:52px;height:52px;font-size:1.2rem;flex:0 0 52px;"><i class="fas fa-location-dot"></i></div>
+                            <div>
+                                <div class="fw-bold mb-1" style="color:var(--umb-blue);">Lokasi</div>
+                                <div class="text-secondary small" style="line-height:1.8;">Gedung KH. Ahmad Dahlan Lt. 3, Ruang 3, Kampus UM Bandung, Jl. Soekarno Hatta No.752, Bandung.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+        <footer class="main-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 pe-lg-5">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="me-3 d-flex align-items-center justify-content-center" 
+                            style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 12px; border: 1px solid rgba(255,193,7,0.3);">
+                            <img src="../Logo%20IF.png" alt="Logo IF" style="height:28px;width:auto;filter:brightness(0) invert(1);">
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-white">LABORATORIUM INFORMATIKA</h6>
+                            <small style="color: #ffc107; font-size: 0.75rem;">UM BANDUNG</small>
+                        </div>
+                    </div>
+                    <p class="text-white-50 small mb-4">Pusat praktikum, riset, dan pengembangan teknologi mahasiswa Teknik Informatika UM Bandung. Unggul dalam keilmuan dan islami dalam karakter.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white opacity-75"><i class="fab fa-instagram fs-5"></i></a>
+                        <a href="#" class="text-white opacity-75"><i class="fab fa-facebook fs-5"></i></a>
+                        <a href="#" class="text-white opacity-75"><i class="fab fa-youtube fs-5"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="footer-title">Tautan</h6>
+                    <a href="../index.html" class="footer-link">Home</a>
+                    <a href="../info/" class="footer-link">Info & Berita</a>
+                    <a href="../jadwal/" class="footer-link">Jadwal Lab</a>
+                    <a href="../fasilitas/" class="footer-link">Fasilitas</a>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="footer-title">Layanan</h6>
+                    <a href="../bebas-lab/" class="footer-link">Bebas Laboratorium</a>
+                    <a href="../asprak/" class="footer-link">Asisten Praktikum</a>
+                    <a href="https://lms.umbandung.ac.id/login/index.php" target="_blank" class="footer-link">E-Learning UMB</a>
+                    <a href="#" class="footer-link">Pusat Bantuan</a>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="footer-title">Kontak</h6>
+                    <div class="small text-white-50">
+                        <p><i class="fas fa-map-marker-alt text-warning me-2"></i> Jl. Soekarno Hatta No.752, Bandung.</p>
+                        <p><i class="fas fa-envelope text-warning me-2"></i> informaticslab.umbandung@gmail.com</p>
+                        <p><i class="fas fa-phone text-warning me-2"></i> (022) 1234567</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-area mt-5">
+            <div class="container text-center">
+                <span class="copyright-text">&copy; <span id="tahun-otomatis"></span> Teknik Informatika. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    <script>
+        document.getElementById('tahun-otomatis').textContent = new Date().getFullYear();
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll(".nav-link");
+
+            navLinks.forEach(link => {
+                const href = link.getAttribute("href");
+                link.classList.remove("active");
+
+                // Logika Deteksi Khusus Struktur Folder
+                const cleanHref = href.replace(/\.\.\//g, '');
+
+                if (currentPath === "/" || currentPath === "/index.html") {
+                    if (href === "../" || href === "/" || href === "index.html" || href === "../index.html") {
+                        link.classList.add("active");
+                    }
+                } 
+                else if (cleanHref !== "" && currentPath.includes(cleanHref)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

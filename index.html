@@ -49,7 +49,7 @@
             transition: 0.3s;
             position: relative;
         }
-        .nav-link::after {
+        .nav-link:not(.dropdown-toggle)::after {
             content: '';
             position: absolute;
             width: 0; height: 2px;
@@ -58,8 +58,12 @@
             transition: all 0.3s ease;
             transform: translateX(-50%);
         }
-        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link:not(.dropdown-toggle):hover::after, .nav-link:not(.dropdown-toggle).active::after { width: 100%; }
         .nav-link:hover, .nav-link.active { color: var(--umb-gold) !important; }
+        .dropdown-menu { border: none; box-shadow: 0 10px 30px rgba(0,0,0,.12); border-radius: 10px; padding: .4rem; min-width: 180px; }
+        .dropdown-item { border-radius: 8px; padding: .55rem .85rem; font-size: .9rem; color: #374151; }
+        .dropdown-item:hover, .dropdown-item:focus { background: rgba(0,45,93,.06); color: var(--umb-blue); }
+        .dropdown-item.active { background: rgba(0,45,93,.1); color: var(--umb-blue); font-weight: 600; }
 
         /* Hero Section */
         .hero-section {
@@ -225,15 +229,14 @@
     </style>
 </head>
 <body>
-
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <img src="Logo%20IF.png" alt="Logo Informatika UM Bandung" class="me-3" style="height:42px;width:auto;filter:brightness(0) invert(1);">
+                <img src="Logo%20IF.png" alt="Logo Informatika UM Bandung" class="me-3" style="height:40px;width:auto;filter:brightness(0) invert(1);">
                 <div class="d-flex flex-column">
-                    <span class="fs-6 fw-bold" style="line-height: 1.2;">LABORATORIUM INFORMATIKA</span>
-                    <small class="opacity-75" style="font-size: 0.75rem; font-weight: 500;">UNIVERSITAS MUHAMMADIYAH BANDUNG</small>
+                    <span class="fw-bold" style="font-size:.95rem;line-height:1.2;letter-spacing:.2px;">Laboratorium Informatika</span>
+                    <small style="font-size:.68rem;font-weight:500;opacity:.75;letter-spacing:.4px;">Universitas Muhammadiyah Bandung</small>
                 </div>
             </a>
 
@@ -242,13 +245,25 @@
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto py-3 py-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
-                    <li class="nav-item"><a class="nav-link" href="info/">INFO</a></li>
-                    <li class="nav-item"><a class="nav-link" href="jadwal/">JADWAL</a></li>
-                    <li class="nav-item"><a class="nav-link" href="fasilitas/">FASILITAS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="peminjaman/">PEMINJAMAN</a></li>
-                    <li class="nav-item"><a class="nav-link" href="bebas-lab/">BEBAS LAB</a></li>
+                <ul class="navbar-nav ms-auto align-items-lg-center py-3 py-lg-0 gap-lg-1">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Beranda</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Profil</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="about/">Tentang Lab</a></li>
+                            <li><a class="dropdown-item" href="staff/">Staf</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="info/">Informasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fasilitas/">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="jadwal/">Jadwal</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Layanan</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="peminjaman/">Peminjaman</a></li>
+                            <li><a class="dropdown-item" href="bebas-lab/">Bebas Lab</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -424,7 +439,21 @@
                     
                     latestNews.forEach(row => {
                                                                 const idBerita = row[0] || '';
-                                                                const tanggal = row[1] || 'Baru Saja';
+                                            
+                    const formatTanggal = (s, fallback='Baru Saja') => {
+                        const t = String(s || '').trim();
+                        if (!t) return fallback;
+                        const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+                        const en = {january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
+                        let m = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+                        if (m) return parseInt(m[3],10) + ' ' + bulan[parseInt(m[2],10)-1] + ' ' + m[1];
+                        m = t.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+                        if (m && en[m[2].toLowerCase()] !== undefined) return parseInt(m[1],10) + ' ' + bulan[en[m[2].toLowerCase()]] + ' ' + m[3];
+                        const d = new Date(t);
+                        if (!isNaN(d) && /\d{4}/.test(t)) return d.getDate() + ' ' + bulan[d.getMonth()] + ' ' + d.getFullYear();
+                        return t;
+                    };
+                    const tanggal = formatTanggal(row[1], 'Baru Saja');
                                                                 const judul = row[2] || 'Tanpa Judul';
                                                                 const gambar = row[3] || 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&q=80';
                                                                 const isi = row[4] || '';
