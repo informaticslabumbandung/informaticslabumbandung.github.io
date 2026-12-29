@@ -12,7 +12,8 @@ class GoogleSheetsAPI {
             bebaslab: '1Ke7WpL9qsUlez63hyctzIJuQwpCBRbf0uQr3NROtm9g',
             peminjaman: '1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg',
             asprak: '1xRywx2k0seB7c0Fad_59eCtzzUIagCVHn6c_N4u9Vcs',
-            kitlog: '1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg'
+            kitlog: '1z35EWJe5DsSKqoRutAPD7ykHoWiJX8BQF_Ceq8rGUEg',
+            staff: '15JWk-ItlTGXX3xCNtO4cc8hBLdYVJkCMo0eTcac9QO4'
         };
 
         // Sheet names untuk setiap modul (berita pakai Sheet1, lainnya Form Responses 1)
@@ -21,7 +22,8 @@ class GoogleSheetsAPI {
             bebaslab: 'Form Responses 1',
             peminjaman: 'Form Responses 1',
             asprak: 'Asprak',
-            kitlog: 'Form Responses 1' // gid 14560978; GAS perlu mapping modul ini
+            kitlog: 'Form Responses 1', // gid 14560978; GAS perlu mapping modul ini
+            staff: 'Staf'
         };
         
         // Mode development - true akan gunakan dummy data
@@ -30,6 +32,7 @@ class GoogleSheetsAPI {
     }
 
     get token() { return localStorage.getItem('admin_token') || ''; }
+    lastError = '';
 
     authUrl(query) { return `${this.appsScriptURL}?${query}&token=${encodeURIComponent(this.token)}`; }
 
@@ -85,6 +88,7 @@ class GoogleSheetsAPI {
             }
             
             const result = await response.json();
+            this.lastError = result.error || '';
             if (!this.handleAuth(result)) return false;
             return result.success;
         } catch (error) {
@@ -111,6 +115,7 @@ class GoogleSheetsAPI {
             }
             
             const result = await response.json();
+            this.lastError = result.error || '';
             if (!this.handleAuth(result)) return false;
             return result.success;
         } catch (error) {
@@ -129,6 +134,7 @@ class GoogleSheetsAPI {
             }
             
             const result = await response.json();
+            this.lastError = result.error || '';
             if (!this.handleAuth(result)) return false;
             return result.success;
         } catch (error) {

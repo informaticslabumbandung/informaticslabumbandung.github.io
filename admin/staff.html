@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net https://docs.google.com; base-uri 'self'; form-action 'self';">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Staf | Admin Lab IF UM Bandung</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --umb-blue:#002d5d; --umb-blue-light:#00428a; --umb-gold:#ffc107; --sidebar-bg:#0b1d33; }
+        body { font-family:'Poppins',sans-serif; background:#f5f7fa; min-height:100vh; display:flex; }
+        #sidebar { width:280px; background:var(--sidebar-bg); color:white; min-height:100vh; position:fixed; left:0; top:0; z-index:1000; }
+        #sidebar .sidebar-header { padding:25px 20px; background:rgba(0,0,0,0.2); border-bottom:1px solid rgba(255,255,255,0.05); }
+        #sidebar .logo { display:flex; align-items:center; gap:15px; }
+        #sidebar .logo-icon { width:45px; height:45px; background:rgba(255,255,255,0.1); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--umb-gold); font-size:1.5rem; }
+        #sidebar .logo-text h5 { margin:0; font-weight:700; font-size:1rem; }
+        #sidebar .logo-text small { font-size:0.7rem; opacity:0.7; }
+        #sidebar .sidebar-menu { padding:20px 0; }
+        #sidebar .nav-link { color:rgba(255,255,255,0.7); padding:15px 25px; border-left:4px solid transparent; transition:all .3s; font-weight:500; font-size:.9rem; display:flex; align-items:center; gap:12px; }
+        #sidebar .nav-link:hover, #sidebar .nav-link.active { color:white; background:rgba(255,255,255,0.05); border-left-color:var(--umb-gold); }
+        #sidebar .nav-link i { width:20px; text-align:center; font-size:1.1rem; }
+        #sidebar .logout-section { position:absolute; bottom:0; width:100%; padding:20px; background:rgba(0,0,0,0.2); }
+        .user-avatar { width:40px; height:40px; border-radius:50%; background:var(--umb-blue); color:white; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:.85rem; }
+        #content { flex:1; margin-left:280px; padding:20px; min-height:100vh; }
+        .page-header { background:white; border-radius:15px; padding:25px; margin-bottom:25px; box-shadow:0 5px 15px rgba(0,0,0,.05); border-left:5px solid var(--umb-blue); }
+        .page-header h1 { color:var(--umb-blue); font-weight:700; font-size:1.8rem; margin:0; }
+        .table-container { background:white; border-radius:15px; padding:25px; box-shadow:0 5px 15px rgba(0,0,0,.05); }
+        .btn-action { padding:6px 12px; border-radius:8px; font-size:.85rem; font-weight:600; }
+        .btn-edit { background:rgba(0,45,93,.1); color:var(--umb-blue); }
+        .btn-edit:hover { background:var(--umb-blue); color:#fff; }
+        .btn-delete { background:rgba(220,53,69,.1); color:#dc3545; }
+        .btn-delete:hover { background:#dc3545; color:#fff; }
+        .foto-thumb { width:44px; height:44px; border-radius:50%; object-fit:cover; background:#e9eef5; display:inline-flex; align-items:center; justify-content:center; color:#6b7280; }
+        @media (max-width: 992px) { #sidebar { margin-left:-280px; } #sidebar.show { margin-left:0; } #content { margin-left:0; } }
+        .sidebar-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:999; }
+        .sidebar-overlay.show { display:block; }
+    </style>
+</head>
+<body>
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon"><img src="../Logo%20IF.png" alt="Logo IF" style="width:28px;height:28px;object-fit:contain;filter:brightness(0) invert(1);"></div>
+                <div class="logo-text"><h5>LABORATORIUM INFORMATIKA</h5><small>UM BANDUNG | ADMIN PANEL</small></div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="peminjaman.html"><i class="fas fa-laptop-house"></i><span>Kelola Peminjaman</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="bebaslab.html"><i class="fas fa-file-signature"></i><span>Kelola Bebas Lab</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="berita.html"><i class="fas fa-newspaper"></i><span>Kelola Berita</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="asprak.html"><i class="fas fa-user-graduate"></i><span>Kelola Asprak</span></a></li>
+                <li class="nav-item"><a class="nav-link active" href="staff.html"><i class="fas fa-users"></i><span>Kelola Staf</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="jadwal.html"><i class="fas fa-calendar-alt"></i><span>Kelola Jadwal</span></a></li>
+            </ul>
+        </div>
+        <div class="logout-section">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="user-avatar" id="userInitials">AD</div>
+                    <div><small class="d-block fw-semibold" id="adminName">Administrator</small><small class="opacity-75">Super Admin</small></div>
+                </div>
+                <button class="btn btn-sm btn-outline-light rounded-pill" onclick="logout()"><i class="fas fa-sign-out-alt me-1"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div id="content">
+        <div class="page-header d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-secondary d-lg-none" type="button" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                <h1>Kelola Staf &amp; Pengelola Lab</h1>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span id="welcomeText">Selamat datang, Admin!</span>
+                <div class="user-avatar" id="userInitialsHeader">AD</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <div>
+                    <h5 class="mb-1" style="color:var(--umb-blue);font-weight:700;">Daftar Staf</h5>
+                    <small class="text-muted">Data tampil di halaman publik <code>/staff/</code>. Urutan kecil tampil lebih dulu.</small>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary" onclick="loadStaff()"><i class="fas fa-rotate me-1"></i>Muat ulang</button>
+                    <button class="btn btn-sm btn-primary" style="background:var(--umb-blue);border-color:var(--umb-blue);" data-bs-toggle="modal" data-bs-target="#staffModal" onclick="openAdd()"><i class="fas fa-plus me-1"></i>Tambah</button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" id="staffTable">
+                    <thead class="table-light">
+                        <tr><th>Urutan</th><th>Foto</th><th>Nama</th><th>Jabatan</th><th>Aktif</th><th>Aksi</th></tr>
+                    </thead>
+                    <tbody id="staffBody"><tr><td colspan="6" class="text-muted">Memuat data...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="staffModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staffModalTitle">Tambah Staf</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="sRowId">
+                    <div class="mb-3"><label class="form-label">Nama</label><input type="text" class="form-control" id="sNama" placeholder="Nama lengkap"></div>
+                    <div class="mb-3"><label class="form-label">Jabatan</label>
+                        <select class="form-select" id="sJabatan">
+                            <option>Kepala Laboratorium</option>
+                            <option>Laboran</option>
+                            <option>Asisten Laboratorium</option>
+                        </select>
+                    </div>
+                    <div class="mb-3"><label class="form-label">URL Foto (opsional)</label><input type="url" class="form-control" id="sFoto" placeholder="https://..."><small class="text-muted">Kosongkan jika tidak pakai foto.</small></div>
+                    <div class="row g-2">
+                        <div class="col-6"><label class="form-label">Urutan</label><input type="number" class="form-control" id="sUrutan" value="1" min="1"></div>
+                        <div class="col-6"><label class="form-label">Aktif</label>
+                            <select class="form-select" id="sAktif"><option value="Ya">Ya</option><option value="Tidak">Tidak</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" style="background:var(--umb-blue);border-color:var(--umb-blue);" onclick="saveStaff()">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        function toggleSidebar(forceClose) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const isOpen = sidebar.classList.contains('show');
+            const shouldClose = forceClose === true || (forceClose !== false && isOpen);
+            if (shouldClose) { sidebar.classList.remove('show'); overlay.classList.remove('show'); document.body.style.overflow=''; }
+            else { sidebar.classList.add('show'); overlay.classList.add('show'); document.body.style.overflow='hidden'; }
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleSidebar(true); });
+
+        let rows = [];
+        function esc(s){ return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+        function g(obj, ...keys){ for (const k of keys) { if (obj[k] !== undefined && obj[k] !== '') return obj[k]; const found = Object.keys(obj).find(x => x.toLowerCase() === k.toLowerCase()); if (found && obj[found] !== '') return obj[found]; } return ''; }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('admin_logged_in') !== 'true' || !localStorage.getItem('admin_token')) { window.location.href = 'index.html'; return; }
+            const u = localStorage.getItem('admin_username') || 'Admin';
+            const ini = u.substring(0,2).toUpperCase();
+            document.getElementById('adminName').textContent = u;
+            document.getElementById('userInitials').textContent = ini;
+            document.getElementById('userInitialsHeader').textContent = ini;
+            document.getElementById('welcomeText').textContent = 'Kelola Staf - ' + u;
+            loadStaff();
+        });
+
+        function parseCSV(str){const rows=[];let row=[],cur='',q=false;for(let i=0;i<str.length;i++){const c=str[i],n=str[i+1];if(c=='"'&&q&&n=='"'){cur+='"';i++;continue;}if(c=='"'){q=!q;continue;}if(c==','&&!q){row.push(cur);cur='';continue;}if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&n=='\n')i++;row.push(cur);rows.push(row);row=[];cur='';continue;}cur+=c;}if(cur.length||row.length){row.push(cur);rows.push(row);}return rows;}
+        async function loadStaffGvizFallback() {
+            const sheetId = '15JWk-ItlTGXX3xCNtO4cc8hBLdYVJkCMo0eTcac9QO4';
+            const res = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=Staf`);
+            if (!res.ok) throw new Error('Gagal baca sheet (HTTP ' + res.status + ')');
+            const arr = parseCSV(await res.text());
+            const headers = (arr.shift() || []).map(h => h.trim());
+            if (!headers.some(h => h.toLowerCase() === 'nama')) throw new Error('Tab "Staf" belum ada (gviz mengembalikan tab pertama)');
+            return arr.filter(r => r.some(c => String(c||'').trim())).map((r, idx) => {
+                const o = Object.fromEntries(headers.map((h,i)=>[h, r[i] ?? '']));
+                o.rowId = idx + 2; // fallback row number (GAS rowId lebih akurat)
+                return o;
+            });
+        }
+
+        async function loadStaff() {
+            try {
+                Swal.fire({ title:'Memuat data...', allowOutsideClick:false, didOpen: () => Swal.showLoading() });
+                let raw = null, gasErr = '';
+                try { raw = await gsAPI.loadData('staff'); } catch (e) { gasErr = e.message || ''; }
+                let list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.data) ? raw.data : null);
+                if (!list) {
+                    gasErr = (raw && (raw.error || raw.message)) || gasErr;
+                    list = await loadStaffGvizFallback(); // read-only, tetap tampil walau GAS belum support modul staff
+                }
+                rows = list.map(r => ({
+                    rowId: r.rowId,
+                    nama: g(r,'Nama','nama'),
+                    jabatan: g(r,'Jabatan','jabatan','Role','role'),
+                    foto: g(r,'Foto','foto','URL Foto','url foto','Gambar','gambar'),
+                    urutan: g(r,'Urutan','urutan','Order','order') || '99',
+                    aktif: g(r,'Aktif','aktif','Status','status') || 'Ya'
+                })).filter(r => r.nama);
+                rows.sort((a,b) => (Number(a.urutan)||99) - (Number(b.urutan)||99));
+                render();
+                Swal.close();
+                if (gasErr) Swal.fire({ icon:'warning', title:'Mode baca saja', text:'GAS: ' + gasErr + ' — CRUD butuh modul staff di Lab IF Admin API.' });
+            } catch (e) {
+                console.error(e);
+                rows = [];
+                render();
+                Swal.fire({ icon:'error', title:'Gagal memuat', text:'Pastikan tab "Staf" (header Nama, Jabatan, Foto, Urutan, Aktif) ada di spreadsheet berita. ' + (e.message || '') });
+            }
+        }
+
+        function render() {
+            const tbody = document.getElementById('staffBody');
+            if (!rows.length) { tbody.innerHTML = '<tr><td colspan="6" class="text-muted">Belum ada data staf.</td></tr>'; return; }
+            tbody.innerHTML = rows.map((r,i) => `
+                <tr>
+                    <td>${esc(r.urutan)}</td>
+                    <td>${r.foto ? `<img src="${esc(r.foto)}" class="foto-thumb" onerror="this.style.display='none'">` : '<span class="foto-thumb"><i class="fas fa-user"></i></span>'}</td>
+                    <td class="fw-semibold">${esc(r.nama)}</td>
+                    <td>${esc(r.jabatan)}</td>
+                    <td>${String(r.aktif).toLowerCase()==='tidak' ? '<span class="badge bg-secondary">Tidak</span>' : '<span class="badge bg-success">Ya</span>'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-action btn-edit me-1" onclick="editStaff(${i})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-sm btn-action btn-delete" onclick="deleteStaff(${i})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`).join('');
+        }
+
+        function openAdd() {
+            document.getElementById('staffModalTitle').textContent = 'Tambah Staf';
+            document.getElementById('sRowId').value = '';
+            document.getElementById('sNama').value = '';
+            document.getElementById('sJabatan').value = 'Asisten Laboratorium';
+            document.getElementById('sFoto').value = '';
+            document.getElementById('sUrutan').value = (rows.length + 1);
+            document.getElementById('sAktif').value = 'Ya';
+        }
+
+        function editStaff(i) {
+            const r = rows[i];
+            document.getElementById('staffModalTitle').textContent = 'Edit Staf';
+            document.getElementById('sRowId').value = r.rowId || '';
+            document.getElementById('sNama').value = r.nama || '';
+            document.getElementById('sJabatan').value = r.jabatan || 'Asisten Laboratorium';
+            document.getElementById('sFoto').value = r.foto || '';
+            document.getElementById('sUrutan').value = r.urutan || '1';
+            document.getElementById('sAktif').value = String(r.aktif).toLowerCase()==='tidak' ? 'Tidak' : 'Ya';
+            new bootstrap.Modal(document.getElementById('staffModal')).show();
+        }
+
+        async function saveStaff() {
+            const rowId = document.getElementById('sRowId').value;
+            const data = {
+                Nama: document.getElementById('sNama').value.trim(),
+                Jabatan: document.getElementById('sJabatan').value,
+                Foto: document.getElementById('sFoto').value.trim(),
+                Urutan: document.getElementById('sUrutan').value.trim() || '99',
+                Aktif: document.getElementById('sAktif').value
+            };
+            if (!data.Nama) { Swal.fire({icon:'warning', title:'Nama wajib diisi'}); return; }
+            Swal.fire({ title:'Menyimpan...', allowOutsideClick:false, didOpen: () => Swal.showLoading() });
+            try {
+                let ok;
+                if (rowId) {
+                    const results = await Promise.all(Object.entries(data).map(([k,v]) => gsAPI.updateData('staff', rowId, k, v)));
+                    ok = results.every(Boolean);
+                } else {
+                    ok = await gsAPI.addData('staff', data);
+                }
+                if (!ok) throw new Error(gsAPI.lastError || 'Gagal menyimpan (periksa token & modul staff di GAS)');
+                document.activeElement?.blur();
+                bootstrap.Modal.getInstance(document.getElementById('staffModal'))?.hide();
+                await loadStaff();
+                Swal.fire({ icon:'success', title:'Tersimpan', timer:1200, showConfirmButton:false });
+            } catch (e) {
+                console.error(e);
+                Swal.fire({ icon:'error', title:'Gagal menyimpan', text: e.message || 'Cek koneksi / GAS.' });
+            }
+        }
+
+        async function deleteStaff(i) {
+            const r = rows[i];
+            const c = await Swal.fire({ title:'Hapus staf?', text:r.nama, icon:'warning', showCancelButton:true, confirmButtonText:'Hapus', confirmButtonColor:'#dc3545' });
+            if (!c.isConfirmed) return;
+            Swal.fire({ title:'Menghapus...', allowOutsideClick:false, didOpen: () => Swal.showLoading() });
+            const ok = await gsAPI.deleteData('staff', r.rowId);
+            if (ok) { await loadStaff(); Swal.fire({icon:'success', title:'Dihapus', timer:1000, showConfirmButton:false}); }
+            else Swal.fire({icon:'error', title:'Gagal menghapus', text: gsAPI.lastError || 'Periksa token & modul staff di GAS'});
+        }
+
+        function logout() {
+            Swal.fire({ title:'Keluar?', icon:'question', showCancelButton:true, confirmButtonText:'Ya, keluar' }).then(r => {
+                if (!r.isConfirmed) return;
+                ['admin_logged_in','admin_token','admin_username','login_time'].forEach(k => localStorage.removeItem(k));
+                window.location.href = 'index.html';
+            });
+        }
+    </script>
+</body>
+</html>

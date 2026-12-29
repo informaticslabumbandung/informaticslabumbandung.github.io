@@ -393,28 +393,82 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
     <script>
         document.getElementById('tahun-otomatis').textContent = new Date().getFullYear();
-        
-        document.addEventListener("DOMContentLoaded", function() {
-            const currentPath = window.location.pathname;
-            const navLinks = document.querySelectorAll(".nav-link");
 
-            navLinks.forEach(link => {
-                const href = link.getAttribute("href");
-                link.classList.remove("active");
+        function parseCSV(str) {
+            const rows = []; let row = [], cur = '', q = false;
+            for (let i = 0; i < str.length; i++) {
+                const c = str[i], n = str[i+1];
+                if (c === '"' && q && n === '"') { cur += '"'; i++; continue; }
+                if (c === '"') { q = !q; continue; }
+                if (c === ',' && !q) { row.push(cur); cur = ''; continue; }
+                if ((c === '\n' || c === '\r') && !q) { if (c === '\r' && n === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; continue; }
+                cur += c;
+            }
+            if (cur.length || row.length) { row.push(cur); rows.push(row); }
+            return rows;
+        }
+        const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-                // Logika Deteksi Khusus Struktur Folder
-                const cleanHref = href.replace(/\.\.\//g, '');
+        const DEFAULT_STAFF = [
+            { nama:'Taufik Rahmat Kurniawan, S.Kom., M.T.', jabatan:'Kepala Laboratorium', foto:'', urutan:1, aktif:'Ya' },
+            { nama:'Muhammad Syahrial Rukmana, S.Kom.', jabatan:'Laboran', foto:'', urutan:2, aktif:'Ya' },
+            { nama:'Restu Maulid As Syidiq', jabatan:'Asisten Laboratorium', foto:'', urutan:10, aktif:'Ya' },
+            { nama:'Latifa Axyas', jabatan:'Asisten Laboratorium', foto:'', urutan:11, aktif:'Ya' },
+            { nama:'Muhammad Abdullah', jabatan:'Asisten Laboratorium', foto:'', urutan:12, aktif:'Ya' },
+            { nama:'Muhammad Ilyas Satria Fauzan', jabatan:'Asisten Laboratorium', foto:'', urutan:13, aktif:'Ya' }
+        ];
 
-                if (currentPath === "/" || currentPath === "/index.html") {
-                    if (href === "../" || href === "/" || href === "index.html" || href === "../index.html") {
-                        link.classList.add("active");
-                    }
-                } 
-                else if (cleanHref !== "" && currentPath.includes(cleanHref)) {
-                    link.classList.add("active");
-                }
-            });
-        });
+        function renderStaff(list) {
+            const active = list.filter(x => String(x.aktif||'Ya').toLowerCase() !== 'tidak' && x.nama);
+            active.sort((a,b) => (Number(a.urutan)||99) - (Number(b.urutan)||99));
+            const pimpinan = active.filter(x => /kepala|laboran/i.test(x.jabatan) && !/asisten/i.test(x.jabatan));
+            const asprak = active.filter(x => /asisten/i.test(x.jabatan));
+            const others = active.filter(x => !pimpinan.includes(x) && !asprak.includes(x));
+            const top = [...pimpinan, ...others];
+
+            const pimpWrap = document.getElementById('staff-pimpinan');
+            pimpWrap.innerHTML = top.length ? top.map(p => {
+                const icon = /kepala/i.test(p.jabatan) ? 'fa-user-tie' : (/laboran/i.test(p.jabatan) ? 'fa-user-gear' : 'fa-user');
+                const photo = p.foto
+                    ? `<img src="${esc(p.foto)}" alt="${esc(p.nama)}" class="mx-auto mb-3" style="width:90px;height:90px;object-fit:cover;border-radius:50%;background:#e9eef5;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><div class="icon-box mx-auto" style="display:none;"><i class="fas ${icon}"></i></div>`
+                    : `<div class="icon-box mx-auto"><i class="fas ${icon}"></i></div>`;
+                return `<div class="col-md-6 col-lg-4"><div class="card-util text-center h-100">${photo}<h5 class="fw-bold mb-1" style="color:var(--umb-blue);">${esc(p.jabatan||'-')}</h5><p class="text-secondary mb-0">${esc(p.nama)}</p></div></div>`;
+            }).join('') : '<div class="col-12 text-center text-muted py-3">Data staf belum tersedia.</div>';
+
+            const wrap = document.getElementById('staff-asprak-wrap');
+            const grid = document.getElementById('staff-asprak');
+            if (asprak.length) {
+                wrap.style.display = '';
+                grid.innerHTML = asprak.map(p => {
+                    const photo = p.foto
+                        ? `<img src="${esc(p.foto)}" alt="${esc(p.nama)}" class="mx-auto mb-3" style="width:72px;height:72px;object-fit:cover;border-radius:50%;background:#e9eef5;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><div class="icon-box mx-auto" style="display:none;width:72px;height:72px;font-size:1.4rem;margin-bottom:16px;"><i class="fas fa-user"></i></div>`
+                        : `<div class="icon-box mx-auto" style="width:72px;height:72px;font-size:1.4rem;margin-bottom:16px;"><i class="fas fa-user"></i></div>`;
+                    return `<div class="col-sm-6 col-lg-3"><div class="card-util text-center h-100 py-4">${photo}<h6 class="fw-semibold mb-1" style="color:var(--umb-blue);">${esc(p.nama)}</h6><p class="text-muted small mb-0">${esc(p.jabatan||'Asisten Laboratorium')}</p></div></div>`;
+                }).join('');
+            } else {
+                wrap.style.display = 'none';
+                grid.innerHTML = '';
+            }
+        }
+
+        async function loadStaff() {
+            try {
+                const sheetId = '15JWk-ItlTGXX3xCNtO4cc8hBLdYVJkCMo0eTcac9QO4';
+                const res = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=Staf`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const rows = parseCSV(await res.text());
+                const headers = (rows.shift() || []).map(h => h.trim());
+                const data = rows.filter(r => r.some(c => String(c||'').trim())).map(r => Object.fromEntries(headers.map((h,i)=>[h, r[i] ?? ''])));
+                const get = (o, ...keys) => { for (const k of keys) { if (o[k]) return o[k]; const f = Object.keys(o).find(x => x.toLowerCase() === k.toLowerCase()); if (f && o[f]) return o[f]; } return ''; };
+                const list = data.map(r => ({ nama:get(r,'Nama'), jabatan:get(r,'Jabatan','Role'), foto:get(r,'Foto','URL Foto','Gambar'), urutan:get(r,'Urutan','Order'), aktif:get(r,'Aktif','Status') || 'Ya' })).filter(x => x.nama);
+                renderStaff(list.length ? list : DEFAULT_STAFF);
+            } catch (e) {
+                console.warn('loadStaff fallback', e);
+                renderStaff(DEFAULT_STAFF);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadStaff);
     </script>
 </body>
 </html>
