@@ -414,7 +414,7 @@
 
             const pimpWrap = document.getElementById('staff-pimpinan');
             pimpWrap.innerHTML = top.length ? top.map(p =>
-                `<div class="col-md-6 col-lg-4"><div class="card-util text-center h-100">${staffPhoto(p, false)}<h5 class="fw-bold mb-1" style="color:var(--umb-blue);">${esc(p.nama)}</h5><p class="text-secondary mb-0">${esc(p.jabatan||'-')}</p></div></div>`
+                `<div class="col-md-6 col-lg-4"><div class="card-util text-center h-100">${staffPhoto(p, false)}<h6 class="fw-bold mb-1" style="color:var(--umb-blue);font-size:1.05rem;">${esc(p.nama)}</h6><p class="text-secondary small mb-0">${esc(p.jabatan||'-')}</p></div></div>`
             ).join('') : '<div class="col-12 text-center text-muted py-3">Data staf belum tersedia.</div>';
 
             const wrap = document.getElementById('staff-asprak-wrap');
