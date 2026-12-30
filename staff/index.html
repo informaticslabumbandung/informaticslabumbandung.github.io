@@ -141,6 +141,20 @@
             color: var(--umb-gold);
             transform: scale(1.1) rotate(5deg);
         }
+        .staff-photo {
+            width: 150px; height: 150px;
+            object-fit: cover; object-position: top center;
+            border-radius: 50%;
+            border: 4px solid var(--umb-gold);
+            box-shadow: 0 6px 18px rgba(0, 45, 93, 0.15);
+            background: #e9eef5;
+            display: block; margin: 0 auto 18px;
+            transition: transform 0.4s ease;
+        }
+        .staff-photo.sm { width: 120px; height: 120px; border-width: 3px; }
+        .card-util:hover .staff-photo { transform: scale(1.06); }
+        .icon-box.staff-icon { width: 150px; height: 150px; font-size: 3.5rem; }
+        .icon-box.staff-icon.sm { width: 120px; height: 120px; font-size: 2.8rem; }
 
         /* Card Spesifikasi */
         .card-spec {
@@ -382,6 +396,14 @@
             { nama:'Muhammad Ilyas Satria Fauzan', jabatan:'Asisten Laboratorium', foto:'', urutan:13, aktif:'Ya' }
         ];
 
+        function staffPhoto(p, small) {
+            const icon = /kepala/i.test(p.jabatan) ? 'fa-user-tie' : (/laboran/i.test(p.jabatan) ? 'fa-user-gear' : 'fa-user');
+            const sz = small ? ' sm' : '';
+            const fallback = `<div class="icon-box mx-auto staff-icon${sz}"${p.foto ? ' style="display:none;"' : ''}><i class="fas ${icon}"></i></div>`;
+            if (!p.foto) return fallback;
+            return `<img src="${esc(p.foto)}" alt="${esc(p.nama)}" class="staff-photo${sz}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">${fallback}`;
+        }
+
         function renderStaff(list) {
             const active = list.filter(x => String(x.aktif||'Ya').toLowerCase() !== 'tidak' && x.nama);
             active.sort((a,b) => (Number(a.urutan)||99) - (Number(b.urutan)||99));
@@ -391,24 +413,17 @@
             const top = [...pimpinan, ...others];
 
             const pimpWrap = document.getElementById('staff-pimpinan');
-            pimpWrap.innerHTML = top.length ? top.map(p => {
-                const icon = /kepala/i.test(p.jabatan) ? 'fa-user-tie' : (/laboran/i.test(p.jabatan) ? 'fa-user-gear' : 'fa-user');
-                const photo = p.foto
-                    ? `<img src="${esc(p.foto)}" alt="${esc(p.nama)}" class="mx-auto mb-3" style="width:90px;height:90px;object-fit:cover;border-radius:50%;background:#e9eef5;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><div class="icon-box mx-auto" style="display:none;"><i class="fas ${icon}"></i></div>`
-                    : `<div class="icon-box mx-auto"><i class="fas ${icon}"></i></div>`;
-                return `<div class="col-md-6 col-lg-4"><div class="card-util text-center h-100">${photo}<h5 class="fw-bold mb-1" style="color:var(--umb-blue);">${esc(p.jabatan||'-')}</h5><p class="text-secondary mb-0">${esc(p.nama)}</p></div></div>`;
-            }).join('') : '<div class="col-12 text-center text-muted py-3">Data staf belum tersedia.</div>';
+            pimpWrap.innerHTML = top.length ? top.map(p =>
+                `<div class="col-md-6 col-lg-4"><div class="card-util text-center h-100">${staffPhoto(p, false)}<h5 class="fw-bold mb-1" style="color:var(--umb-blue);">${esc(p.jabatan||'-')}</h5><p class="text-secondary mb-0">${esc(p.nama)}</p></div></div>`
+            ).join('') : '<div class="col-12 text-center text-muted py-3">Data staf belum tersedia.</div>';
 
             const wrap = document.getElementById('staff-asprak-wrap');
             const grid = document.getElementById('staff-asprak');
             if (asprak.length) {
                 wrap.style.display = '';
-                grid.innerHTML = asprak.map(p => {
-                    const photo = p.foto
-                        ? `<img src="${esc(p.foto)}" alt="${esc(p.nama)}" class="mx-auto mb-3" style="width:72px;height:72px;object-fit:cover;border-radius:50%;background:#e9eef5;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><div class="icon-box mx-auto" style="display:none;width:72px;height:72px;font-size:1.4rem;margin-bottom:16px;"><i class="fas fa-user"></i></div>`
-                        : `<div class="icon-box mx-auto" style="width:72px;height:72px;font-size:1.4rem;margin-bottom:16px;"><i class="fas fa-user"></i></div>`;
-                    return `<div class="col-sm-6 col-lg-3"><div class="card-util text-center h-100 py-4">${photo}<h6 class="fw-semibold mb-1" style="color:var(--umb-blue);">${esc(p.nama)}</h6><p class="text-muted small mb-0">${esc(p.jabatan||'Asisten Laboratorium')}</p></div></div>`;
-                }).join('');
+                grid.innerHTML = asprak.map(p =>
+                    `<div class="col-sm-6 col-lg-3"><div class="card-util text-center h-100 py-4">${staffPhoto(p, true)}<h6 class="fw-semibold mb-1" style="color:var(--umb-blue);">${esc(p.nama)}</h6><p class="text-muted small mb-0">${esc(p.jabatan||'Asisten Laboratorium')}</p></div></div>`
+                ).join('');
             } else {
                 wrap.style.display = 'none';
                 grid.innerHTML = '';
