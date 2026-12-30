@@ -97,9 +97,9 @@
             <div class="table-responsive">
                 <table class="table table-hover align-middle" id="staffTable">
                     <thead class="table-light">
-                        <tr><th>Urutan</th><th>Foto</th><th>Nama</th><th>Jabatan</th><th>Aktif</th><th>Aksi</th></tr>
+                        <tr><th>Urutan</th><th>Foto</th><th>Nama</th><th>Jabatan</th><th>Keterangan</th><th>Aktif</th><th>Aksi</th></tr>
                     </thead>
-                    <tbody id="staffBody"><tr><td colspan="6" class="text-muted">Memuat data...</td></tr></tbody>
+                    <tbody id="staffBody"><tr><td colspan="7" class="text-muted">Memuat data...</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -123,6 +123,7 @@
                         </select>
                     </div>
                     <div class="mb-3"><label class="form-label">URL Foto (opsional)</label><input type="url" class="form-control" id="sFoto" placeholder="https://..."><small class="text-muted">Kosongkan jika tidak pakai foto.</small></div>
+                    <div class="mb-3"><label class="form-label">Keterangan (opsional)</label><input type="text" class="form-control" id="sKeterangan" placeholder="Mengampu: Praktikum ..."></div>
                     <div class="row g-2">
                         <div class="col-6"><label class="form-label">Urutan</label><input type="number" class="form-control" id="sUrutan" value="1" min="1"></div>
                         <div class="col-6"><label class="form-label">Aktif</label>
@@ -197,6 +198,7 @@
                     nama: g(r,'Nama','nama'),
                     jabatan: g(r,'Jabatan','jabatan','Role','role'),
                     foto: g(r,'Foto','foto','URL Foto','url foto','Gambar','gambar'),
+                    keterangan: g(r,'Keterangan','keterangan'),
                     urutan: g(r,'Urutan','urutan','Order','order') || '99',
                     aktif: g(r,'Aktif','aktif','Status','status') || 'Ya'
                 })).filter(r => r.nama);
@@ -214,13 +216,14 @@
 
         function render() {
             const tbody = document.getElementById('staffBody');
-            if (!rows.length) { tbody.innerHTML = '<tr><td colspan="6" class="text-muted">Belum ada data staf.</td></tr>'; return; }
+            if (!rows.length) { tbody.innerHTML = '<tr><td colspan="7" class="text-muted">Belum ada data staf.</td></tr>'; return; }
             tbody.innerHTML = rows.map((r,i) => `
                 <tr>
                     <td>${esc(r.urutan)}</td>
                     <td>${r.foto ? `<img src="${esc(r.foto)}" class="foto-thumb" onerror="this.style.display='none'">` : '<span class="foto-thumb"><i class="fas fa-user"></i></span>'}</td>
                     <td class="fw-semibold">${esc(r.nama)}</td>
                     <td>${esc(r.jabatan)}</td>
+                    <td class="small text-muted">${esc(r.keterangan)}</td>
                     <td>${String(r.aktif).toLowerCase()==='tidak' ? '<span class="badge bg-secondary">Tidak</span>' : '<span class="badge bg-success">Ya</span>'}</td>
                     <td>
                         <button class="btn btn-sm btn-action btn-edit me-1" onclick="editStaff(${i})"><i class="fas fa-edit"></i></button>
@@ -235,6 +238,7 @@
             document.getElementById('sNama').value = '';
             document.getElementById('sJabatan').value = 'Asisten Praktikum';
             document.getElementById('sFoto').value = '';
+            document.getElementById('sKeterangan').value = '';
             document.getElementById('sUrutan').value = (rows.length + 1);
             document.getElementById('sAktif').value = 'Ya';
         }
@@ -246,6 +250,7 @@
             document.getElementById('sNama').value = r.nama || '';
             document.getElementById('sJabatan').value = r.jabatan || 'Asisten Praktikum';
             document.getElementById('sFoto').value = r.foto || '';
+            document.getElementById('sKeterangan').value = r.keterangan || '';
             document.getElementById('sUrutan').value = r.urutan || '1';
             document.getElementById('sAktif').value = String(r.aktif).toLowerCase()==='tidak' ? 'Tidak' : 'Ya';
             new bootstrap.Modal(document.getElementById('staffModal')).show();
@@ -257,6 +262,7 @@
                 Nama: document.getElementById('sNama').value.trim(),
                 Jabatan: document.getElementById('sJabatan').value,
                 Foto: document.getElementById('sFoto').value.trim(),
+                Keterangan: document.getElementById('sKeterangan').value.trim(),
                 Urutan: document.getElementById('sUrutan').value.trim() || '99',
                 Aktif: document.getElementById('sAktif').value
             };
