@@ -81,7 +81,8 @@ class GoogleSheetsAPI {
     // Fungsi untuk memperbarui data di Google Sheets - pakai columnName (header) bukan index
     async updateData(module, rowId, columnName, newValue) {
         try {
-            const response = await fetch(this.authUrl(`action=updateData&module=${module}&rowId=${rowId}&columnName=${encodeURIComponent(columnName)}&newValue=${encodeURIComponent(newValue)}`));
+            const params = new URLSearchParams({ action:'updateData', module, rowId, columnName, newValue, token:this.token });
+            const response = await fetch(this.appsScriptURL, { method:'POST', body:params });
 
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
@@ -97,18 +98,18 @@ class GoogleSheetsAPI {
         }
     }
 
-    // Fungsi untuk menambah data baru - menggunakan GET untuk menghindari CORS preflight
+    // Fungsi untuk menambah data baru - POST form-urlencoded (tanpa preflight, aman untuk isi panjang)
     async addData(module, rowData) {
         try {
-            // Build URL params from rowData object
+            // Build body from rowData object
             const params = new URLSearchParams({
                 action: 'addData',
                 module: module,
                 token: this.token,
                 ...rowData
             });
-            
-            const response = await fetch(`${this.appsScriptURL}?${params.toString()}`);
+
+            const response = await fetch(this.appsScriptURL, { method:'POST', body:params });
 
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
