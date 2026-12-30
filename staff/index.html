@@ -303,7 +303,7 @@
 
             <div id="staff-asprak-wrap" style="display:none;">
                 <div class="text-center mt-5 mb-4">
-                    <h3 class="fw-bold" style="color:var(--umb-blue);font-size:1.35rem;">Asisten Laboratorium</h3>
+                    <h3 class="fw-bold" style="color:var(--umb-blue);font-size:1.35rem;">Asisten Praktikum</h3>
                     <p class="text-secondary small">Asisten praktikum Laboratorium Informatika</p>
                 </div>
                 <div id="staff-asprak" class="row g-3 justify-content-center"></div>
@@ -390,10 +390,10 @@
         const DEFAULT_STAFF = [
             { nama:'Taufik Rahmat Kurniawan, S.Kom., M.T.', jabatan:'Kepala Laboratorium', foto:'', urutan:1, aktif:'Ya' },
             { nama:'Muhammad Syahrial Rukmana, S.Kom.', jabatan:'Laboran', foto:'', urutan:2, aktif:'Ya' },
-            { nama:'Restu Maulid As Syidiq', jabatan:'Asisten Laboratorium', foto:'', urutan:10, aktif:'Ya' },
-            { nama:'Latifa Axyas', jabatan:'Asisten Laboratorium', foto:'', urutan:11, aktif:'Ya' },
-            { nama:'Muhammad Abdullah', jabatan:'Asisten Laboratorium', foto:'', urutan:12, aktif:'Ya' },
-            { nama:'Muhammad Ilyas Satria Fauzan', jabatan:'Asisten Laboratorium', foto:'', urutan:13, aktif:'Ya' }
+            { nama:'Restu Maulid As Syidiq', jabatan:'Asisten Praktikum', foto:'', urutan:10, aktif:'Ya' },
+            { nama:'Latifa Axyas', jabatan:'Asisten Praktikum', foto:'', urutan:11, aktif:'Ya' },
+            { nama:'Muhammad Abdullah', jabatan:'Asisten Praktikum', foto:'', urutan:12, aktif:'Ya' },
+            { nama:'Muhammad Ilyas Satria Fauzan', jabatan:'Asisten Praktikum', foto:'', urutan:13, aktif:'Ya' }
         ];
 
         function staffPhoto(p, small) {
@@ -422,7 +422,7 @@
             if (asprak.length) {
                 wrap.style.display = '';
                 grid.innerHTML = asprak.map(p =>
-                    `<div class="col-sm-6 col-lg-3"><div class="card-util text-center h-100 py-4">${staffPhoto(p, true)}<h6 class="fw-semibold mb-1" style="color:var(--umb-blue);">${esc(p.nama)}</h6><p class="text-muted small mb-0">${esc(p.jabatan||'Asisten Laboratorium')}</p></div></div>`
+                    `<div class="col-sm-6 col-lg-3"><div class="card-util text-center h-100 py-4">${staffPhoto(p, true)}<h6 class="fw-semibold mb-1" style="color:var(--umb-blue);">${esc(p.nama)}</h6><p class="text-muted small mb-0">${esc(p.jabatan||'Asisten Praktikum')}</p></div></div>`
                 ).join('');
             } else {
                 wrap.style.display = 'none';

@@ -119,7 +119,7 @@
                         <select class="form-select" id="sJabatan">
                             <option>Kepala Laboratorium</option>
                             <option>Laboran</option>
-                            <option>Asisten Laboratorium</option>
+                            <option>Asisten Praktikum</option>
                         </select>
                     </div>
                     <div class="mb-3"><label class="form-label">URL Foto (opsional)</label><input type="url" class="form-control" id="sFoto" placeholder="https://..."><small class="text-muted">Kosongkan jika tidak pakai foto.</small></div>
@@ -233,7 +233,7 @@
             document.getElementById('staffModalTitle').textContent = 'Tambah Staf';
             document.getElementById('sRowId').value = '';
             document.getElementById('sNama').value = '';
-            document.getElementById('sJabatan').value = 'Asisten Laboratorium';
+            document.getElementById('sJabatan').value = 'Asisten Praktikum';
             document.getElementById('sFoto').value = '';
             document.getElementById('sUrutan').value = (rows.length + 1);
             document.getElementById('sAktif').value = 'Ya';
@@ -244,7 +244,7 @@
             document.getElementById('staffModalTitle').textContent = 'Edit Staf';
             document.getElementById('sRowId').value = r.rowId || '';
             document.getElementById('sNama').value = r.nama || '';
-            document.getElementById('sJabatan').value = r.jabatan || 'Asisten Laboratorium';
+            document.getElementById('sJabatan').value = r.jabatan || 'Asisten Praktikum';
             document.getElementById('sFoto').value = r.foto || '';
             document.getElementById('sUrutan').value = r.urutan || '1';
             document.getElementById('sAktif').value = String(r.aktif).toLowerCase()==='tidak' ? 'Tidak' : 'Ya';
